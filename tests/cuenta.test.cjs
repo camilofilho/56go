@@ -165,7 +165,7 @@ test('a team account sees a way into the panel', async () => {
 test('sign-out returns to the home page', async () => {
   const { page, mock } = await open(done);
   await page.click('[data-sign-out]');
-  await page.waitForURL(/\/index\.html$|\/$/);
+  await page.waitForURL(`${server.url}/index.html`);
   assert.ok(mock.calls.logout >= 1);
   await page.close();
 });
