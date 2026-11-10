@@ -16,13 +16,10 @@ begin
     (i, '00000000-0000-0000-0000-000000000000', 'authenticated', 'authenticated', 'rls-inactive@test.invalid');
   select count(*) into n from public.profiles where id in (a, e, i);
   if n <> 3 then raise exception 'trigger should create 3 profiles, got %', n; end if;
-  select role into r from public.profiles where id = e;
-  if r <> 'editor' then raise exception 'default role should be editor, got %', r; end if;
-  -- New accounts start inactive: an open sign-up form cannot grant access by itself.
-  select count(*) into n from public.profiles where id in (a, e, i) and active;
-  if n <> 0 then raise exception 'new accounts should start inactive, % active', n; end if;
-  update public.profiles set role = 'admin', active = true where id = a;
-  update public.profiles set active = true where id = e;
+  -- Since stage 2 a new account is an active customer; set up the team roles this test is about.
+  update public.profiles set role = 'admin' where id = a;
+  update public.profiles set role = 'editor' where id = e;
+  update public.profiles set role = 'editor', active = false where id = i;
   -- Make the test admin the only active admin, whatever real accounts exist (rolled back).
   update public.profiles set active = false where role = 'admin' and id <> a;
 
