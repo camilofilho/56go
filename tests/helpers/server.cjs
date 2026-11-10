@@ -21,8 +21,11 @@ function startServer() {
   })));
 }
 
-function launchBrowser() {
-  return chromium.launch({ channel: 'chrome', args: ['--no-sandbox'] });
+async function launchBrowser() {
+  const browser = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'] });
+  const newPage = browser.newPage.bind(browser);
+  browser.newPage = async (opts) => { const p = await newPage(opts); p.setDefaultTimeout(4000); return p; };
+  return browser;
 }
 
 module.exports = { startServer, launchBrowser, ROOT };

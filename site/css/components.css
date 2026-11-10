@@ -46,3 +46,21 @@
 /* Diagonal divider: the slash of the 56GO icon */
 .diagonal { position: relative; }
 .diagonal::after { content: ""; position: absolute; inset: auto 0 0 0; height: clamp(28px, 5vw, 72px); background: var(--diagonal-next, var(--c-bg)); clip-path: polygon(0 100%, 100% 0, 100% 100%); pointer-events: none; }
+
+/* Floating window */
+.has-modal { overflow: hidden; }
+.modal { border: 0; padding: 0; background: transparent; color: inherit; width: min(600px, 100% - 2 * var(--space-5)); max-width: none; max-height: min(86vh, 760px); margin: auto; overflow: visible; }
+.modal::backdrop { background: rgb(23 24 26 / 58%); backdrop-filter: blur(3px); }
+.modal__panel { background: var(--c-surface); border-radius: var(--radius); box-shadow: var(--shadow); display: flex; flex-direction: column; max-height: inherit; overflow: hidden; border-top: 5px solid var(--c-red); }
+.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--space-4); padding: var(--space-5) var(--space-5) 0; }
+.modal__title { font-size: 1.5rem; margin: 0; }
+.modal__close { flex: none; width: 40px; height: 40px; display: grid; place-items: center; border: 1px solid var(--c-line); border-radius: 50%; background: var(--c-surface); color: var(--c-ink-strong); cursor: pointer; }
+.modal__close:hover { border-color: var(--c-ink); }
+.modal__body { padding: var(--space-4) var(--space-5) var(--space-5); overflow-y: auto; }
+.modal__body > :last-child { margin-bottom: 0; }
+.modal__body ul, .modal__body ol { padding-left: 1.2em; color: var(--c-ink-soft); }
+.modal__body li { margin-bottom: 6px; }
+@media (max-width: 640px) {
+  .modal { width: 100%; margin: auto 0 0; max-height: 88vh; }
+  .modal__panel { border-radius: var(--radius) var(--radius) 0 0; }
+}
