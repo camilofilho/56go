@@ -67,7 +67,7 @@ test('admin sees Usuarios and the list of accounts', async () => {
   assert.match(text, /Camilo/);
   assert.match(text, /nueva@test\.invalid/);
   assert.match(text, /Administrador/);
-  assert.match(text, /Sin acceso/);
+  assert.match(text, /Suspendida/);
   await page.close();
 });
 
@@ -122,5 +122,87 @@ test('on a phone the menu collapses behind a Menú button', async () => {
   await page.getByRole('button', { name: 'Menú' }).click();
   assert.equal(await page.locator('.side nav').isVisible(), true);
   assert.ok(await page.evaluate(() => document.documentElement.scrollWidth) <= 390);
+  await page.close();
+});
+
+const ana = { id: '33333333-3333-4333-8333-333333333333', full_name: 'Ana Pérez', email: 'ana@test.invalid', role: 'cliente', active: true,
+  business_name: 'Almacén Ñandú', industry: 'Comercio', comuna: 'Los Ángeles', phone: '+56911111111', marketing_consent_at: '2026-02-02T00:00:00Z', created_at: '2026-03-01T12:00:00Z' };
+const beto = { id: '44444444-4444-4444-8444-444444444444', full_name: 'Beto Soto', email: 'beto@test.invalid', role: 'cliente', active: true,
+  business_name: 'Taller Soto', industry: 'Servicios', comuna: 'Mulchén', phone: '', marketing_consent_at: null, created_at: '2026-03-02T12:00:00Z' };
+
+test('a customer who opens the panel is told there is no access, stays signed in, and sees no panel', async () => {
+  const { page, mock } = await openPanel({ profiles: [me('cliente')] });
+  await page.getByText('Esta cuenta no tiene acceso al panel').waitFor();
+  assert.equal(await page.locator('[data-no-access] a[href="../cuenta/"]').count(), 1);
+  assert.equal(await page.locator('[data-panel]').isVisible(), false);
+  assert.equal(mock.calls.logout, 0);
+  assert.match(page.url(), /\/admin\/index\.html/);
+  await page.close();
+});
+
+test('Clientes is offered to administrators and sales, not to editors', async () => {
+  for (const [role, expected] of [['admin', 1], ['ventas', 1], ['editor', 0]]) {
+    const { page } = await openPanel({ profiles: [me(role), ana] });
+    await page.locator('[data-panel]').waitFor();
+    assert.equal(await page.locator('.side nav').getByText('Clientes', { exact: true }).count(), expected, role);
+    await page.close();
+  }
+  const { page } = await openPanel({ profiles: [me('editor'), ana], hash: '#clientes' });
+  await page.locator('[data-panel]').waitFor();
+  assert.equal(await page.locator('#view-clientes').isVisible(), false);
+  await page.close();
+});
+
+test('Clientes lists only customers, with their business details and consent', async () => {
+  const { page } = await openPanel({ profiles: [me('ventas'), other, ana, beto], hash: '#clientes' });
+  const table = page.locator('#view-clientes table');
+  await table.waitFor();
+  const text = await table.innerText();
+  for (const expected of ['Ana Pérez', 'ana@test.invalid', 'Almacén Ñandú', 'Comercio', 'Los Ángeles', 'Beto Soto', 'Mulchén']) assert.ok(text.includes(expected), expected);
+  assert.equal(text.includes('nueva@test.invalid'), false, 'team accounts are not customers');
+  assert.equal(text.includes('Camilo'), false);
+  const rows = table.locator('tbody tr');
+  assert.match(await rows.filter({ hasText: 'Ana Pérez' }).innerText(), /Sí/);
+  assert.match(await rows.filter({ hasText: 'Beto Soto' }).innerText(), /No/);
+  assert.equal(await page.locator('#view-clientes [data-edit-user]').count(), 0, 'sales cannot change roles');
+  await page.close();
+});
+
+test('Clientes search ignores accents and case, and shows an empty state', async () => {
+  const { page } = await openPanel({ profiles: [me('ventas'), ana, beto], hash: '#clientes' });
+  await page.locator('#view-clientes table').waitFor();
+  await page.fill('#customer-search', 'nandu');
+  assert.equal(await page.locator('#view-clientes tbody tr').count(), 1);
+  await page.fill('#customer-search', 'BETO@TEST');
+  assert.match(await page.locator('#view-clientes tbody tr').innerText(), /Beto Soto/);
+  await page.fill('#customer-search', 'zzzz');
+  await page.getByText('Ningún cliente coincide con esa búsqueda').waitFor();
+  await page.close();
+});
+
+test('Clientes with nobody registered yet says so', async () => {
+  const { page } = await openPanel({ profiles: [me('ventas')], hash: '#clientes' });
+  await page.getByText('Todavía no hay clientes registrados').waitFor();
+  await page.close();
+});
+
+test('an administrator adds a customer to the team from Clientes', async () => {
+  const { page, mock } = await openPanel({ profiles: [me('admin'), ana], hash: '#clientes' });
+  await page.locator(`#view-clientes [data-edit-user="${ana.id}"]`).click();
+  const dialog = page.locator('dialog[open]');
+  await dialog.locator('#user-role').selectOption('ventas');
+  await dialog.locator('button[type="submit"]').click();
+  await page.waitForFunction(() => !document.querySelector('dialog[open]'));
+  assert.deepEqual(mock.calls.rpc, [{ name: 'admin_update_profile', body: { target: ana.id, new_role: 'ventas', new_active: true } }]);
+  await page.close();
+});
+
+test('Usuarios lists only the team', async () => {
+  const { page } = await openPanel({ profiles: [me('admin'), other, ana], hash: '#usuarios' });
+  const table = page.locator('#view-usuarios table');
+  await table.waitFor();
+  const text = await table.innerText();
+  assert.ok(text.includes('Camilo')); assert.ok(text.includes('nueva@test.invalid'));
+  assert.equal(text.includes('Ana Pérez'), false);
   await page.close();
 });

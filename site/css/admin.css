@@ -31,3 +31,13 @@
   .side nav { display: none; padding-top: var(--space-4); }
   .side.is-open nav { display: flex; }
 }
+
+/* Clientes */
+.toolbar--panel { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-4); }
+.toolbar--panel .search { flex: 1; min-width: 240px; max-width: 420px; }
+.toolbar__count { margin: 0; font-size: 0.9rem; color: var(--c-ink-soft); }
+[data-no-access] { display: grid; justify-items: center; gap: var(--space-3); min-height: 100vh; align-content: center; }
+[data-no-access][hidden] { display: none; }
+.toolbar--panel .search { display: flex; align-items: center; min-height: 44px; padding: 0 14px; border: 1.5px solid var(--c-line); border-radius: 999px; background: var(--c-surface); }
+.toolbar--panel .search:focus-within { border-color: var(--c-blue); }
+.toolbar--panel .search input { border: 0; outline: 0; background: none; width: 100%; min-height: 40px; color: var(--c-ink-strong); }

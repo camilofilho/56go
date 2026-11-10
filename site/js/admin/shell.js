@@ -4,6 +4,7 @@ import { getSession, getProfile, signOut } from '../auth.js';
 import { decideAccess, ROLE_LABELS } from '../access.js';
 import { initModalTriggers } from '../modal.js';
 import { renderUsers } from './users.js';
+import { renderCustomers } from './customers.js';
 
 const panel = document.querySelector('[data-panel]');
 const loading = document.querySelector('[data-loading]');
@@ -28,8 +29,14 @@ export async function initShell() {
     loginWithReturn();
     return null;
   }
-  const decision = decideAccess(session, profile);
+  const decision = decideAccess(session, profile, 'panel');
   if (decision === 'login') { loginWithReturn(); return null; }
+  if (decision === 'forbidden') {
+    // A customer account: valid, but the panel is for the team. Leave the session alone.
+    loading.remove();
+    document.querySelector('[data-no-access]').hidden = false;
+    return null;
+  }
   if (decision === 'inactive') { await signOut(); goToLogin({ motivo: 'inactiva' }); return null; }
 
   const isAdmin = profile.role === 'admin';
@@ -37,11 +44,13 @@ export async function initShell() {
   document.querySelector('[data-me-name]').textContent = name;
   document.querySelector('[data-me-role]').textContent = ROLE_LABELS[profile.role] || profile.role;
   document.querySelector('[data-hello]').textContent = profile.full_name ? `, ${profile.full_name}` : '';
-  document.querySelectorAll('[data-admin-only]').forEach((el) => { el.hidden = !isAdmin; if (!isAdmin) el.remove(); });
+  // Menu entries and views can be limited to some roles with data-roles="admin,ventas".
+  const roleAllows = (el) => !el.dataset.roles || el.dataset.roles.split(',').includes(profile.role);
+  document.querySelectorAll('[data-roles]').forEach((el) => { if (!roleAllows(el)) el.remove(); });
 
   const views = [...document.querySelectorAll('[data-view]')];
-  const allowed = (id) => views.some((v) => v.dataset.view === id) && (id !== 'usuarios' || isAdmin);
-  let usersLoaded = false;
+  const allowed = (id) => views.some((v) => v.dataset.view === id);
+  const loaded = new Set();
   function show() {
     const wanted = location.hash.slice(1);
     const id = allowed(wanted) ? wanted : 'inicio';
@@ -51,10 +60,10 @@ export async function initShell() {
     });
     document.querySelector('.side').classList.remove('is-open');
     document.querySelector('[data-menu-toggle]').setAttribute('aria-expanded', 'false');
-    if (id === 'usuarios' && !usersLoaded) {
-      usersLoaded = true;
-      renderUsers(document.querySelector('[data-users]'), { currentUserId: profile.id, onSessionLost: loginWithReturn });
-    }
+    if (loaded.has(id)) return;
+    loaded.add(id);
+    if (id === 'usuarios') renderUsers(document.querySelector('[data-users]'), { currentUserId: profile.id, onSessionLost: loginWithReturn });
+    if (id === 'clientes') renderCustomers(document.querySelector('[data-customers]'), { canEdit: isAdmin, onSessionLost: loginWithReturn });
   }
   window.addEventListener('hashchange', show);
   show();

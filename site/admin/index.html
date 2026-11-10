@@ -11,6 +11,12 @@
 <body class="panel-body">
 <noscript><p style="padding:24px">El panel necesita JavaScript activado.</p></noscript>
 <p class="panel-loading" data-loading>Comprobando tu acceso…</p>
+<div class="panel-loading" data-no-access hidden>
+  <p><img src="../assets/icon.svg" alt="" width="48" height="43"></p>
+  <h1 class="panel__title">Esta cuenta no tiene acceso al panel</h1>
+  <p class="lead">El panel es para el equipo de 56GO. Tus herramientas están en tu cuenta.</p>
+  <p><a class="btn btn--primary" href="../cuenta/">Ir a mi cuenta</a></p>
+</div>
 <div class="panel" data-panel hidden>
   <aside class="side">
     <div class="side__top">
@@ -24,7 +30,8 @@
       <span class="side__soon"><span>CRM</span> <span class="tag tag--soon">Próximamente</span></span>
       <span class="side__soon"><span>Blog</span> <span class="tag tag--soon">Próximamente</span></span>
       <span class="side__soon"><span>Campañas</span> <span class="tag tag--soon">Próximamente</span></span>
-      <a href="#usuarios" data-view-link="usuarios" data-admin-only hidden>Usuarios</a>
+      <a href="#clientes" data-view-link="clientes" data-roles="admin,ventas">Clientes</a>
+      <a href="#usuarios" data-view-link="usuarios" data-roles="admin">Usuarios</a>
       <div class="side__foot">
         <p class="side__who"><b data-me-name></b><span data-me-role></span></p>
         <button class="btn btn--secondary btn--block" type="button" data-sign-out>Cerrar sesión</button>
@@ -38,6 +45,7 @@
       <p class="lead">Desde aquí vas a administrar el sitio. Las secciones se activan a medida que avanzan las etapas del proyecto.</p>
       <div class="stage-grid">
         <article class="card"><span class="tag tag--available">Listo</span><h3>Base</h3><p>Cuentas, roles y acceso seguro al panel.</p></article>
+        <article class="card"><span class="tag tag--available">Listo</span><h3>Cuentas de cliente</h3><p>Registro en el sitio y herramientas con sesión.</p></article>
         <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Productos</h3><p>Una página por cada producto físico o digital.</p></article>
         <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Pedidos</h3><p>Pago en línea con Mercado Pago.</p></article>
         <article class="card"><span class="tag tag--soon">Próximamente</span><h3>CRM</h3><p>Contactos que llegan desde el sitio y las compras.</p></article>
@@ -45,10 +53,16 @@
         <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Campañas</h3><p>Campañas tradicionales y digitales en un mismo flujo.</p></article>
       </div>
     </section>
-    <section id="view-usuarios" data-view="usuarios" hidden>
+    <section id="view-clientes" data-view="clientes" data-roles="admin,ventas" hidden>
+      <p class="eyebrow">Sitio</p>
+      <h1 class="panel__title">Clientes</h1>
+      <p class="lead">Personas que crearon su cuenta en el sitio. El seguimiento comercial llegará con el CRM.</p>
+      <div data-customers></div>
+    </section>
+    <section id="view-usuarios" data-view="usuarios" data-roles="admin" hidden>
       <p class="eyebrow">Equipo</p>
       <h1 class="panel__title">Usuarios</h1>
-      <p class="lead">Las cuentas nuevas llegan sin acceso. Actívalas y asígnales un rol aquí.</p>
+      <p class="lead">Las cuentas del equipo y sus roles. Quien se registra en el sitio aparece primero en Clientes.</p>
       <p><button class="btn btn--text" type="button" data-modal="#info-usuarios">Cómo sumar a una persona</button></p>
       <div data-users></div>
     </section>
@@ -56,11 +70,11 @@
 </div>
 <template id="info-usuarios" data-title="Cómo sumar a una persona">
   <ol>
-    <li>En Supabase, entra a Authentication → Users y elige «Invite user» con el correo de la persona.</li>
-    <li>La persona recibe un correo y define su contraseña.</li>
-    <li>Vuelve a esta pantalla, pulsa «Editar» en su cuenta, marca «Con acceso» y elige su rol.</li>
+    <li>Pídele que cree su cuenta en el sitio, en «Crear cuenta».</li>
+    <li>Búscala en <a href="#clientes">Clientes</a> y pulsa «Editar».</li>
+    <li>Elige su rol de equipo (Ventas, Editor o Administrador) y guarda. Desde ese momento puede entrar al panel.</li>
   </ol>
-  <div class="notice"><p>Mientras una cuenta está sin acceso, esa persona no puede entrar al panel ni ver ningún dato.</p></div>
+  <div class="notice"><p>Para quitar a alguien del equipo, edita su cuenta y vuelve a dejarla como Cliente, o desmarca «Cuenta activa» para suspenderla.</p></div>
 </template>
 <script src="../js/vendor/supabase.js"></script>
 <script type="module" src="../js/admin/shell.js"></script>

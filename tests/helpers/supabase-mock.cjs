@@ -58,7 +58,13 @@ async function mockSupabase(page, opts = {}) {
       if (opts.profilesStatus) return route.fulfill(json({ message: 'JWT expired' }, opts.profilesStatus));
       const all = opts.profiles || [];
       const idFilter = url.searchParams.get('id');
-      const rows = idFilter ? all.filter((p) => `eq.${p.id}` === idFilter) : all;
+      let rows = idFilter ? all.filter((p) => `eq.${p.id}` === idFilter) : all;
+      const roleFilter = url.searchParams.get('role');
+      if (roleFilter && roleFilter.startsWith('eq.')) rows = rows.filter((p) => p.role === roleFilter.slice(3));
+      if (roleFilter && roleFilter.startsWith('in.')) {
+        const wanted = roleFilter.slice(4, -1).split(',').map((v) => v.replace(/"/g, ''));
+        rows = rows.filter((p) => wanted.includes(p.role));
+      }
       return route.fulfill(json(rows));
     }
     if (url.pathname.startsWith('/rest/v1/rpc/')) {
