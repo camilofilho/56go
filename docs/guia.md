@@ -58,11 +58,16 @@ Mientras Google no esté configurado, el botón «Continuar con Google» mostrar
 
 ### 5. Tu cuenta de administrador
 
-1. Authentication → Users → Add user → Send invitation → `contacto@mi56go.cl`.
-2. Abre el correo: el enlace te lleva al sitio, que te pasa a «Nueva contraseña». Define la tuya.
-3. SQL Editor → pega `supabase/migrations/0005_first_admin.sql` → Run. (O pídeselo a Claude.)
+No hace falta invitar a nadie desde Supabase.
 
-Esa migración solo asciende una cuenta **invitada desde el panel de Supabase** y confirmada desde su correo. Una cuenta que alguien registre por su cuenta con esa dirección no sirve.
+1. En el sitio, entra a «Crear cuenta» y regístrate con `contacto@mi56go.cl` y una contraseña tuya.
+2. Abre el correo de confirmación y sigue el enlace.
+3. Comprueba que puedes entrar a «Mi cuenta» con tu contraseña.
+4. Pídele a Claude que te convierta en administrador, o pega `supabase/migrations/0005_first_admin.sql` en el SQL Editor y pulsa Run.
+
+El paso 3 importa: si no pudieras entrar con tu contraseña, no ejecutes el paso 4 y avisa.
+
+Los correos de este sitio salen del proyecto **56go**. Si te llega un enlace de otro proyecto de Supabase, no va a funcionar aquí.
 
 ## Clientes
 
