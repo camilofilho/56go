@@ -164,7 +164,7 @@ Tabla `public.profiles`:
 | `active` | boolean | Por defecto `true` |
 | `created_at`, `updated_at` | timestamptz | |
 
-Un disparador crea el perfil al crearse la cuenta. Funciones auxiliares `public.current_role()` e `public.is_admin()` (lectura estable, `search_path` vacío) que las etapas siguientes reutilizan en sus reglas.
+Un disparador crea el perfil al crearse la cuenta. Funciones auxiliares `public.app_role()` y `public.is_admin()` (lectura estable, `search_path` vacío) que las etapas siguientes reutilizan en sus reglas.
 
 ### Reglas de acceso
 
