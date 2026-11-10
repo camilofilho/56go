@@ -120,3 +120,18 @@ test('reset page: without a recovery session the link is reported as expired', a
   assert.equal(await page.locator('a[href="login.html"]').count() >= 1, true);
   await page.close();
 });
+
+test('the decorative stripes do not run behind the side headline', async () => {
+  const { page } = await openLogin({});
+  const gap = await page.evaluate(() => {
+    const side = document.querySelector('.auth__side');
+    const before = getComputedStyle(side, '::before');
+    const stripeLeft = side.clientWidth - parseFloat(before.right) - parseFloat(before.width);
+    const range = document.createRange();
+    range.selectNodeContents(side.querySelector('h1'));
+    const textRight = range.getBoundingClientRect().right - side.getBoundingClientRect().left;
+    return stripeLeft - textRight;
+  });
+  assert.ok(gap >= 0, `stripe starts ${-gap}px inside the headline`);
+  await page.close();
+});

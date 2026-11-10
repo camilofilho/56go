@@ -1,9 +1,9 @@
 /* Admin: sign-in pages and panel */
 .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1.1fr; }
 .auth__side { background: var(--c-night); color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px, 5vw, 56px); }
-.auth__side::before, .auth__side::after { content: ""; position: absolute; top: -10%; bottom: -10%; width: 26%; clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%); }
-.auth__side::before { right: 26%; background: var(--c-red); }
-.auth__side::after { right: 6%; background: var(--c-blue); }
+.auth__side::before, .auth__side::after { content: ""; position: absolute; top: -10%; bottom: -10%; width: 20%; clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%); }
+.auth__side::before { right: 15%; background: var(--c-red); }
+.auth__side::after { right: -3%; background: var(--c-blue); }
 .auth__side > * { position: relative; z-index: 1; }
 .auth__side .brand { color: #fff; }
 .auth__side h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); max-width: 11ch; }
