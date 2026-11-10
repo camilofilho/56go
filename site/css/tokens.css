@@ -1,0 +1,38 @@
+/* 56GO design tokens. Colors come from the original logo. */
+@font-face { font-family: "Outfit"; src: url("../assets/fonts/outfit.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+
+:root {
+  --c-red: #FF002F;
+  --c-red-dark: #99001C;
+  --c-red-press: #D90028;
+  --c-red-tint: #FFF0F3;
+  --c-blue: #127EFF;
+  --c-blue-text: #0B5FD0;
+  --c-blue-tint: #EDF5FF;
+  --c-ink: #414345;
+  --c-ink-strong: #1E2022;
+  --c-ink-soft: #5F6266;
+  --c-bg: #F6F6F7;
+  --c-surface: #FFFFFF;
+  --c-line: #E2E3E6;
+  --c-night: #17181A;
+
+  --font-display: "Outfit", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 40px;
+  --space-7: 64px;
+  --space-8: 104px;
+
+  --radius: 14px;
+  --radius-sm: 8px;
+  --shadow: 0 1px 2px rgb(30 32 34 / 6%), 0 12px 32px -12px rgb(30 32 34 / 18%);
+  --wrap: 1180px;
+  --slash: 12%;
+}

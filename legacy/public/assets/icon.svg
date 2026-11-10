@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="100%" height="100%" viewBox="0 0 1138 1009" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xml:space="preserve" xmlns:affinity="https://www.affinity.studio/" style="fill-rule:evenodd;clip-rule:evenodd;stroke-linejoin:round;stroke-miterlimit:2;">
+    <g transform="matrix(1,0,0,1,-1187,0)">
+        <g id="Mesa-de-trabajo2" affinity:id="Mesa de trabajo2" transform="matrix(1,0,0,1,-0.198381,0)">
+            <rect x="1187.198" y="0" width="1137.198" height="1008.043" style="fill:none;"/>
+            <g transform="matrix(1.734056,0,0,1.734056,153.763388,-274.333457)">
+                <path d="M680.454,288.189L679.27,288.978" style="fill:none;"/>
+            </g>
+            <g transform="matrix(7.850091,0,0,7.850091,-5803.064009,-907.497811)">
+                <g>
+                    <g transform="matrix(1.521376,0,0,1.521376,289.415166,-1151.122343)">
+                        <path d="M448.163,863.201C453.548,863.765 458.088,865.978 461.784,869.84C466.112,874.362 468.275,880.173 468.275,887.273C468.275,894.904 465.741,901.21 460.671,906.191C455.602,911.172 448.952,913.662 440.721,913.662C435.881,913.662 431.748,912.938 428.321,911.49C426.1,910.551 424.093,909.385 422.303,907.994L430.594,893.633C430.818,893.972 431.041,894.281 431.262,894.56C432.339,895.92 433.62,896.962 435.104,897.686C436.587,898.41 438.371,898.772 440.456,898.772C443.67,898.772 446.338,897.695 448.457,895.54C450.577,893.385 451.637,890.612 451.637,887.22C451.637,883.9 450.612,881.197 448.563,879.113C446.549,877.064 443.955,876.023 440.781,875.988L448.163,863.201Z" style="fill:rgb(255,0,47);"/>
+                    </g>
+                    <g transform="matrix(1.67751,0,0,1.521376,341.577892,-1201.379011)">
+                        <path d="M378.135,869.013L391.257,869.013L382.638,883.638L375.365,896.235C374.445,896.139 373.501,896.091 372.532,896.091C369.777,896.091 367.242,896.479 364.928,897.257C363.375,897.778 361.953,898.451 360.663,899.275L378.135,869.013Z" style="fill:rgb(18,126,255);"/>
+                    </g>
+                    <g transform="matrix(0.768869,0,0,0.768869,252.853558,-227.550492)">
+                        <path d="M901.798,513.112C898.061,515.487 894.298,517.829 890.631,520.679C886.554,523.848 882.764,527.122 879.259,530.501L872.855,530.501L880.065,452.961L940.468,452.961L921.915,481.9L904.601,481.9L902.287,512.841L901.798,513.112Z" style="fill:url(#_Linear1);"/>
+                    </g>
+                </g>
+            </g>
+        </g>
+    </g>
+    <defs>
+        <linearGradient id="_Linear1" x1="0" y1="0" x2="1" y2="0" gradientUnits="userSpaceOnUse" gradientTransform="matrix(45.483633,22.661745,-22.661745,45.483633,883.171325,457.561286)"><stop offset="0" style="stop-color:rgb(255,0,47);stop-opacity:1"/><stop offset="0.63" style="stop-color:rgb(239,0,44);stop-opacity:1"/><stop offset="0.83" style="stop-color:rgb(198,0,36);stop-opacity:1"/><stop offset="1" style="stop-color:rgb(153,0,28);stop-opacity:1"/></linearGradient>
+    </defs>
+</svg>

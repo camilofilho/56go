@@ -1,0 +1,197 @@
+/* Shared reading scale: 16px body, 14px secondary UI, 12px metadata. */
+:root{--ink:#242638;--muted:#5e6475;--purple:#6244ce;--line:#e3e3ed}
+body{font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font-size:16px}
+button,input,select{min-height:44px}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #7355d5;outline-offset:4px}
+p{color:var(--muted);line-height:1.75}
+small{font-size:13px;color:#666478;line-height:1.6}
+
+/* Public portal */
+.portal .wrap{width:min(1200px,calc(100% - 80px))}
+.portal header{height:96px;padding-inline:max(32px,calc((100% - 1200px)/2));gap:24px}
+.portal header nav{font-size:15px;gap:26px;color:#4f5064;font-weight:500}
+.portal header nav a{display:flex;align-items:center;min-height:44px}
+.portal header .actions{gap:20px;font-size:15px}
+.portal .brand small{font-size:10px;letter-spacing:1.1px;color:#676475}
+.portal .brand>b{font-size:32px}
+.portal .brand img{width:46px;height:46px}
+.portal .button{font-size:15px;min-height:48px;padding:12px 21px;border-radius:10px;color:#51436c;font-weight:650;line-height:1.45}
+.portal .button.primary{color:#fff;background:#6244ce;border-color:#6244ce;box-shadow:0 5px 14px #6244ce20}
+.portal .hero{gap:42px;min-height:600px;padding-block:64px}
+.portal .eyebrow{font-size:12px;color:#6c568c;letter-spacing:1.45px;line-height:1.7}
+.portal .hero h1{font-size:clamp(38px,3.8vw,54px);line-height:1.17;letter-spacing:-2.1px;margin:23px 0}
+.portal .hero>div>p{font-size:18px;line-height:1.8;max-width:540px;margin-bottom:28px}
+.portal .hero-foot{font-size:13px;color:#646071;gap:6px;margin-top:24px}
+.portal .hero-foot b{color:#514b60}
+.portal .hero-art{min-width:0;min-height:430px}
+.portal .mini-window{width:380px;max-width:100%}
+.portal .window-bar{height:42px}.portal .window-bar span{font-size:12px;color:#6e647e}
+.portal .mini-inner{padding:25px}.portal .mini-inner .eyebrow{font-size:11px}
+.portal .mini-inner h2{font-size:24px}.portal .mini-inner p{font-size:14px}
+.portal .mini-options a{font-size:14px;min-height:58px;padding:12px;gap:10px}
+.portal .mini-inner>small{font-size:12px;color:#73617d}
+.portal .floating{font-size:13px;color:#3e3b4d;padding:14px;border-color:#ded8e9}
+.portal .floating small{font-size:12px;color:#655c71}.portal .floating.top{top:-3px;right:0}.portal .floating.bottom{bottom:-10px}
+.portal .intro-strip{font-size:14px;color:#5c596d;gap:24px;padding-block:24px}
+.portal .intro-strip>span:first-child{font-size:12px;color:#6d617e;letter-spacing:1.1px}
+.portal .section{padding-block:76px}
+.portal h2{font-size:36px;line-height:1.3;letter-spacing:-1.2px}
+.portal .section-heading{margin-bottom:34px;gap:36px}
+.portal .section-heading>p{font-size:16px;max-width:380px}
+.portal .area-grid{gap:22px}.portal .area{padding:28px;border-radius:15px}
+.portal .area h3{font-size:21px;margin-top:22px;line-height:1.4}
+.portal .area p{font-size:16px;min-height:84px;margin-bottom:22px}
+.portal .area b{font-size:14px;color:#674991;min-height:32px}
+.portal .number{font-size:13px;color:#766582;top:31px;right:28px}
+.portal .tile{width:48px;height:48px;font-size:25px}
+.portal .badge,.portal .plan{font-size:12px;line-height:1.5;padding:6px 10px;color:#69517e;letter-spacing:.35px}
+.portal .plan.free{color:#426d50;background:#edf6ef}
+.portal .featured{padding:34px;grid-template-columns:1.35fr 1fr;gap:28px;border-radius:16px}
+.portal .featured h3{font-size:29px;line-height:1.3}.portal .featured p{font-size:16px;max-width:560px}
+.portal .text-link{font-size:15px;color:#674991;display:inline-flex;align-items:center;min-height:44px}
+.portal .flow>span{font-size:13px;min-width:86px;padding:23px 13px;color:#79638f}
+.portal .flow b{font-size:16px;color:#534260}.portal .flow small{font-size:13px;color:#695c7d;line-height:1.7}
+.portal .catalog-toolbar{gap:24px;margin-block:30px 24px;flex-wrap:wrap}
+.portal .filters{gap:5px;flex-wrap:wrap}.portal .filters button{font-size:15px;padding:10px 15px;min-height:44px;color:#5f546d}
+.portal .filters button.active{color:#6043a7;border-color:#d5cae9;font-weight:650}.portal .filters span{font-size:12px;color:#68537e}
+.portal .search{min-height:48px;padding:0 14px;gap:9px}.portal .search input{font-size:16px;width:205px;min-width:0;color:#353143;min-height:46px}
+.portal .search input::placeholder{color:#71697c}
+.portal .tool-grid{gap:22px}.portal .tool-card{padding:26px;border-radius:14px;box-shadow:0 3px 12px #30204e03}
+.portal .tool-card>small{font-size:12px;letter-spacing:1px;color:#776483;font-weight:600}
+.portal .tool-card h3{font-size:20px;line-height:1.4;margin:10px 0 4px}
+.portal .tool-card p{font-size:16px;line-height:1.7;min-height:82px;margin-bottom:20px}
+.portal .tool-bottom{gap:12px;padding-top:12px;flex-wrap:wrap}
+.portal .tool-bottom button,.portal .tool-bottom a{font-size:14px;min-height:44px;display:inline-flex;align-items:center;color:#64438e}
+.portal .status{font-size:13px;color:#74647f}.portal .status.live{color:#40704e;font-weight:600}
+.portal .catalog-note{font-size:13px;line-height:1.8;color:#6f627d;max-width:850px;margin:26px auto 0}
+.portal .course-grid{gap:24px}.portal .course-cover{height:195px;padding:27px}
+.portal .course-cover>small{font-size:12px;letter-spacing:1.4px}.portal .course-cover>b{font-size:25px;max-width:235px}
+.portal .course-body{padding:26px}.portal .course-meta{font-size:11px;color:#73627f;letter-spacing:.65px;line-height:1.7}
+.portal .course-body h3{font-size:21px;line-height:1.4}.portal .course-body p{font-size:16px;min-height:110px}
+.portal .course-body button{font-size:15px;min-height:48px;color:#64438e;padding-top:15px}
+.portal .learning-note{padding:20px 24px;align-items:flex-start}.portal .learning-note p{font-size:14px;color:#63516f}.portal .learning-note b{color:#50405c}
+.portal .info-section{gap:60px;padding-top:24px}.portal .info-intro p{font-size:17px;max-width:320px}
+.portal .info-intro small{font-size:13px;max-width:310px;color:#6e6177}
+.portal .info-grid{gap:32px}.portal .info-grid h3{font-size:19px;line-height:1.4;margin-top:19px}
+.portal .info-grid p{font-size:16px;min-height:85px}.portal .info-grid b,.portal .info-links a{font-size:14px;color:#64438e;display:inline-flex;align-items:center;min-height:44px}
+.portal .info-links{flex-wrap:wrap;gap:8px 20px}
+.portal .start-steps>div{gap:18px;margin:18px 0 30px}.portal .start-steps>div>span{font-size:14px;color:#745787}
+.portal .start-steps h3{font-size:18px;line-height:1.4}.portal .start-steps p{font-size:15px;max-width:290px}
+.portal .access-layout{gap:24px;grid-template-columns:1fr 1fr 1fr}
+.portal .access-card{padding:27px;border-radius:14px;display:flex;flex-direction:column}
+.portal .access-card h3{font-size:25px}.portal .access-card p{font-size:16px}
+.portal .access-card ul{font-size:15px;line-height:1.6;color:#60506e;margin:20px 0 25px;flex:1}
+.portal .access-card li{margin-bottom:12px}.portal .access-card li:before{color:#72508e}
+.portal .access-card .button{font-size:15px;min-height:48px}.portal .access-card>small{font-size:12px;color:#75647f}
+.portal .final-cta{padding:38px 42px}.portal .final-cta h2{font-size:32px}.portal .final-cta p{font-size:16px}
+.portal .footer-top>div{font-size:14px;gap:24px}.portal .footer-top>div a{min-height:44px;display:flex;align-items:center}
+.portal .footer-top>span{font-size:13px;color:#665771}.portal .footer-bottom{font-size:12px;line-height:1.7;color:#71627b}
+.portal dialog{width:640px;padding:30px;border-radius:18px}.portal .dialog-head .eyebrow{font-size:11px}
+.portal .dialog-head button{min-width:44px;min-height:44px}.portal dialog h2{font-size:29px}.portal dialog h3{font-size:20px}
+.portal dialog p,.portal dialog ul{font-size:16px}.portal .notice{font-size:15px;color:#5e4d6b;padding:18px}
+.portal .syllabus li{font-size:16px;padding:18px 0}.portal .syllabus small{font-size:13px}
+
+/* Campaign workspace */
+.studio aside{width:260px;padding:26px 17px;overflow-y:auto}.studio main{margin-left:260px}
+.studio .brand b span{font-size:10px;letter-spacing:1.2px;color:#665e73}
+.studio .workspace{font-size:14px}.studio .workspace small{font-size:12px}.studio .navlabel{font-size:12px;color:#6c6479}
+.studio nav a{font-size:15px;min-height:48px;padding:12px 14px;color:#585b6c}
+.studio nav a.active{color:#6244ce}.studio .help{font-size:14px}.studio .help p{color:#625a70}
+.studio .help button,.studio .profile{font-size:13px}.studio .profile small{font-size:12px}
+.studio header{font-size:14px;gap:15px;min-height:78px;height:auto;padding-block:15px;color:#575769}
+.studio .demo-banner{font-size:13px;color:#5f4d76;gap:20px;line-height:1.6;padding-block:13px;align-items:center}
+.studio h1{font-size:32px;line-height:1.3}.studio h2{font-size:22px;line-height:1.4}.studio h3{font-size:19px}
+.studio .pagehead p{font-size:16px}.studio .pagehead{margin-bottom:30px}
+.studio .hero h2{font-size:29px;max-width:500px}.studio .hero p{font-size:16px;max-width:520px}
+.studio .eyebrow{font-size:12px;color:#6b5290;line-height:1.7}
+.studio .stats{gap:18px}.studio .stat{padding:22px}.studio .stat-top{font-size:14px;color:#5f6172;gap:10px}
+.studio .stat strong{font-size:32px}.studio .stat small{font-size:12px;color:#656174}
+.studio .badge{font-size:12px;line-height:1.5;color:#674c99;padding:5px 9px}
+.studio .badge.green{color:#396f55}.studio .badge.orange{color:#855d24}
+.studio .panel{padding:26px}.studio .panel-head{gap:16px}.studio .panel-head a{font-size:14px}
+.studio .cover{height:135px;padding:24px}.studio .cover span{font-size:23px;max-width:190px}.studio .cover small{font-size:11px;letter-spacing:1px}
+.studio .cardbody{padding:19px}.studio .cardbody h3{font-size:17px}.studio .cardbody p{font-size:14px;margin-bottom:16px}
+.studio .card-meta{font-size:12px;gap:9px;flex-wrap:wrap;color:#625d73}
+.studio .line-item{padding:17px 0;gap:14px}.studio .line-item b{font-size:16px}.studio .line-item p{font-size:14px}
+.studio .line-item .num{font-size:13px;color:#766d82}.studio .note{font-size:14px;color:#63536f;line-height:1.8;padding:17px}
+.studio label{font-size:15px;margin-bottom:20px}.studio input,.studio select,.studio textarea{font-size:16px;padding:12px;line-height:1.5}
+.studio textarea{min-height:120px}.studio table{font-size:14px}.studio th{font-size:12px;color:#626172;padding:14px 12px}
+.studio td{padding:17px 12px}.studio td small{font-size:12px}.studio .connection-grid p{font-size:15px}
+.studio .steps span{font-size:14px;color:#6b5b7c;line-height:1.6}.studio .steps span.on{color:#6244ce}
+.studio .checks label{font-size:14px;min-height:48px}.studio .checks input{min-height:0;width:18px;height:18px}
+.studio .close{min-width:44px;min-height:44px}.studio .day{font-size:15px;min-height:125px}.studio .weekday{font-size:13px;color:#635b70}
+.studio .event{font-size:12px;line-height:1.5;min-height:44px}.studio .event small{font-size:11px}
+.studio footer{font-size:12px;line-height:1.6;color:#75697d;gap:18px}
+
+@media(max-width:1100px){
+ .portal header{gap:18px;padding-inline:26px}.portal header nav{gap:18px;font-size:14px}.portal header .actions{gap:12px}
+ .portal .hero{grid-template-columns:1.1fr 1fr;gap:28px}.portal .hero-art{min-height:445px}
+ .portal .hero h1{font-size:44px}.portal .mini-window{width:330px}.portal .mini-inner{padding:20px}.portal .mini-options a{font-size:13px}
+ .portal .floating{font-size:12px;max-width:260px}.portal .floating small{font-size:11px}
+ .portal .area{padding:23px}.portal .area p{min-height:110px}
+ .portal .featured{grid-template-columns:1fr}.portal .flow{justify-content:flex-start}.portal .flow small{text-align:left}
+ .portal .access-layout{grid-template-columns:1fr 1fr}.portal .start-steps{grid-column:1/-1;display:flex;gap:25px}.portal .start-steps>div{flex:1}
+ .portal .tool-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio aside{width:225px;padding-inline:12px}.studio main{margin-left:225px}.studio nav a{font-size:14px;padding-inline:10px}
+ .studio .stats{grid-template-columns:repeat(2,1fr)}.studio .campaign-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .studio .hero-art{display:none}.studio header #today,.studio header .divider{display:none}
+}
+@media(max-width:800px){
+ .portal .wrap{width:calc(100% - 40px)}.portal header{height:auto;min-height:110px;padding:15px 20px;gap:12px}
+ .portal header .button{font-size:14px;min-height:44px;padding:10px 15px}.portal header nav{font-size:14px;gap:18px;justify-content:space-between}
+ .portal header .login{display:none}.portal header .brand>b{font-size:29px}.portal header .brand small{font-size:9px}
+ .portal .hero{grid-template-columns:1fr;gap:38px;padding-block:44px;min-height:0}.portal .hero h1{font-size:44px}.portal .hero>div>p{font-size:18px}
+ .portal .hero-art{min-height:420px;max-width:440px;transform:none;margin:0 auto 12px}.portal .mini-window{width:350px}
+ .portal .mini-options a{font-size:14px}.portal .floating.top{top:0}.portal .floating.bottom{bottom:-5px}
+ .portal .intro-strip{font-size:13px;gap:15px;padding-block:22px}.portal .intro-strip>span:first-child{font-size:12px}
+ .portal .section{padding-block:54px}.portal h2{font-size:30px}.portal .section-heading>p{font-size:16px;max-width:520px}
+ .portal .area-grid{grid-template-columns:1fr;gap:16px}.portal .area p{min-height:0}.portal .area{padding:25px}.portal .area h3{margin-top:18px}
+ .portal .featured{padding:26px}.portal .featured h3{font-size:27px}.portal .tool-card{padding:23px}
+ .portal .catalog-toolbar{gap:18px}.portal .filters{gap:5px;overflow:visible}.portal .filters button{font-size:14px;padding:9px 13px}
+ .portal .search{width:100%}.portal .search input{width:100%}
+ .portal .course-card{grid-template-columns:1fr 1.2fr}.portal .course-cover{height:100%;min-height:235px}.portal .course-body p{min-height:0}
+ .portal .info-section{gap:32px;padding-top:15px}.portal .info-intro p,.portal .info-intro small{max-width:100%}
+ .portal .info-grid{gap:25px}.portal .info-grid p{min-height:0}
+ .portal .start-steps{display:block}.portal .start-steps>div{margin-block:15px 24px}.portal .start-steps p{max-width:100%}
+ .portal .final-cta{padding:28px;gap:24px}.portal .final-cta h2{font-size:28px}.portal .footer-top>div{font-size:14px;flex-wrap:wrap}
+ .portal .footer-bottom{font-size:12px}.portal .access-card{padding:24px}
+}
+@media(max-width:720px){
+ .studio aside{width:100%;position:static;padding:16px}.studio main{margin:0}.studio nav{gap:3px}.studio nav a{font-size:14px;min-height:44px;padding:10px 12px}
+ .studio .brand b span{font-size:9px}.studio header{font-size:13px;gap:12px;padding:14px 18px;flex-wrap:wrap;min-height:60px}
+ .studio .demo-banner{font-size:13px;padding:12px 18px;align-items:flex-start;flex-wrap:wrap;gap:8px}
+ .studio #view{padding:28px 18px}.studio h1{font-size:28px}.studio h2{font-size:21px}.studio .pagehead{flex-wrap:wrap;gap:17px}
+ .studio .pagehead p{font-size:16px}.studio .pagehead button{font-size:15px;min-height:46px;padding:11px 16px}
+ .studio .hero{padding:25px}.studio .hero h2{font-size:26px}.studio .hero p{font-size:16px}
+ .studio .stats{gap:12px}.studio .stat{padding:18px}.studio .stat-top{font-size:13px}.studio .stat small{font-size:12px}
+ .studio .campaign-grid,.studio .connection-grid{grid-template-columns:1fr}.studio .panel{padding:22px}.studio .panel-head{flex-wrap:wrap}
+ .studio .cardbody h3{font-size:18px}.studio .cover{height:140px}.studio .card-meta{font-size:13px}
+ .studio .steps{gap:9px}.studio .steps span{font-size:12px}.studio dialog{padding:23px}.studio .checks label{font-size:14px}
+ .studio .day{min-height:95px;padding:5px;font-size:13px}.studio .event{font-size:10px;padding:4px;overflow-wrap:anywhere}.studio .event small{font-size:10px}
+ .studio .weekday{font-size:12px;padding:8px 0}.studio footer{font-size:11px;flex-wrap:wrap}
+}
+@media(max-width:480px){
+ .portal .flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+ .portal .flow>span{min-width:0;padding:17px 8px}.portal .flow b{font-size:14px}.portal .flow i{display:none}.portal .flow small{grid-column:1/-1;margin-top:8px}
+ .studio .toolbar input{flex:1 1 100%;width:100%}.studio .toolbar select{max-width:none!important;width:100%}
+ .portal .wrap{width:calc(100% - 36px)}.portal header{padding:13px 18px;gap:10px;min-height:108px}
+ .portal header .brand{gap:7px}.portal header .brand img{width:35px;height:39px}.portal header .brand>b{font-size:26px}
+ .portal header .brand small{font-size:8px;letter-spacing:.7px}.portal header .button{font-size:13px;padding:10px 12px;min-height:44px}
+ .portal header nav{font-size:14px;gap:12px;min-height:36px}.portal header nav a{min-height:36px}
+ .portal .hero h1{font-size:38px;letter-spacing:-1.5px}.portal .hero>div>p{font-size:17px;line-height:1.8}
+ .portal .hero .actions{align-items:stretch;flex-direction:column}.portal .hero .button{width:100%;font-size:16px;min-height:50px}
+ .portal .eyebrow{font-size:11px;letter-spacing:1.2px}.portal .hero-foot{font-size:12px;line-height:1.7}
+ .portal .hero-art{min-height:405px;max-width:100%;margin-bottom:12px}.portal .mini-window{width:calc(100% - 14px);transform:rotate(-2deg)}
+ .portal .mini-inner{padding:20px 16px}.portal .mini-inner h2{font-size:23px}.portal .mini-options a{font-size:13px;gap:8px}
+ .portal .floating{padding:10px;font-size:12px}.portal .floating small{font-size:11px}.portal .floating.top{top:-4px;right:0}.portal .floating.bottom{bottom:-12px;left:0}
+ .portal h2{font-size:29px}.portal .section-heading{margin-bottom:26px}.portal .section-heading>p{font-size:16px}
+ .portal .tool-grid,.portal .info-grid,.portal .access-layout{grid-template-columns:1fr}
+ .portal .tool-card h3{font-size:21px}.portal .tool-card p{min-height:0;font-size:16px}.portal .tool-bottom button,.portal .tool-bottom a{font-size:15px}
+ .portal .course-card{display:block}.portal .course-cover{height:180px;min-height:0}.portal .course-cover>b{font-size:25px}
+ .portal .course-cover>small{font-size:12px}.portal .course-body p{font-size:16px}.portal .course-meta{font-size:11px}
+ .portal .learning-note{padding:19px;gap:12px}.portal .learning-note p{font-size:14px}
+ .portal .access-card .button{font-size:16px}.portal .final-cta{padding:26px}.portal .final-cta h2{font-size:28px}
+ .portal .footer-top{gap:20px}.portal .footer-top>div{gap:12px 18px;justify-content:flex-start}.portal .footer-bottom{font-size:12px}
+ .portal dialog{padding:22px}.portal .dialog-head .eyebrow{font-size:10px}.portal dialog h2{font-size:26px}.portal .syllabus li{font-size:15px}
+}

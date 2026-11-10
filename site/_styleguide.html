@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>56GO · Guía de estilo</title>
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css"><link rel="stylesheet" href="css/components.css">
+<style>main{padding:var(--space-7) 0}section{margin-bottom:var(--space-7)}.row{display:flex;gap:var(--space-4);flex-wrap:wrap;align-items:center}.sw{width:120px;height:72px;border-radius:var(--radius-sm);border:1px solid var(--c-line)}</style>
+</head>
+<body>
+<main class="wrap">
+  <img src="assets/logo.svg" alt="56GO" width="160">
+  <p class="eyebrow">Guía de estilo</p>
+  <h1>Tu negocio tiene ideas. Dales herramientas.</h1>
+  <p class="lead">Títulos en Outfit, textos en Inter. Rojo para actuar, azul para orientar, carbón para leer.</p>
+
+  <section><h2>Colores</h2>
+    <div class="row">
+      <div class="sw" style="background:var(--c-red)"></div><div class="sw" style="background:var(--c-red-dark)"></div>
+      <div class="sw" style="background:var(--c-blue)"></div><div class="sw" style="background:var(--c-ink)"></div>
+      <div class="sw" style="background:var(--c-bg)"></div><div class="sw" style="background:var(--c-surface)"></div>
+    </div>
+  </section>
+
+  <section><h2>Botones y etiquetas</h2>
+    <div class="row">
+      <a class="btn btn--primary" href="#">Explorar herramientas</a>
+      <a class="btn btn--secondary" href="#">Quiero aprender</a>
+      <button class="btn btn--text" type="button">Ver detalle</button>
+      <span class="tag tag--available">Disponible</span><span class="tag tag--soon">Próximamente</span>
+    </div>
+  </section>
+
+  <section><h2>Tarjeta, campo y aviso</h2>
+    <div class="row" style="align-items:stretch">
+      <div class="card" style="max-width:340px"><h3>Cotizador</h3><p>Arma cotizaciones claras en minutos.</p><span class="tag tag--soon">Próximamente</span></div>
+      <div style="width:340px">
+        <div class="field"><label for="sg-mail">Correo</label><input id="sg-mail" type="email" placeholder="tu@correo.cl"></div>
+        <div class="field field--error"><label for="sg-pass">Contraseña</label><input id="sg-pass" type="password"><span class="field__error">Correo o contraseña incorrectos</span></div>
+        <div class="notice"><p>Demostración: los datos se guardan solo en este navegador.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section><h2>Tabla</h2>
+    <table class="table"><thead><tr><th>Nombre</th><th>Rol</th><th>Estado</th></tr></thead>
+    <tbody><tr><td>Camilo</td><td>Administrador</td><td><span class="tag tag--available">Activo</span></td></tr></tbody></table>
+  </section>
+
+  <section><h2>Ventana flotante</h2>
+    <button class="btn btn--secondary" type="button" id="open-demo" data-modal="#demo-info">Abrir ventana</button>
+    <template id="demo-info" data-title="Cotizador"><p>Contenido de ejemplo de la ventana flotante.</p><button class="btn btn--primary" type="button" id="inside-btn">Entendido</button></template>
+  </section>
+</main>
+<script type="module">
+  import { initModalTriggers } from './js/modal.js';
+  initModalTriggers();
+</script>
+</body>
+</html>
