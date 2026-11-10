@@ -5,8 +5,6 @@
 /* Header */
 .site-header { position: sticky; top: 0; z-index: 30; background: rgb(255 255 255 / 88%); backdrop-filter: blur(14px); border-bottom: 1px solid var(--c-line); }
 .site-header__in { display: flex; align-items: center; justify-content: space-between; min-height: 72px; gap: var(--space-5); }
-.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--c-ink); font: 700 1.7rem/1 var(--font-display); letter-spacing: -0.04em; }
-.brand img { width: 40px; height: auto; }
 .site-header nav { display: flex; align-items: center; gap: var(--space-5); }
 .site-header nav a:not(.btn) { color: var(--c-ink); text-decoration: none; font: 500 0.98rem/1 var(--font-display); padding: 8px 0; position: relative; }
 .site-header nav a:not(.btn)::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: var(--c-red); transform: scaleX(0); transform-origin: left; transition: transform .2s; }

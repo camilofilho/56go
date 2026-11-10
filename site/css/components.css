@@ -64,3 +64,7 @@
   .modal { width: 100%; margin: auto 0 0; max-height: 88vh; }
   .modal__panel { border-radius: var(--radius) var(--radius) 0 0; }
 }
+
+/* Brand lockup */
+.brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--c-ink); font: 700 1.7rem/1 var(--font-display); letter-spacing: -0.04em; }
+.brand img { width: 40px; height: auto; }

@@ -15,7 +15,7 @@ export async function getSession() {
 export async function getProfile() {
   const session = await getSession();
   if (!session) return null;
-  const { data, error } = await supabase.from('profiles').select('id, full_name, role, active').eq('id', session.user.id).limit(1);
+  const { data, error } = await supabase.from('profiles').select('id, full_name, email, role, active').eq('id', session.user.id).limit(1);
   if (error) throw Object.assign(new Error(error.message), { status: error.status ?? (error.code === 'PGRST301' ? 401 : undefined), cause: error });
   return data?.[0] ?? null;
 }

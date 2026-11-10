@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel · 56GO</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/admin.css">
+</head>
+<body class="panel-body">
+<noscript><p style="padding:24px">El panel necesita JavaScript activado.</p></noscript>
+<p class="panel-loading" data-loading>Comprobando tu acceso…</p>
+<div class="panel" data-panel hidden>
+  <aside class="side">
+    <div class="side__top">
+      <a class="brand" href="../index.html" aria-label="56GO, ver el sitio"><img src="../assets/icon.svg" alt="" width="34" height="30"><span>56GO</span></a>
+      <button class="side__toggle btn btn--secondary" type="button" data-menu-toggle aria-expanded="false" aria-controls="panel-nav">Menú</button>
+    </div>
+    <nav id="panel-nav" aria-label="Panel">
+      <a href="#inicio" data-view-link="inicio">Inicio</a>
+      <span class="side__soon"><span>Productos</span> <span class="tag tag--soon">Próximamente</span></span>
+      <span class="side__soon"><span>Pedidos</span> <span class="tag tag--soon">Próximamente</span></span>
+      <span class="side__soon"><span>CRM</span> <span class="tag tag--soon">Próximamente</span></span>
+      <span class="side__soon"><span>Blog</span> <span class="tag tag--soon">Próximamente</span></span>
+      <span class="side__soon"><span>Campañas</span> <span class="tag tag--soon">Próximamente</span></span>
+      <a href="#usuarios" data-view-link="usuarios" data-admin-only hidden>Usuarios</a>
+      <div class="side__foot">
+        <p class="side__who"><b data-me-name></b><span data-me-role></span></p>
+        <button class="btn btn--secondary btn--block" type="button" data-sign-out>Cerrar sesión</button>
+      </div>
+    </nav>
+  </aside>
+  <main class="panel__main">
+    <section id="view-inicio" data-view="inicio">
+      <p class="eyebrow">Panel de 56GO</p>
+      <h1 class="panel__title">Hola<span data-hello></span>.</h1>
+      <p class="lead">Desde aquí vas a administrar el sitio. Las secciones se activan a medida que avanzan las etapas del proyecto.</p>
+      <div class="stage-grid">
+        <article class="card"><span class="tag tag--available">Listo</span><h3>Base</h3><p>Cuentas, roles y acceso seguro al panel.</p></article>
+        <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Productos</h3><p>Una página por cada producto físico o digital.</p></article>
+        <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Pedidos</h3><p>Pago en línea con Mercado Pago.</p></article>
+        <article class="card"><span class="tag tag--soon">Próximamente</span><h3>CRM</h3><p>Contactos que llegan desde el sitio y las compras.</p></article>
+        <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Blog</h3><p>Artículos publicados desde este panel.</p></article>
+        <article class="card"><span class="tag tag--soon">Próximamente</span><h3>Campañas</h3><p>Campañas tradicionales y digitales en un mismo flujo.</p></article>
+      </div>
+    </section>
+    <section id="view-usuarios" data-view="usuarios" hidden>
+      <p class="eyebrow">Equipo</p>
+      <h1 class="panel__title">Usuarios</h1>
+      <p class="lead">Las cuentas nuevas llegan sin acceso. Actívalas y asígnales un rol aquí.</p>
+      <p><button class="btn btn--text" type="button" data-modal="#info-usuarios">Cómo sumar a una persona</button></p>
+      <div data-users></div>
+    </section>
+  </main>
+</div>
+<template id="info-usuarios" data-title="Cómo sumar a una persona">
+  <ol>
+    <li>En Supabase, entra a Authentication → Users y elige «Invite user» con el correo de la persona.</li>
+    <li>La persona recibe un correo y define su contraseña.</li>
+    <li>Vuelve a esta pantalla, pulsa «Editar» en su cuenta, marca «Con acceso» y elige su rol.</li>
+  </ol>
+  <div class="notice"><p>Mientras una cuenta está sin acceso, esa persona no puede entrar al panel ni ver ningún dato.</p></div>
+</template>
+<script src="../js/vendor/supabase.js"></script>
+<script type="module" src="../js/admin/shell.js"></script>
+</body>
+</html>

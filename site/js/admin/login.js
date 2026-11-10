@@ -18,6 +18,8 @@ function showError(text) {
   errorBox.hidden = !text;
 }
 
+if (new URLSearchParams(location.search).get('motivo') === 'inactiva') showError(MESSAGES.inactive);
+
 // Already signed in with an active account: go straight in.
 (async () => {
   try {
