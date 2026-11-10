@@ -6,42 +6,43 @@ const NAV = [
   ['Acceso', 'index.html#acceso'],
 ];
 
-function brand() {
-  return `<a class="brand" href="index.html" aria-label="56GO, inicio">
-    <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>`;
+function brand(base) {
+  return `<a class="brand" href="${base}index.html" aria-label="56GO, inicio">
+    <img src="${base}assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>`;
 }
 
 // Pure markup, also written into index.html by scripts/prerender.mjs so the page has navigation without JavaScript.
-export function headerHtml() {
+export function headerHtml(base = '') {
   return `<div class="wrap site-header__in">
-      ${brand()}
+      ${brand(base)}
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Menú</span>
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
       <nav id="site-nav" aria-label="Principal">
-        ${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
-        <a class="btn btn--primary site-header__cta" href="studio.html">Probar la demo</a>
+        ${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}
+        <a class="btn btn--primary site-header__cta" href="${base}studio.html">Probar la demo</a>
       </nav>
     </div>`;
 }
 
-export function footerHtml() {
+export function footerHtml(base = '') {
   return `<div class="wrap site-footer__in">
-      <div>${brand()}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
-      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
+      <div>${brand(base)}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
+      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}</nav>
       <div class="site-footer__meta">
         <p>El estudio de campañas está en demostración.</p>
-        <a href="admin/">Acceso del equipo</a>
+        <a href="${base}admin/">Acceso del equipo</a>
       </div>
     </div>`;
 }
 
-export function renderLayout() {
+// base: path from the current page to the site root ('' on root pages, '../' one folder down).
+export function renderLayout({ base = '' } = {}) {
   const header = document.querySelector('[data-site-header]');
   if (header) {
     header.classList.add('site-header');
-    header.innerHTML = headerHtml();
+    header.innerHTML = headerHtml(base);
     const toggle = header.querySelector('[data-nav-toggle]');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('is-open');
@@ -54,6 +55,6 @@ export function renderLayout() {
   const footer = document.querySelector('[data-site-footer]');
   if (footer) {
     footer.classList.add('site-footer');
-    footer.innerHTML = footerHtml();
+    footer.innerHTML = footerHtml(base);
   }
 }

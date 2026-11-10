@@ -1,0 +1,20 @@
+/* Customer account page */
+.account { padding-block: var(--space-7) var(--space-8); }
+.account__head { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--space-4); flex-wrap: wrap; margin-bottom: var(--space-6); }
+.account__head h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); }
+.account__actions { display: flex; gap: var(--space-3); flex-wrap: wrap; }
+.account__grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-6); align-items: start; }
+.account h2 { font-size: 1.35rem; margin: 0 0 var(--space-4); }
+.account__tools { display: grid; gap: var(--space-3); }
+.account__tool { display: flex; justify-content: space-between; align-items: center; gap: var(--space-4); text-decoration: none; color: inherit; }
+.account__tool h3 { margin: 0 0 4px; font-size: 1.1rem; }
+.account__tool p { margin: 0; font-size: 0.95rem; }
+.account__more { margin-top: var(--space-4); font-size: 0.95rem; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); }
+.check { display: flex; gap: var(--space-3); align-items: flex-start; margin: var(--space-3) 0 var(--space-4); font-size: 0.95rem; }
+.check input { width: 20px; height: 20px; margin-top: 2px; accent-color: var(--c-red); flex: none; }
+.account__status { margin-top: var(--space-4); }
+.account__loading { padding: var(--space-8) 0; text-align: center; }
+@media (max-width: 860px) {
+  .account__grid, .form-row { grid-template-columns: 1fr; }
+}

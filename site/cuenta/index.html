@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Mi cuenta · 56GO</title>
+<link rel="icon" href="../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../css/tokens.css"><link rel="stylesheet" href="../css/base.css">
+<link rel="stylesheet" href="../css/components.css"><link rel="stylesheet" href="../css/site.css">
+<link rel="stylesheet" href="../css/cuenta.css">
+</head>
+<body>
+<header data-site-header class="site-header"></header>
+<main id="contenido" class="wrap account">
+  <p class="account__loading" data-loading role="status">Cargando tu cuenta…</p>
+  <div class="notice notice--error" data-load-error role="alert" hidden>
+    <p>No pudimos cargar tu cuenta. Revisa tu conexión.</p>
+    <button class="btn btn--text" type="button" data-retry>Reintentar</button>
+  </div>
+  <div data-account hidden>
+    <div class="account__head">
+      <div><p class="eyebrow">Mi cuenta</p><h1 data-hello>Hola</h1></div>
+      <p class="account__actions">
+        <a class="btn btn--secondary" href="../admin/" data-panel-link hidden>Ir al panel del equipo</a>
+        <button class="btn btn--text" type="button" data-sign-out>Cerrar sesión</button>
+      </p>
+    </div>
+    <div class="account__grid">
+      <section aria-labelledby="tools-title">
+        <h2 id="tools-title">Mis herramientas</h2>
+        <div class="account__tools" data-tools>
+          <a class="card card--interactive account__tool" href="../studio.html">
+            <span><h3>Estudio de campañas</h3><p>Planifica campañas, prepara contenido y organiza contactos.</p></span>
+            <span class="tag tag--available">Demostración</span>
+          </a>
+        </div>
+        <p class="account__more">Las demás herramientas están en preparación. <a href="../index.html#herramientas">Ver el catálogo</a></p>
+      </section>
+      <section aria-labelledby="details-title">
+        <h2 id="details-title">Mis datos</h2>
+        <form id="details-form" class="card" novalidate>
+          <div class="field"><label for="d-name">Nombre</label><input id="d-name" type="text" autocomplete="name" maxlength="120"></div>
+          <div class="field"><label for="d-email">Correo</label><input id="d-email" type="email" disabled><span class="field__hint">Para cambiar tu correo, escríbenos a contacto@mi56go.cl.</span></div>
+          <div class="form-row">
+            <div class="field"><label for="d-business">Nombre del negocio</label><input id="d-business" type="text" autocomplete="organization" maxlength="120"></div>
+            <div class="field"><label for="d-industry">Rubro</label><select id="d-industry" data-industry></select></div>
+          </div>
+          <div class="form-row">
+            <div class="field"><label for="d-comuna">Comuna</label><input id="d-comuna" type="text" autocomplete="address-level2" maxlength="80"></div>
+            <div class="field"><label for="d-phone">WhatsApp</label><input id="d-phone" type="tel" autocomplete="tel" maxlength="30" placeholder="+56 9 …"></div>
+          </div>
+          <label class="check"><input id="d-consent" type="checkbox"><span>Quiero recibir novedades de 56GO por correo o WhatsApp. Puedes cambiarlo cuando quieras.</span></label>
+          <button class="btn btn--primary" id="details-submit" type="submit">Guardar cambios</button>
+          <div class="notice account__status" id="details-status" role="status" hidden><p></p></div>
+        </form>
+        <p class="account__more">Cómo usamos tus datos: <a href="../privacidad.html">política de privacidad</a>.</p>
+      </section>
+    </div>
+  </div>
+</main>
+<footer data-site-footer class="site-footer"></footer>
+<script src="../js/vendor/supabase.js"></script>
+<script type="module" src="../js/cuenta/account.js"></script>
+</body>
+</html>
