@@ -18,3 +18,10 @@
 @media (max-width: 860px) {
   .account__grid, .form-row { grid-template-columns: 1fr; }
 }
+
+/* Legal text */
+.legal { padding-block: var(--space-7) var(--space-8); max-width: 760px; }
+.legal h1 { font-size: clamp(2rem, 4vw, 2.8rem); }
+.legal h2 { font-size: 1.3rem; margin-top: var(--space-6); }
+.legal li { margin-bottom: var(--space-2); }
+.legal__date { margin-top: var(--space-6); font-size: 0.9rem; color: var(--c-ink-soft); }

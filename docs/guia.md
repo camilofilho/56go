@@ -1,0 +1,109 @@
+# 56GO · Guía de uso (etapas 1 y 2)
+
+## Qué hay
+
+- **Sitio público:** portada (`index.html`), política de privacidad en borrador (`privacidad.html`).
+- **Cuentas de cliente:** `cuenta/registro.html`, `cuenta/entrar.html`, `cuenta/` (Mi cuenta).
+- **Estudio de campañas:** `studio.html`, en demostración; pide iniciar sesión.
+- **Panel del equipo:** `admin/`, con Inicio, Clientes y Usuarios.
+- **Supabase:** proyecto `56go` (región São Paulo).
+
+## Configuración en Supabase (una sola vez)
+
+Entra a https://supabase.com/dashboard y abre el proyecto **56go**. Hazlo en este orden.
+
+### 1. Direcciones del sitio
+
+Authentication → URL Configuration.
+
+- **Site URL:** la dirección donde está publicado el sitio, por ejemplo `https://mi56go.cl`.
+- **Redirect URLs:** agrega estas dos (cambia el dominio si usas otro):
+  - `https://mi56go.cl/cuenta/index.html`
+  - `https://mi56go.cl/cuenta/restablecer.html`
+
+Si pruebas en tu computador, agrega también las mismas dos rutas con `http://localhost:3000`.
+
+### 2. Registro abierto, con confirmación de correo
+
+Authentication → Sign In / Providers → Email.
+
+- «Allow new users to sign up»: **activado**. Los clientes se registran solos.
+- «Confirm email»: **activado**. Nadie entra sin confirmar su correo.
+
+Registrarse no da acceso al panel: toda cuenta nueva es de tipo Cliente.
+
+### 3. Correo propio
+
+El correo incluido en Supabase permite muy pocos envíos por hora y no sirve para un sitio con registro abierto.
+
+Authentication → Emails → SMTP Settings → Enable Custom SMTP, con los datos de tu casilla de Hostinger:
+
+- Sender email: `contacto@mi56go.cl` · Sender name: `56GO`
+- Host: `smtp.hostinger.com` · Port: `465`
+- Username: `contacto@mi56go.cl` · Password: la de esa casilla
+
+Confirma estos valores en hPanel → Correos → Configuración, por si tu plan usa otros. La contraseña se escribe solo en ese formulario; no la pegues en el sitio ni en un chat.
+
+Después, en Authentication → Rate Limits, sube el límite de correos por hora (por ejemplo a 100).
+
+### 4. Entrar con Google
+
+1. En https://console.cloud.google.com crea un proyecto y abre «APIs y servicios» → «Pantalla de consentimiento de OAuth». Tipo Externo; nombre de la app `56GO`; tu correo de contacto.
+2. «Credenciales» → «Crear credenciales» → «ID de cliente de OAuth» → Aplicación web.
+   - Orígenes autorizados: `https://mi56go.cl`
+   - URI de redireccionamiento autorizado: `https://abxqyyividhkgbjzfsrf.supabase.co/auth/v1/callback`
+3. Copia el ID de cliente y el secreto en Supabase → Authentication → Sign In / Providers → Google, y actívalo.
+
+Mientras Google no esté configurado, el botón «Continuar con Google» mostrará un error de Supabase; el registro con correo funciona igual.
+
+### 5. Tu cuenta de administrador
+
+1. Authentication → Users → Add user → Send invitation → `contacto@mi56go.cl`.
+2. Abre el correo: el enlace te lleva al sitio, que te pasa a «Nueva contraseña». Define la tuya.
+3. SQL Editor → pega `supabase/migrations/0005_first_admin.sql` → Run. (O pídeselo a Claude.)
+
+Esa migración solo asciende una cuenta **invitada desde el panel de Supabase** y confirmada desde su correo. Una cuenta que alguien registre por su cuenta con esa dirección no sirve.
+
+## Clientes
+
+- Se registran en «Crear cuenta» y confirman su correo.
+- En su primer ingreso se les ofrece, de forma opcional, contar de su negocio y aceptar novedades.
+- En «Mi cuenta» ven sus herramientas y editan sus datos.
+- En el panel → **Clientes** (administrador y ventas) está la lista, con buscador.
+
+## Equipo
+
+Para sumar a alguien:
+
+1. Pídele que cree su cuenta en el sitio.
+2. Panel → Clientes → «Editar» en su cuenta.
+3. Elige Ventas, Editor o Administrador y guarda.
+
+Roles: **Administrador** (todo), **Ventas** (ve clientes), **Editor** (contenido, en etapas siguientes), **Cliente** (sin panel).
+
+Para suspender cualquier cuenta, desmarca «Cuenta activa». El sistema no permite que el único administrador se quite el rol o se suspenda.
+
+## Publicar en Hostinger
+
+Sube el **contenido** de la carpeta `site/` a `public_html`. No hay nada que compilar. Para actualizar, vuelve a subir los archivos que cambiaron.
+
+## Cambiar el contenido de la portada
+
+Las herramientas, rutas y fuentes están en `site/js/catalog-data.js`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
+
+## Política de privacidad
+
+`privacidad.html` es un borrador y lleva una marca que la oculta de los buscadores. Antes de publicarla como definitiva, hazla revisar por un abogado; después quita el aviso «Borrador» y la línea `<meta name="robots" content="noindex">`.
+
+## Claves
+
+En el sitio solo está la clave pública de Supabase (`site/js/config.js`). La clave secreta, la contraseña de la base, la de tu correo y el secreto de Google no están en ningún archivo.
+
+## Pruebas
+
+- `npm test` ejecuta las pruebas del sitio en Chrome.
+- `supabase/tests/*.sql` comprueban las reglas de acceso en el SQL Editor y no dejan datos.
+
+## Qué no hace todavía
+
+Páginas de producto, pago con Mercado Pago, CRM, blog y estudio de campañas real: etapas 3 a 7. Los datos del estudio se guardan solo en el navegador. El blog está oculto; sus artículos originales están en `legacy/blog-seeds.ts`.

@@ -40,6 +40,7 @@ export function footerHtml(base = '') {
       <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}</nav>
       <div class="site-footer__meta">
         <p>El estudio de campañas está en demostración.</p>
+        <a href="${base}privacidad.html">Política de privacidad</a>
         <a href="${base}admin/">Acceso del equipo</a>
       </div>
     </div>`;

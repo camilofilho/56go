@@ -209,3 +209,15 @@ test('a signed-in person who opens the available tool goes straight to it', asyn
   assert.equal(await page.locator('dialog[open] a[href="studio.html"]').innerText(), 'Abrir el estudio');
   await page.close();
 });
+
+test('the privacy policy is a labelled draft, kept out of search engines, and is linked from the footer', async () => {
+  const page = await browser.newPage();
+  await page.goto(`${server.url}/privacidad.html`);
+  assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
+  assert.ok(await page.getByText('Borrador').first().isVisible());
+  const text = await page.locator('main').innerText();
+  for (const expected of ['contacto@mi56go.cl', 'Supabase', 'Google', 'eliminar']) assert.ok(text.includes(expected), expected);
+  await page.goto(`${server.url}/index.html`);
+  assert.equal(await page.locator('footer a[href="privacidad.html"]').count(), 1);
+  await page.close();
+});
