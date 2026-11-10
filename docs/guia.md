@@ -17,11 +17,9 @@ Entra a https://supabase.com/dashboard y abre el proyecto **56go**. Hazlo en est
 Authentication → URL Configuration.
 
 - **Site URL:** la dirección donde está publicado el sitio, por ejemplo `https://mi56go.cl`.
-- **Redirect URLs:** agrega estas dos (cambia el dominio si usas otro):
-  - `https://mi56go.cl/cuenta/index.html`
-  - `https://mi56go.cl/cuenta/restablecer.html`
+- **Redirect URLs:** agrega `https://mi56go.cl/**` (cambia el dominio si usas otro). Si el sitio también responde con `www.`, agrega `https://www.mi56go.cl/**`.
 
-Si pruebas en tu computador, agrega también las mismas dos rutas con `http://localhost:3000`.
+Si pruebas en tu computador, agrega también `http://localhost:3000/**`. Sin esa entrada, los enlaces de confirmación que llevan a una herramienta te devolverían a la dirección del Site URL.
 
 ### 2. Registro abierto, con confirmación de correo
 
@@ -31,6 +29,8 @@ Authentication → Sign In / Providers → Email.
 - «Confirm email»: **activado**. Nadie entra sin confirmar su correo.
 
 Registrarse no da acceso al panel: toda cuenta nueva es de tipo Cliente.
+
+Opcional: en Authentication → Policies (o Password Security) puedes activar la protección contra contraseñas filtradas, si tu plan de Supabase la incluye.
 
 ### 3. Correo propio
 
@@ -64,6 +64,8 @@ No hace falta invitar a nadie desde Supabase.
 2. Abre el correo de confirmación y sigue el enlace.
 3. Comprueba que puedes entrar a «Mi cuenta» con tu contraseña.
 4. Pídele a Claude que te convierta en administrador, o pega `supabase/migrations/0005_first_admin.sql` en el SQL Editor y pulsa Run.
+
+**Estado:** hecho el 10 de noviembre de 2026. `contacto@mi56go.cl` es administrador; no hay que repetir estos pasos.
 
 El paso 3 importa: si no pudieras entrar con tu contraseña, no ejecutes el paso 4 y avisa.
 

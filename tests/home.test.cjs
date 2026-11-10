@@ -221,3 +221,14 @@ test('the privacy policy is a labelled draft, kept out of search engines, and is
   assert.equal(await page.locator('footer a[href="privacidad.html"]').count(), 1);
   await page.close();
 });
+
+test('the access section invites people to create their free account, now that accounts exist', async () => {
+  const page = await open();
+  const section = page.locator('#acceso');
+  const text = await section.innerText();
+  assert.equal(/cuentas y los pagos se habilitarán|Cuando se habiliten las cuentas/.test(text), false);
+  assert.ok(text.includes('Crea tu cuenta gratis'));
+  assert.equal(await section.locator('a[href="cuenta/registro.html"]').count() >= 1, true);
+  assert.ok(text.includes('pagos'), 'still says payments are not available yet');
+  await page.close();
+});
