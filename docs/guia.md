@@ -96,9 +96,19 @@ Sube el **contenido** de la carpeta `site/` a `public_html`. No hay nada que com
 
 Las herramientas, rutas y fuentes están en `site/js/catalog-data.js`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
 
-## Política de privacidad
+## Política de privacidad y aviso
 
-`privacidad.html` es un borrador y lleva una marca que la oculta de los buscadores. Antes de publicarla como definitiva, hazla revisar por un abogado; después quita el aviso «Borrador» y la línea `<meta name="robots" content="noindex">`.
+- **Aviso de primera visita:** una tarjeta en la esquina informa qué datos se piden y que no hay cookies de publicidad. Se cierra con «Entendido» y no vuelve a salir. Es informativa: el sitio no usa cookies de seguimiento, así que no pide consentimiento ahí. El permiso para enviar novedades se pide aparte, con una casilla desmarcada.
+- **Política completa:** se abre en una ventana flotante desde el aviso, el pie de página y el formulario de registro, y también existe como página propia (`privacidad.html`).
+- **El texto** está en `site/js/privacy-content.js`. Después de editarlo ejecuta `npm run prerender`. Si el cambio es importante, sube `POLICY_VERSION` en ese archivo: el aviso se vuelve a mostrar a todos.
+
+Sigue las exigencias de información de la Ley N° 19.628 y de la Ley N° 21.719 (responsable, datos, finalidades y fundamento, encargados, transferencia al extranjero, conservación, derechos y cómo ejercerlos). Antes de darla por definitiva:
+
+1. Completa **razón social, RUT y domicilio** del responsable (hoy dice «por completar»).
+2. Hazla revisar por un abogado.
+3. Quita el aviso «Borrador» y la línea `<meta name="robots" content="noindex">` de `privacidad.html`.
+
+Compromisos que la política asume y que debes poder cumplir: responder solicitudes sobre datos dentro de 30 días corridos y eliminar los datos de una cuenta dentro de 30 días cuando lo pidan.
 
 ## Claves
 

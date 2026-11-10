@@ -1,6 +1,10 @@
 // Bits shared by the customer sign-in and sign-up pages.
 import { signInWithGoogle } from '../auth.js';
 import { safeReturn } from '../access.js';
+import { initPrivacy } from '../privacy.js';
+
+// The forms carry their own notice next to the fields; the policy link opens in a floating window.
+initPrivacy({ base: '../', notice: false });
 
 export const NETWORK = 'No pudimos conectar. Inténtalo de nuevo';
 export const RATE = 'Enviamos demasiados correos en poco tiempo. Inténtalo en unos minutos.';

@@ -24,7 +24,15 @@ function startServer() {
 async function launchBrowser() {
   const browser = await chromium.launch({ channel: 'chrome', args: ['--no-sandbox'] });
   const newPage = browser.newPage.bind(browser);
-  browser.newPage = async (opts) => { const p = await newPage(opts); p.setDefaultTimeout(4000); return p; };
+  // Tests start as a returning visitor who already dismissed the privacy notice, so the floating
+  // card never sits over what a test clicks. Pass { showPrivacyNotice: true } to see it.
+  browser.newPage = async (opts = {}) => {
+    const { showPrivacyNotice, ...rest } = opts;
+    const p = await newPage(rest);
+    p.setDefaultTimeout(4000);
+    if (!showPrivacyNotice) await p.addInitScript(() => { try { localStorage.setItem('56go-privacy-seen', 'any'); } catch {} });
+    return p;
+  };
   return browser;
 }
 

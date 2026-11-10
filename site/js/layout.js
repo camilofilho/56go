@@ -1,6 +1,7 @@
 // Shared header and footer for public pages.
 import { hasStoredSession } from './access.js';
 import { SUPABASE_PROJECT_REF } from './config.js';
+import { initPrivacy } from './privacy.js';
 
 const NAV = [
   ['Herramientas', 'index.html#herramientas'],
@@ -47,7 +48,8 @@ export function footerHtml(base = '') {
 }
 
 // base: path from the current page to the site root ('' on root pages, '../' one folder down).
-export function renderLayout({ base = '' } = {}) {
+export function renderLayout({ base = '', privacyNotice = true, privacyWindow = true } = {}) {
+  if (privacyWindow) initPrivacy({ base, notice: privacyNotice });
   const header = document.querySelector('[data-site-header]');
   if (header) {
     header.classList.add('site-header');

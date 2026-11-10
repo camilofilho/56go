@@ -8,7 +8,7 @@ import { escapeHtml as h } from '../text.js';
 const INDUSTRIES = ['Comercio', 'Gastronomía', 'Servicios', 'Belleza y bienestar', 'Construcción', 'Turismo',
   'Agro y alimentos', 'Manufactura y artesanía', 'Salud', 'Educación', 'Tecnología', 'Otro'];
 
-renderLayout({ base: '../' });
+renderLayout({ base: '../', privacyNotice: false });
 
 const rawDestination = new URLSearchParams(location.search).get('destino');
 const destination = rawDestination ? safeReturn(rawDestination, location.href, '') : '';
