@@ -1,0 +1,50 @@
+// Shared header and footer for public pages.
+const NAV = [
+  ['Herramientas', 'index.html#herramientas'],
+  ['Educación', 'index.html#educacion'],
+  ['Información', 'index.html#informacion'],
+  ['Acceso', 'index.html#acceso'],
+];
+
+function brand() {
+  return `<a class="brand" href="index.html" aria-label="56GO, inicio">
+    <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>`;
+}
+
+export function renderLayout() {
+  const header = document.querySelector('[data-site-header]');
+  if (header) {
+    header.classList.add('site-header');
+    header.innerHTML = `<div class="wrap site-header__in">
+      ${brand()}
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Principal">
+        ${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}
+        <a class="btn btn--primary site-header__cta" href="studio.html">Probar la demo</a>
+      </nav>
+    </div>`;
+    const toggle = header.querySelector('[data-nav-toggle]');
+    toggle.addEventListener('click', () => {
+      const open = header.classList.toggle('is-open');
+      toggle.setAttribute('aria-expanded', String(open));
+    });
+    header.querySelector('nav').addEventListener('click', (e) => {
+      if (e.target.closest('a')) { header.classList.remove('is-open'); toggle.setAttribute('aria-expanded', 'false'); }
+    });
+  }
+  const footer = document.querySelector('[data-site-footer]');
+  if (footer) {
+    footer.classList.add('site-footer');
+    footer.innerHTML = `<div class="wrap site-footer__in">
+      <div>${brand()}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
+      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
+      <div class="site-footer__meta">
+        <p>El estudio de campañas está en demostración.</p>
+        <a href="admin/">Acceso del equipo</a>
+      </div>
+    </div>`;
+  }
+}
