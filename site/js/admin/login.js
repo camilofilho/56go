@@ -1,6 +1,6 @@
-import { signIn, requestPasswordReset, getSession, getProfile } from '../auth.js';
-import { safeDestination, decideAccess } from '../access.js';
-import { openModal } from '../modal.js';
+import { signIn, getSession, getProfile } from '../auth.js';
+import { safeDestination, decideAccess, isStaff } from '../access.js';
+import { openForgotDialog } from '../forgot.js';
 
 const form = document.querySelector('#login-form');
 const button = document.querySelector('#login-submit');
@@ -9,13 +9,24 @@ const destination = safeDestination(new URLSearchParams(location.search).get('de
 
 const MESSAGES = {
   credentials: 'Correo o contraseña incorrectos',
-  inactive: 'Tu cuenta está desactivada o aún no ha sido activada. Pide acceso a un administrador.',
+  inactive: 'Tu cuenta está suspendida. Escríbenos a contacto@mi56go.cl si crees que es un error.',
+  unconfirmed: 'Confirma tu correo para entrar. Revisa el mensaje que te enviamos al crear la cuenta.',
+  rate: 'Demasiados intentos en poco tiempo. Espera unos minutos e inténtalo de nuevo.',
   network: 'No pudimos conectar. Inténtalo de nuevo',
 };
 
 function showError(text) {
   errorBox.querySelector('p').textContent = text;
   errorBox.hidden = !text;
+}
+// A customer account is valid but has nothing to do in the panel: say so and point to their own page.
+function showNoPanelAccess() {
+  const p = errorBox.querySelector('p');
+  p.textContent = 'Esta cuenta no tiene acceso al panel. ';
+  const link = document.createElement('a');
+  link.href = '../cuenta/'; link.textContent = 'Ir a mi cuenta';
+  p.append(link);
+  errorBox.hidden = false;
 }
 
 if (new URLSearchParams(location.search).get('motivo') === 'inactiva') showError(MESSAGES.inactive);
@@ -24,7 +35,7 @@ if (new URLSearchParams(location.search).get('motivo') === 'inactiva') showError
 (async () => {
   try {
     const session = await getSession();
-    if (session && decideAccess(session, await getProfile()) === 'allow') location.replace(destination);
+    if (session && decideAccess(session, await getProfile(), 'panel') === 'allow') location.replace(destination);
   } catch { /* stay on the form */ }
 })();
 
@@ -40,39 +51,12 @@ form.addEventListener('submit', async (event) => {
   button.textContent = 'Entrando…';
   showError('');
   const result = await signIn(email, password);
-  if (result.ok) { location.assign(destination); return; }
-  showError(MESSAGES[result.reason] || MESSAGES.network);
+  if (result.ok && isStaff(result.profile)) { location.assign(destination); return; }
+  if (result.ok) showNoPanelAccess();
+  else showError(MESSAGES[result.reason] || MESSAGES.network);
   busy = false;
   button.disabled = false;
   button.textContent = 'Entrar';
 });
 
-document.querySelector('#forgot').addEventListener('click', () => {
-  const box = document.createElement('div');
-  box.innerHTML = `
-    <p>Escribe tu correo y te enviaremos un enlace para definir una nueva contraseña.</p>
-    <form novalidate>
-      <div class="field"><label for="recover-email">Correo</label><input id="recover-email" type="email" autocomplete="username" required></div>
-      <div class="notice" role="status" hidden><p></p></div>
-      <p class="modal__actions"><button class="btn btn--primary" type="submit">Enviar enlace</button></p>
-    </form>`;
-  const recoverForm = box.querySelector('form');
-  const status = box.querySelector('.notice');
-  const input = box.querySelector('#recover-email');
-  input.value = form.email.value.trim();
-  recoverForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    const submit = recoverForm.querySelector('button');
-    if (submit.disabled || !input.value.trim()) return;
-    submit.disabled = true;
-    const result = await requestPasswordReset(input.value.trim());
-    status.classList.toggle('notice--error', !result.ok);
-    status.querySelector('p').textContent = result.ok
-      ? 'Si el correo está registrado, te enviamos un enlace. Revisa tu bandeja de entrada.'
-      : MESSAGES.network;
-    status.hidden = false;
-    submit.disabled = result.ok;
-  });
-  openModal({ title: 'Recuperar contraseña', content: box });
-  input.focus();
-});
+document.querySelector('#forgot').addEventListener('click', () => openForgotDialog(form.email.value.trim()));

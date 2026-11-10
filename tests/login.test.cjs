@@ -49,7 +49,7 @@ test('a destination outside the admin folder is ignored', async () => {
 test('inactive account is signed out again and told so', async () => {
   const { page, mock } = await openLogin({ profiles: [] });
   await submit(page);
-  await page.getByText(/Tu cuenta está desactivada/).waitFor();
+  await page.getByText(/Tu cuenta está suspendida/).waitFor();
   assert.ok(mock.calls.logout >= 1, 'signed out');
   assert.match(page.url(), /login\.html/);
   await page.close();
@@ -88,7 +88,7 @@ test('reset page: mismatched passwords send nothing', async () => {
   const page = await browser.newPage();
   const mock = await mockSupabase(page, {});
   await seedSession(page, makeSession());
-  await page.goto(`${server.url}/admin/restablecer.html`);
+  await page.goto(`${server.url}/cuenta/restablecer.html`);
   await page.locator('#reset-form').waitFor();
   await page.fill('#new-password', 'nuevaclave123');
   await page.fill('#repeat-password', 'otraclave123');
@@ -102,7 +102,7 @@ test('reset page: matching passwords update and confirm', async () => {
   const page = await browser.newPage();
   const mock = await mockSupabase(page, {});
   await seedSession(page, makeSession());
-  await page.goto(`${server.url}/admin/restablecer.html`);
+  await page.goto(`${server.url}/cuenta/restablecer.html`);
   await page.fill('#new-password', 'nuevaclave123');
   await page.fill('#repeat-password', 'nuevaclave123');
   await page.click('#reset-submit');
@@ -114,10 +114,10 @@ test('reset page: matching passwords update and confirm', async () => {
 test('reset page: without a recovery session the link is reported as expired', async () => {
   const page = await browser.newPage();
   await mockSupabase(page, {});
-  await page.goto(`${server.url}/admin/restablecer.html`);
+  await page.goto(`${server.url}/cuenta/restablecer.html`);
   await page.getByText('El enlace venció').waitFor();
   assert.equal(await page.locator('#reset-form').isVisible(), false);
-  assert.equal(await page.locator('a[href="login.html"]').count() >= 1, true);
+  assert.equal(await page.locator('a[href="entrar.html"]').count() >= 1, true);
   await page.close();
 });
 
@@ -141,7 +141,7 @@ test('a connection failure right after a correct password asks to retry, not "ac
   await submit(page);
   // The Supabase client retries a dropped request three times (about 7 s) before giving up.
   await page.getByText('No pudimos conectar').waitFor({ timeout: 12000 });
-  assert.equal(await page.getByText('Tu cuenta está desactivada').count(), 0);
+  assert.equal(await page.getByText('Tu cuenta está suspendida').count(), 0);
   assert.ok(mock.calls.logout >= 1, 'the half-open session is closed');
   assert.equal(await page.locator('#login-submit').isDisabled(), false);
   await page.close();

@@ -102,7 +102,7 @@ test('expired session inside the panel goes to login with the destination', asyn
 test('signed-in but inactive account is signed out and told why', async () => {
   const { page, mock } = await openPanel({ profiles: [] });
   await page.waitForURL(/\/admin\/login\.html\?motivo=inactiva/);
-  await page.getByText(/Tu cuenta está desactivada/).waitFor();
+  await page.getByText(/Tu cuenta está suspendida/).waitFor();
   assert.ok(mock.calls.logout >= 1);
   await page.close();
 });

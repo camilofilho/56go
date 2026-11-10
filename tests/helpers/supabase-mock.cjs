@@ -16,7 +16,7 @@ const json = (body, status = 200) => ({ status, contentType: 'application/json',
 
 // opts: { login: 'ok'|'bad'|'abort', loginDelay, profiles: [...], profilesStatus }
 async function mockSupabase(page, opts = {}) {
-  const calls = { token: 0, logout: 0, recover: 0, userUpdate: 0, rpc: [] };
+  const calls = { token: 0, logout: 0, recover: 0, userUpdate: 0, rpc: [], signup: [], resend: 0, authorize: [], patches: [] };
   const session = makeSession();
   await page.route(`https://${REF}.supabase.co/**`, async (route) => {
     const req = route.request();
@@ -28,12 +28,31 @@ async function mockSupabase(page, opts = {}) {
       calls.token += 1;
       if (opts.loginDelay) await new Promise((r) => setTimeout(r, opts.loginDelay));
       if (opts.login === 'abort') return route.abort();
+      if (opts.login === 'unconfirmed') return route.fulfill(json({ code: 400, error_code: 'email_not_confirmed', msg: 'Email not confirmed' }, 400));
       if (opts.login === 'bad') return route.fulfill(json({ code: 400, error_code: 'invalid_credentials', msg: 'Invalid login credentials' }, 400));
       return route.fulfill(json(session));
+    }
+    if (url.pathname === '/auth/v1/signup') {
+      calls.signup.push(req.postDataJSON());
+      if (opts.signup === 'rate') return route.fulfill(json({ code: 429, error_code: 'over_email_send_rate_limit', msg: 'email rate limit exceeded' }, 429));
+      if (opts.signup === 'abort') return route.abort();
+      // With email confirmation on, Supabase answers the same way for new and existing addresses: a user and no session.
+      return route.fulfill(json({ id: '22222222-2222-4222-8222-222222222222', aud: 'authenticated', role: 'authenticated', email: req.postDataJSON().email, identities: opts.signup === 'existing' ? [] : [{}], user_metadata: {} }));
+    }
+    if (url.pathname === '/auth/v1/resend') { calls.resend += 1; return route.fulfill(json({})); }
+    if (url.pathname === '/auth/v1/authorize') {
+      calls.authorize.push(url);
+      return route.fulfill({ status: 200, contentType: 'text/html', body: '<title>google</title><p id="google">Google</p>' });
     }
     if (url.pathname === '/auth/v1/logout') { calls.logout += 1; return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } }); }
     if (url.pathname === '/auth/v1/recover') { calls.recover += 1; return route.fulfill(json({})); }
     if (url.pathname === '/auth/v1/user') { calls.userUpdate += 1; return route.fulfill(json(session.user)); }
+    if (url.pathname === '/rest/v1/profiles' && req.method() === 'PATCH') {
+      calls.patches.push(req.postDataJSON());
+      if (opts.patch === 'abort') return route.abort();
+      if (opts.patchStatus) return route.fulfill(json({ message: 'error' }, opts.patchStatus));
+      return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+    }
     if (url.pathname === '/rest/v1/profiles') {
       if (opts.profilesAbort) return route.abort();
       if (opts.profilesStatus) return route.fulfill(json({ message: 'JWT expired' }, opts.profilesStatus));

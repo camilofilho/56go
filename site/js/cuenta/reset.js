@@ -46,7 +46,7 @@ form.addEventListener('submit', async (event) => {
     status.hidden = true;
     say('Tu contraseña fue actualizada.');
     const link = document.createElement('a');
-    link.href = './'; link.className = 'btn btn--primary'; link.textContent = 'Ir al panel';
+    link.href = './'; link.className = 'btn btn--primary'; link.textContent = 'Ir a mi cuenta';
     link.style.marginTop = 'var(--space-4)';
     status.after(link);
     return;

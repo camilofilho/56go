@@ -116,7 +116,7 @@ test('an invitation or recovery link that lands on the home page is sent to the 
     const page = await browser.newPage();
     await page.route('https://*.supabase.co/**', (r) => r.abort());
     await page.goto(`${server.url}/index.html${hash}`);
-    await page.waitForURL(/\/admin\/restablecer\.html/);
+    await page.waitForURL(/\/cuenta\/restablecer\.html/);
     assert.equal(new URL(page.url()).hash, hash);
     await page.close();
   }
@@ -148,4 +148,14 @@ test('the static copy inside index.html matches the catalog data', async () => {
   const fs = require('node:fs');
   const current = fs.readFileSync(require('node:path').join(__dirname, '../site/index.html'), 'utf8');
   assert.equal(await prerender(current), current, 'run `npm run prerender` after changing catalog-data.js or layout.js');
+});
+
+test('a confirmation or Google return that lands on the home page goes to the account page', async () => {
+  const page = await browser.newPage();
+  await page.route('https://*.supabase.co/**', (r) => r.abort());
+  const hash = '#access_token=abc&refresh_token=def&type=signup';
+  await page.goto(`${server.url}/index.html${hash}`);
+  await page.waitForURL(/\/cuenta\/index\.html/);
+  assert.equal(new URL(page.url()).hash, hash);
+  await page.close();
 });
