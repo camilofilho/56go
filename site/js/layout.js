@@ -1,4 +1,7 @@
 // Shared header and footer for public pages.
+import { hasStoredSession } from './access.js';
+import { SUPABASE_PROJECT_REF } from './config.js';
+
 const NAV = [
   ['Herramientas', 'index.html#herramientas'],
   ['Educación', 'index.html#educacion'],
@@ -11,6 +14,10 @@ function brand(base) {
     <img src="${base}assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>`;
 }
 
+export function signedIn() {
+  try { return hasStoredSession(window.localStorage, SUPABASE_PROJECT_REF); } catch { return false; }
+}
+
 // Pure markup, also written into index.html by scripts/prerender.mjs so the page has navigation without JavaScript.
 export function headerHtml(base = '') {
   return `<div class="wrap site-header__in">
@@ -21,6 +28,7 @@ export function headerHtml(base = '') {
       </button>
       <nav id="site-nav" aria-label="Principal">
         ${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}
+        <a href="${base}cuenta/entrar.html" data-account-link>Entrar</a>
         <a class="btn btn--primary site-header__cta" href="${base}studio.html">Probar la demo</a>
       </nav>
     </div>`;
@@ -43,6 +51,13 @@ export function renderLayout({ base = '' } = {}) {
   if (header) {
     header.classList.add('site-header');
     header.innerHTML = headerHtml(base);
+    // Signed-in people get a link to their account. This only reads the browser's stored session;
+    // the account page itself checks it properly.
+    if (signedIn()) {
+      const link = header.querySelector('[data-account-link]');
+      link.textContent = 'Mi cuenta';
+      link.setAttribute('href', `${base}cuenta/`);
+    }
     const toggle = header.querySelector('[data-nav-toggle]');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('is-open');

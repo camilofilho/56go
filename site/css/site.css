@@ -188,3 +188,7 @@
 .syllabus li { counter-increment: s; display: flex; justify-content: space-between; gap: var(--space-4); padding: 12px 0; border-bottom: 1px solid var(--c-line); color: var(--c-ink-strong); }
 .syllabus li span::before { content: counter(s) ". "; color: var(--c-red-press); font-weight: 700; }
 .syllabus small { color: var(--c-ink-soft); white-space: nowrap; }
+
+/* Create-account window */
+.join { display: grid; gap: var(--space-3); margin: var(--space-5) 0 var(--space-4); }
+.join__alt { font-size: 0.95rem; margin: 0; }

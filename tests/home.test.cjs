@@ -1,6 +1,7 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const { startServer, launchBrowser } = require('./helpers/server.cjs');
+const { seedSession, makeSession } = require('./helpers/supabase-mock.cjs');
 
 let server, browser;
 test.before(async () => { server = await startServer(); browser = await launchBrowser(); });
@@ -153,9 +154,58 @@ test('the static copy inside index.html matches the catalog data', async () => {
 test('a confirmation or Google return that lands on the home page goes to the account page', async () => {
   const page = await browser.newPage();
   await page.route('https://*.supabase.co/**', (r) => r.abort());
+  const visited = [];
+  page.on('framenavigated', (f) => { if (f === page.mainFrame()) visited.push(f.url()); });
   const hash = '#access_token=abc&refresh_token=def&type=signup';
   await page.goto(`${server.url}/index.html${hash}`);
-  await page.waitForURL(/\/cuenta\/index\.html/);
-  assert.equal(new URL(page.url()).hash, hash);
+  await page.waitForFunction(() => location.pathname.startsWith('/cuenta/'));
+  assert.ok(visited.includes(`${server.url}/cuenta/index.html${hash}`), visited.join(' | '));
+  await page.close();
+});
+
+test('the header offers «Entrar» to visitors and «Mi cuenta» to signed-in people', async () => {
+  let page = await open();
+  let link = page.locator('header [data-account-link]');
+  assert.equal((await link.innerText()).trim(), 'Entrar');
+  assert.equal(await link.getAttribute('href'), 'cuenta/entrar.html');
+  await page.close();
+  page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await seedSession(page, makeSession());
+  await page.goto(`${server.url}/index.html`);
+  link = page.locator('header [data-account-link]');
+  await page.waitForFunction(() => document.querySelector('header [data-account-link]')?.textContent.trim() === 'Mi cuenta');
+  assert.equal(await link.getAttribute('href'), 'cuenta/');
+  await page.close();
+});
+
+test('the home page does not load the Supabase client', async () => {
+  const page = await browser.newPage({ reducedMotion: 'reduce' });
+  const loaded = [];
+  page.on('request', (r) => loaded.push(r.url()));
+  await page.goto(`${server.url}/index.html`);
+  await page.locator('[data-tool]').first().waitFor();
+  assert.equal(loaded.some((u) => /vendor\/supabase\.js|supabase\.co/.test(u)), false);
+  await page.close();
+});
+
+test('a visitor who opens the available tool is invited to create a free account', async () => {
+  const page = await open();
+  await page.click('[data-tool="planificador"]');
+  await page.locator('dialog[open]').getByRole('button', { name: 'Crea tu cuenta gratis para usarla' }).click();
+  const dialog = page.locator('dialog[open]');
+  const google = dialog.getByRole('link', { name: 'Continuar con Google' });
+  assert.equal(await google.getAttribute('href'), 'cuenta/registro.html?google=1&destino=%2Fstudio.html');
+  assert.equal(await dialog.getByRole('link', { name: 'Registrarme con mi correo' }).getAttribute('href'), 'cuenta/registro.html?destino=%2Fstudio.html');
+  assert.equal(await dialog.getByRole('link', { name: 'Ya tengo cuenta' }).getAttribute('href'), 'cuenta/entrar.html?destino=%2Fstudio.html');
+  assert.equal(await dialog.locator('a[href="studio.html"]').count(), 0);
+  await page.close();
+});
+
+test('a signed-in person who opens the available tool goes straight to it', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await seedSession(page, makeSession());
+  await page.goto(`${server.url}/index.html`);
+  await page.click('[data-tool="planificador"]');
+  assert.equal(await page.locator('dialog[open] a[href="studio.html"]').innerText(), 'Abrir el estudio');
   await page.close();
 });

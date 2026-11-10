@@ -8,7 +8,13 @@
 <link rel="stylesheet" href="css/tokens.css">
 <link rel="stylesheet" href="css/studio.css">
 </head>
-<body class="studio">
+<body class="studio" data-locked>
+<div class="studio-gate" data-gate>
+  <img src="assets/icon.svg" alt="" width="56" height="50">
+  <h1>Estudio de campañas</h1>
+  <p>Entra a tu cuenta para usar el estudio. Es gratis.</p>
+  <p><a class="gate-btn" href="cuenta/entrar.html?destino=%2Fstudio.html">Entrar</a> <a href="cuenta/registro.html?destino=%2Fstudio.html">Crear cuenta</a></p>
+</div>
 <aside>
   <a class="brand" href="index.html" title="Volver a 56GO"><img src="assets/icon.svg" alt=""><b>56GO<span>ESTUDIO DE CAMPAÑAS</span></b></a>
   <div class="workspace"><span class="avatar">56</span><div>Mi espacio de trabajo<small>Versión de demostración</small></div></div>
@@ -17,6 +23,7 @@
   <div class="sidebar-bottom">
     <div class="help"><b>De una idea a una campaña.</b><p>Todo tu marketing, conectado en un solo lugar.</p><button onclick="wizard()">Crear mi campaña ↗</button></div>
     <button class="profile" onclick="go('conexiones')"><span class="avatar">TÚ</span><span>Espacio de prueba<small>Ver conexiones</small></span></button>
+    <a class="account-link" href="cuenta/">Mi cuenta</a>
   </div>
 </aside>
 <main>
@@ -28,5 +35,7 @@
 <dialog id="modal"></dialog>
 <div id="toast" role="status"></div>
 <script src="js/studio/app.js"></script>
+<script src="js/vendor/supabase.js"></script>
+<script type="module" src="js/studio/guard.js"></script>
 </body>
 </html>
