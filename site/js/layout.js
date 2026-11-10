@@ -11,11 +11,9 @@ function brand() {
     <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>`;
 }
 
-export function renderLayout() {
-  const header = document.querySelector('[data-site-header]');
-  if (header) {
-    header.classList.add('site-header');
-    header.innerHTML = `<div class="wrap site-header__in">
+// Pure markup, also written into index.html by scripts/prerender.mjs so the page has navigation without JavaScript.
+export function headerHtml() {
+  return `<div class="wrap site-header__in">
       ${brand()}
       <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Menú</span>
@@ -26,6 +24,24 @@ export function renderLayout() {
         <a class="btn btn--primary site-header__cta" href="studio.html">Probar la demo</a>
       </nav>
     </div>`;
+}
+
+export function footerHtml() {
+  return `<div class="wrap site-footer__in">
+      <div>${brand()}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
+      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
+      <div class="site-footer__meta">
+        <p>El estudio de campañas está en demostración.</p>
+        <a href="admin/">Acceso del equipo</a>
+      </div>
+    </div>`;
+}
+
+export function renderLayout() {
+  const header = document.querySelector('[data-site-header]');
+  if (header) {
+    header.classList.add('site-header');
+    header.innerHTML = headerHtml();
     const toggle = header.querySelector('[data-nav-toggle]');
     toggle.addEventListener('click', () => {
       const open = header.classList.toggle('is-open');
@@ -38,13 +54,6 @@ export function renderLayout() {
   const footer = document.querySelector('[data-site-footer]');
   if (footer) {
     footer.classList.add('site-footer');
-    footer.innerHTML = `<div class="wrap site-footer__in">
-      <div>${brand()}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
-      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${href}">${label}</a>`).join('')}</nav>
-      <div class="site-footer__meta">
-        <p>El estudio de campañas está en demostración.</p>
-        <a href="admin/">Acceso del equipo</a>
-      </div>
-    </div>`;
+    footer.innerHTML = footerHtml();
   }
 }

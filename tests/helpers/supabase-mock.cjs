@@ -35,6 +35,7 @@ async function mockSupabase(page, opts = {}) {
     if (url.pathname === '/auth/v1/recover') { calls.recover += 1; return route.fulfill(json({})); }
     if (url.pathname === '/auth/v1/user') { calls.userUpdate += 1; return route.fulfill(json(session.user)); }
     if (url.pathname === '/rest/v1/profiles') {
+      if (opts.profilesAbort) return route.abort();
       if (opts.profilesStatus) return route.fulfill(json({ message: 'JWT expired' }, opts.profilesStatus));
       const all = opts.profiles || [];
       const idFilter = url.searchParams.get('id');

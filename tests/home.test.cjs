@@ -110,3 +110,42 @@ test('no horizontal overflow on a phone', async () => {
   assert.ok(await page.locator('header nav a').first().isVisible());
   await page.close();
 });
+
+test('an invitation or recovery link that lands on the home page is sent to the password page', async () => {
+  for (const hash of ['#access_token=abc&refresh_token=def&type=invite', '#error=access_denied&error_code=otp_expired']) {
+    const page = await browser.newPage();
+    await page.route('https://*.supabase.co/**', (r) => r.abort());
+    await page.goto(`${server.url}/index.html${hash}`);
+    await page.waitForURL(/\/admin\/restablecer\.html/);
+    assert.equal(new URL(page.url()).hash, hash);
+    await page.close();
+  }
+});
+
+test('an ordinary section link on the home page is not redirected', async () => {
+  const page = await open();
+  await page.goto(`${server.url}/index.html#herramientas`);
+  await page.waitForTimeout(300);
+  assert.match(page.url(), /index\.html#herramientas$/);
+  await page.close();
+});
+
+test('with JavaScript off, navigation, tools, routes and sources are still on the page', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(`${server.url}/index.html`);
+  assert.equal(await page.locator('#tool-grid [data-tool]').count(), 9);
+  assert.equal(await page.locator('#route-grid [data-route]').count(), 3);
+  assert.ok(await page.locator('#source-grid a[href^="https://"]').count() >= 5);
+  assert.equal(await page.locator('header[data-site-header] nav a[href*="#"]').count(), 4);
+  assert.equal(await page.locator('footer[data-site-footer] a[href="admin/"]').count(), 1);
+  assert.ok(await page.getByText('Cotizador en PDF').isVisible());
+  await ctx.close();
+});
+
+test('the static copy inside index.html matches the catalog data', async () => {
+  const { prerender } = await import('../scripts/prerender.mjs');
+  const fs = require('node:fs');
+  const current = fs.readFileSync(require('node:path').join(__dirname, '../site/index.html'), 'utf8');
+  assert.equal(await prerender(current), current, 'run `npm run prerender` after changing catalog-data.js or layout.js');
+});

@@ -28,8 +28,14 @@ export async function signIn(email, password) {
     return { ok: false, reason: 'network' };
   }
   if (result.error) return { ok: false, reason: isNetworkError(result.error) ? 'network' : 'credentials' };
-  let profile = null;
-  try { profile = await getProfile(); } catch { profile = null; }
+  let profile;
+  try {
+    profile = await getProfile();
+  } catch {
+    // Could not check the account (connection dropped): close the half-open session and ask to retry.
+    await signOut();
+    return { ok: false, reason: 'network' };
+  }
   if (!profile || !profile.active) {
     await signOut();
     return { ok: false, reason: 'inactive' };

@@ -135,3 +135,14 @@ test('the decorative stripes do not run behind the side headline', async () => {
   assert.ok(gap >= 0, `stripe starts ${-gap}px inside the headline`);
   await page.close();
 });
+
+test('a connection failure right after a correct password asks to retry, not "account disabled"', async () => {
+  const { page, mock } = await openLogin({ login: 'ok', profilesAbort: true });
+  await submit(page);
+  // The Supabase client retries a dropped request three times (about 7 s) before giving up.
+  await page.getByText('No pudimos conectar').waitFor({ timeout: 12000 });
+  assert.equal(await page.getByText('Tu cuenta está desactivada').count(), 0);
+  assert.ok(mock.calls.logout >= 1, 'the half-open session is closed');
+  assert.equal(await page.locator('#login-submit').isDisabled(), false);
+  await page.close();
+});
