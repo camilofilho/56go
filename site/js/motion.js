@@ -78,7 +78,7 @@ function initMicro({ animate, hover, press }) {
     animate(el, { scale: 0.97 }, { duration: 0.1 });
     return () => animate(el, { scale: 1 }, { type: 'spring', stiffness: 500, damping: 24 });
   });
-  hover('.card--interactive, .path', (el) => {
+  hover('.card--interactive', (el) => {
     animate(el, { y: -4 }, { type: 'spring', stiffness: 320, damping: 22 });
     return () => animate(el, { y: 0 }, { type: 'spring', stiffness: 320, damping: 26 });
   });

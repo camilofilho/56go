@@ -81,9 +81,9 @@ test('blog is hidden and the footer links to the admin panel', async () => {
   await page.close();
 });
 
-test('has all seven sections and the real logo', async () => {
+test('has its six sections and the real logo', async () => {
   const page = await open();
-  for (const id of ['inicio', 'caminos', 'herramientas', 'educacion', 'informacion', 'acceso', 'cierre']) {
+  for (const id of ['inicio', 'herramientas', 'educacion', 'informacion', 'acceso', 'cierre']) {
     assert.equal(await page.locator(`#${id}`).count(), 1, id);
   }
   assert.equal(await page.locator('header img[src$="assets/icon.svg"]').count(), 1);
@@ -230,5 +230,14 @@ test('the access section invites people to create their free account, now that a
   assert.ok(text.includes('Crea tu cuenta gratis'));
   assert.equal(await section.locator('a[href="cuenta/registro.html"]').count() >= 1, true);
   assert.ok(text.includes('pagos'), 'still says payments are not available yet');
+  await page.close();
+});
+
+test('the «¿Qué quieres hacer hoy?» section is gone, and nothing points to it', async () => {
+  const page = await open();
+  assert.equal(await page.locator('#caminos').count(), 0);
+  assert.equal(await page.getByText('¿Qué quieres hacer hoy?').count(), 0);
+  assert.equal(await page.locator('a[href="#caminos"]').count(), 0);
+  assert.equal(await page.locator('[data-trail]').count(), await page.locator('main [data-section]').count());
   await page.close();
 });
