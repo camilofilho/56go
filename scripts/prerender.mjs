@@ -2,8 +2,8 @@
 // without JavaScript. home.js redraws the same markup when it runs. Run: npm run prerender
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { TOOLS, ROUTES, SOURCES, CATEGORIES } from '../site/js/catalog-data.js';
-import { filterChips, toolCard, routeCard, sourceCard } from '../site/js/cards.js';
+import { COURSES, SOURCES } from '../site/js/catalog-data.js';
+import { courseCard, sourceCard } from '../site/js/cards.js';
 import { headerHtml, footerHtml } from '../site/js/layout.js';
 import { policyHtml } from '../site/js/privacy-content.js';
 
@@ -21,10 +21,8 @@ function fill(html, openTag, closeTag, inner) {
 export async function prerender(html) {
   let out = html;
   out = fill(out, '<header data-site-header class="site-header">', '</header>', headerHtml());
-  out = fill(out, '<div class="chips" id="tool-filters" role="group" aria-label="Filtrar por categoría">', '</div>', filterChips(CATEGORIES));
-  out = fill(out, '<div class="grid grid--3" id="tool-grid" aria-live="polite">', '\n      </div><!--/tool-grid-->', TOOLS.map(toolCard).join(''));
-  out = fill(out, '<div class="grid grid--3" id="route-grid">', '\n      </div><!--/route-grid-->', ROUTES.map(routeCard).join(''));
-  out = fill(out, '<div class="grid grid--4" id="source-grid">', '\n      </div><!--/source-grid-->', SOURCES.map(sourceCard).join(''));
+  out = fill(out, '<div class="grid grid--4" id="course-grid">', '\n      </div><!--/course-grid-->', COURSES.map(courseCard).join(''));
+  out = fill(out, '<div class="grid grid--3 sources" id="source-grid">', '\n      </div><!--/source-grid-->', SOURCES.map(sourceCard).join(''));
   out = fill(out, '<footer data-site-footer class="site-footer">', '</footer>', footerHtml());
   return out;
 }

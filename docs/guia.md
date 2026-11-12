@@ -2,7 +2,7 @@
 
 ## Qué hay
 
-- **Sitio público:** portada (`index.html`), política de privacidad en borrador (`privacidad.html`).
+- **Sitio público:** portada (`index.html`) con el estudio de campañas, los cursos en línea, información oficial, el área de miembros y quiénes somos; política de privacidad en borrador (`privacidad.html`).
 - **Cuentas de cliente:** `cuenta/registro.html`, `cuenta/entrar.html`, `cuenta/` (Mi cuenta).
 - **Estudio de campañas:** `studio.html`, en demostración; pide iniciar sesión.
 - **Panel del equipo:** `admin/`, con Inicio, Clientes y Usuarios.
@@ -96,7 +96,7 @@ Sube el **contenido** de la carpeta `site/` a `public_html`. No hay nada que com
 
 ## Cambiar el contenido de la portada
 
-Las herramientas, rutas y fuentes están en `site/js/catalog-data.js`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
+Los cursos y las fuentes oficiales están en `site/js/catalog-data.js`; los textos del estudio, del área de miembros y de «Quiénes somos» están directamente en `site/index.html`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
 
 ## Política de privacidad y aviso
 

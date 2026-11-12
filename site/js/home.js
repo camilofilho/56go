@@ -1,86 +1,55 @@
 import { renderLayout, signedIn } from './layout.js';
 import { initModalTriggers, openModal, closeModal } from './modal.js';
-import { normalize, escapeHtml as h } from './text.js';
-import { TOOLS, ROUTES, SOURCES, CATEGORIES } from './catalog-data.js';
-import { statusTag, filterChips, toolCard, routeCard, sourceCard } from './cards.js';
+import { escapeHtml as h } from './text.js';
+import { COURSES, SOURCES } from './catalog-data.js';
+import { courseCard, sourceCard } from './cards.js';
+
 
 renderLayout();
 initModalTriggers();
 
-/* Tools */
-const grid = document.querySelector('#tool-grid');
-const search = document.querySelector('#tool-search');
-const filters = document.querySelector('#tool-filters');
-let activeFilter = 'Todas';
-
-filters.innerHTML = filterChips(CATEGORIES);
-
-function renderTools() {
-  const q = normalize(search.value);
-  const items = TOOLS.filter((t) => (activeFilter === 'Todas' || t.category === activeFilter)
-    && normalize(`${t.name} ${t.summary} ${t.category}`).includes(q));
-  grid.innerHTML = items.map(toolCard).join('')
-    || '<p class="empty" role="status">No encontramos herramientas con esa búsqueda. Prueba otra palabra o categoría.</p>';
-}
-
-filters.addEventListener('click', (e) => {
-  const chip = e.target.closest('[data-filter]');
-  if (!chip) return;
-  activeFilter = chip.dataset.filter;
-  filters.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === chip)));
-  renderTools();
-});
-search.addEventListener('input', renderTools);
-
-grid.addEventListener('click', (e) => {
-  const card = e.target.closest('[data-tool]');
+/* Courses */
+const courseGrid = document.querySelector('#course-grid');
+courseGrid.innerHTML = COURSES.map(courseCard).join('');
+courseGrid.addEventListener('click', (e) => {
+  const card = e.target.closest('[data-course]');
   if (!card) return;
-  const t = TOOLS.find((x) => x.id === card.dataset.tool);
-  const available = t.status === 'available';
+  const c = COURSES.find((x) => x.id === card.dataset.course);
   openModal({
-    title: t.name,
+    title: c.name,
     content: `
-      <p class="modal__meta">${h(t.category)} · ${h(t.plan)} ${statusTag(t)}</p>
-      <p>${h(t.summary)}</p>
-      <h3>Qué contempla</h3>
-      <ul>${t.detail.map((d) => `<li>${h(d)}</li>`).join('')}</ul>
-      ${available
-        ? `<div class="notice"><p>Hoy puedes probarla como demostración: los datos se guardan solo en tu navegador.</p></div><p class="modal__actions">${signedIn()
-          ? '<a class="btn btn--primary" href="studio.html">Abrir el estudio</a>'
-          : '<button class="btn btn--primary" type="button" data-join="studio.html">Crea tu cuenta gratis para usarla</button>'}</p>`
-        : '<div class="notice"><p>Esta herramienta está en preparación. Todavía no se puede activar ni comprar. La modalidad indicada corresponde a la propuesta de 56GO.</p></div>'}`,
-  });
-});
-renderTools();
-
-/* Learning routes */
-const routeGrid = document.querySelector('#route-grid');
-routeGrid.innerHTML = ROUTES.map(routeCard).join('');
-routeGrid.addEventListener('click', (e) => {
-  const card = e.target.closest('[data-route]');
-  if (!card) return;
-  const r = ROUTES.find((x) => x.id === card.dataset.route);
-  const total = r.lessons.reduce((sum, l) => sum + l[1], 0);
-  openModal({
-    title: r.name,
-    content: `
-      <p>${h(r.summary)}</p>
-      <p class="modal__meta">Temario propuesto · ${total} minutos estimados</p>
-      <ol class="syllabus">${r.lessons.map(([name, min]) => `<li><span>${h(name)}</span><small>${min} min</small></li>`).join('')}</ol>
-      <div class="notice"><p>Las duraciones son estimadas. Aún no hay videos, matrícula ni certificados disponibles.</p></div>`,
+      <p class="modal__meta">Curso en línea <span class="tag tag--soon">Próximamente</span></p>
+      <p>${h(c.summary)}</p>
+      <h3>Contenido propuesto</h3>
+      <ul>${c.topics.map((t) => `<li>${h(t)}</li>`).join('')}</ul>
+      <div class="notice"><p>Este curso está en preparación. Todavía no hay clases, matrícula ni certificados disponibles.</p></div>
+      <p class="modal__actions"><a class="btn btn--secondary" href="#miembros" data-modal-close>Ver el plan de cursos</a></p>`,
   });
 });
 
 /* Official sources */
 document.querySelector('#source-grid').innerHTML = SOURCES.map(sourceCard).join('');
 
-// Using a tool needs an account: offer the three ways in, each returning to the tool afterwards.
+/* Signed-in people skip the invitations */
+const studioCta = document.querySelector('[data-studio-cta]');
+const freePlanCta = document.querySelector('[data-free-plan-cta]');
+if (signedIn()) {
+  studioCta.textContent = 'Abrir el estudio';
+  studioCta.setAttribute('href', 'studio.html');
+  freePlanCta.textContent = 'Ir a mi cuenta';
+  freePlanCta.setAttribute('href', 'cuenta/');
+} else {
+  // Visitors choose how to create their account without leaving the page.
+  studioCta.addEventListener('click', (e) => { e.preventDefault(); openJoin('studio.html'); });
+}
+
+// Using the studio needs an account: offer the three ways in, each returning to it afterwards.
 function openJoin(target) {
   const destino = encodeURIComponent(`/${target}`);
   openModal({
     title: 'Crea tu cuenta gratis',
     content: `
-      <p>Con tu cuenta de 56GO entras al estudio de campañas y a las herramientas que se vayan sumando. No tiene costo.</p>
+      <p>Con tu cuenta de 56GO empiezas tus 7 días gratis del estudio de campañas. Crear la cuenta no tiene costo y no pedimos tarjeta.</p>
       <p class="join">
         <a class="btn btn--secondary btn--block" href="cuenta/registro.html?google=1&destino=${destino}">Continuar con Google</a>
         <a class="btn btn--primary btn--block" href="cuenta/registro.html?destino=${destino}">Registrarme con mi correo</a>
@@ -91,8 +60,6 @@ function openJoin(target) {
 
 document.addEventListener('click', (e) => {
   if (e.target.closest('[data-modal-close]')) closeModal();
-  const join = e.target.closest('[data-join]');
-  if (join) openJoin(join.dataset.join);
 });
 
 import('./motion.js').then((m) => m.initMotion()).catch(() => {});

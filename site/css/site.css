@@ -183,3 +183,39 @@
 /* Create-account window */
 .join { display: grid; gap: var(--space-3); margin: var(--space-5) 0 var(--space-4); }
 .join__alt { font-size: 0.95rem; margin: 0; }
+
+/* Studio offer */
+.feature__price { font: 500 1.15rem/1.4 var(--font-display); color: #fff !important; margin: var(--space-4) 0 0; }
+.feature__price b { color: #fff; font-weight: 700; }
+.feature__note { font-size: 0.88rem; color: #C9CBCF !important; margin: var(--space-4) 0 0; max-width: 46ch; }
+
+/* Courses */
+.course h3 { font-size: 1.15rem; line-height: 1.25; }
+.section:not(.section--surface) .course { background: var(--c-surface); }
+
+/* Official information, on a dark band so it stands out */
+.section--night { background: var(--c-night); color: #D9DADD; position: relative; overflow: hidden; }
+.section--night::before { content: ""; position: absolute; top: 0; bottom: 0; right: -6%; width: 22%; background: var(--c-blue); opacity: .16; clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%); }
+.section--night > .wrap { position: relative; }
+.section--night h2 { color: #fff; }
+.section--night .lead { color: #C9CBCF; }
+.section--night .eyebrow { color: #FF5C7A; }
+.sources { gap: var(--space-5); }
+.sources .source { position: relative; background: var(--c-surface); border: 0; border-top: 5px solid var(--c-red); padding: var(--space-6) var(--space-5) var(--space-5); overflow: hidden; }
+.sources .source:nth-child(even) { border-top-color: var(--c-blue); }
+.sources .source h3 { font-size: 1.45rem; line-height: 1.2; margin: 0 0 var(--space-2); max-width: 14ch; position: relative; }
+.sources .source p { position: relative; }
+.source__n { position: absolute; right: 12px; top: -14px; font: 800 5.5rem/1 var(--font-display); letter-spacing: -0.06em; color: var(--c-surface); -webkit-text-stroke: 1.5px var(--c-line); }
+.sources .source__links { gap: var(--space-2); margin-top: var(--space-4); }
+.sources .source__links .btn { min-height: 42px; padding: 8px 16px; font-size: 0.92rem; }
+
+/* Members area */
+.plan__price { margin: 0; font: 500 1rem/1 var(--font-display); color: var(--c-ink-soft); }
+.plan__price b { font: 700 2.4rem/1 var(--font-display); color: var(--c-ink-strong); letter-spacing: -0.02em; }
+.plan .btn { margin-top: auto; }
+
+/* Who we are */
+.about h2 { max-width: 16ch; }
+.about__text { display: grid; gap: var(--space-4); max-width: 58ch; margin: var(--space-5) 0; }
+.about__text p { max-width: none; margin: 0; }
+.tool__more { white-space: nowrap; }

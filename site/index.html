@@ -27,7 +27,7 @@
         <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
       </button>
       <nav id="site-nav" aria-label="Principal">
-        <a href="index.html#herramientas">Herramientas</a><a href="index.html#educacion">Educación</a><a href="index.html#informacion">Información</a><a href="index.html#acceso">Acceso</a>
+        <a href="index.html#estudio">Estudio</a><a href="index.html#cursos">Cursos</a><a href="index.html#informacion">Información</a><a href="index.html#miembros">Miembros</a><a href="index.html#nosotros">Nosotros</a>
         <a href="cuenta/entrar.html" data-account-link>Entrar</a>
         <a class="btn btn--primary site-header__cta" href="studio.html">Probar la demo</a>
       </nav>
@@ -40,11 +40,11 @@
   </svg>
   <ol>
     <li><a href="#inicio" data-trail="inicio"><span>Inicio</span></a></li>
-    <li><a href="#herramientas" data-trail="herramientas"><span>Herramientas</span></a></li>
-    <li><a href="#educacion" data-trail="educacion"><span>Educación</span></a></li>
+    <li><a href="#estudio" data-trail="estudio"><span>Estudio</span></a></li>
+    <li><a href="#cursos" data-trail="cursos"><span>Cursos</span></a></li>
     <li><a href="#informacion" data-trail="informacion"><span>Información</span></a></li>
-    <li><a href="#acceso" data-trail="acceso"><span>Acceso</span></a></li>
-    <li><a href="#cierre" data-trail="cierre"><span>Empezar</span></a></li>
+    <li><a href="#miembros" data-trail="miembros"><span>Miembros</span></a></li>
+    <li><a href="#nosotros" data-trail="nosotros"><span>Nosotros</span></a></li>
   </ol>
 </nav>
 
@@ -59,12 +59,12 @@
         <h1 data-reveal>Tu negocio tiene ideas. <em>Dales herramientas.</em></h1>
         <p class="lead" data-reveal>Tecnología para trabajar, vender y aprender. Un solo lugar para ordenar tu negocio, llegar a tus clientes y dar el próximo paso.</p>
         <p class="hero__actions" data-reveal>
-          <a class="btn btn--primary" href="#herramientas">Explorar herramientas</a>
-          <a class="btn btn--secondary" href="#educacion">Quiero aprender</a>
+          <a class="btn btn--primary" href="#estudio">Conocer el estudio</a>
+          <a class="btn btn--secondary" href="#cursos">Ver los cursos</a>
         </p>
         <ul class="hero__facts" data-reveal>
           <li>En línea, sin instalar</li>
-          <li>Herramientas por necesidad</li>
+          <li>Cursos para pymes</li>
           <li>Pensado para crecer contigo</li>
         </ul>
       </div>
@@ -73,7 +73,7 @@
         <span class="hero__stripe hero__stripe--red"></span>
         <span class="hero__stripe hero__stripe--line"></span>
         <div class="hero__tile"><img src="assets/icon.svg" alt="" width="320" height="284"></div>
-        <span class="hero__chip hero__chip--a">Cotiza</span>
+        <span class="hero__chip hero__chip--a">Planifica</span>
         <span class="hero__chip hero__chip--b">Vende</span>
         <span class="hero__chip hero__chip--c">Aprende</span>
       </div>
@@ -88,24 +88,25 @@
     </div>
   </section>
 
-  <!-- 2. Herramientas -->
-  <section class="section section--surface" id="herramientas" data-section>
+  <!-- 2. Estudio de campañas -->
+  <section class="section section--surface" id="estudio" data-section>
     <div class="wrap">
       <header class="section__head">
-        <p class="eyebrow" data-reveal>Tu caja de herramientas digital</p>
+        <p class="eyebrow" data-reveal>Tu herramienta de marketing</p>
         <h2 data-reveal>Menos tareas pendientes. Más tiempo para tu negocio.</h2>
-        <p class="lead" data-reveal>Nueve herramientas pensadas para el día a día. Cada una indica si ya puedes probarla.</p>
+        <p class="lead" data-reveal>El estudio de campañas reúne la planificación, el contenido y los contactos de tu negocio.</p>
       </header>
 
       <article class="feature" data-reveal>
         <div class="feature__copy">
-          <span class="tag tag--available">Demo disponible</span>
+          <span class="tag tag--available">7 días gratis</span>
           <h3>Tu marketing, en un mismo lugar.</h3>
           <p>Diseña campañas por rubro, prepara contenido y organiza tus contactos. Conecta la planificación digital con tus acciones tradicionales.</p>
+          <p class="feature__price"><b>Gratis por 7 días.</b> Después, <b>$2.480</b>.</p>
           <p class="feature__actions">
-            <a class="btn btn--primary" href="studio.html">Abrir el estudio de campañas</a>
-            <a class="btn btn--text feature__link" href="studio.html#contactos">Ir a los contactos</a>
+            <a class="btn btn--primary" href="cuenta/registro.html?destino=%2Fstudio.html" data-studio-cta>Empezar mis 7 días gratis</a>
           </p>
+          <p class="feature__note">El cobro aún no está activo: hoy puedes usar el estudio sin costo con tu cuenta. Está en demostración y guarda los datos solo en tu navegador.</p>
         </div>
         <ol class="feature__steps" aria-label="Cómo funciona">
           <li><b>Planifica</b><span>Rubro, público, objetivo y presupuesto.</span></li>
@@ -113,181 +114,158 @@
           <li><b>Conecta</b><span>Contactos y acciones en terreno.</span></li>
         </ol>
       </article>
-
-      <div class="toolbar" data-reveal>
-        <div class="chips" id="tool-filters" role="group" aria-label="Filtrar por categoría"><button type="button" class="chip" data-filter="Todas" aria-pressed="true">Todas</button><button type="button" class="chip" data-filter="Ventas" aria-pressed="false">Ventas</button><button type="button" class="chip" data-filter="Gestión" aria-pressed="false">Gestión</button><button type="button" class="chip" data-filter="Finanzas" aria-pressed="false">Finanzas</button><button type="button" class="chip" data-filter="Marketing" aria-pressed="false">Marketing</button></div>
-        <label class="search">
-          <span class="sr-only">Buscar herramienta</span>
-          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
-          <input id="tool-search" type="search" placeholder="Buscar herramienta" autocomplete="off">
-        </label>
-      </div>
-      <div class="grid grid--3" id="tool-grid" aria-live="polite">
-    <button type="button" class="card card--interactive tool" data-tool="cotizador" data-category="Ventas">
-      <span class="tool__meta"><span>Ventas</span><span>Gratis</span></span>
-      <h3>Cotizador en PDF</h3>
-      <p>Arma una cotización con tu logo y déjala lista para compartir.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="catalogo" data-category="Ventas">
-      <span class="tool__meta"><span>Ventas</span><span>De pago</span></span>
-      <h3>Catálogo por WhatsApp</h3>
-      <p>Tus productos, sus precios y un camino simple para hacer pedidos.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="agenda" data-category="Gestión">
-      <span class="tool__meta"><span>Gestión</span><span>De pago</span></span>
-      <h3>Agenda de horas</h3>
-      <p>Un espacio para organizar reservas y horarios de atención.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="inventario" data-category="Gestión">
-      <span class="tool__meta"><span>Gestión</span><span>De pago</span></span>
-      <h3>Control de inventario</h3>
-      <p>Ordena tus productos, entradas, salidas y niveles de stock.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="calculadora" data-category="Finanzas">
-      <span class="tool__meta"><span>Finanzas</span><span>Gratis</span></span>
-      <h3>Calculadora de IVA y honorarios</h3>
-      <p>Calcula montos netos, brutos y retenciones sin planillas.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="caja" data-category="Finanzas">
-      <span class="tool__meta"><span>Finanzas</span><span>Gratis</span></span>
-      <h3>Flujo de caja simple</h3>
-      <p>Mira lo que entra, lo que sale y cómo termina el mes.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="qr" data-category="Marketing">
-      <span class="tool__meta"><span>Marketing</span><span>Gratis</span></span>
-      <h3>Generador de códigos QR</h3>
-      <p>Un acceso rápido a tu menú, tu sitio o la información de tu negocio.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="planificador" data-category="Marketing">
-      <span class="tool__meta"><span>Marketing</span><span>De pago</span></span>
-      <h3>Estudio de campañas</h3>
-      <p>Prepara campañas, diseña contenido y organiza fechas en un solo lugar.</p>
-      <span class="tool__foot"><span class="tag tag--available">Demo disponible</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-    <button type="button" class="card card--interactive tool" data-tool="web" data-category="Marketing">
-      <span class="tool__meta"><span>Marketing</span><span>De pago</span></span>
-      <h3>Página web de una sección</h3>
-      <p>Una presentación sencilla para mostrar tu negocio y cómo contactarte.</p>
-      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver detalle</span></span>
-    </button>
-      </div><!--/tool-grid-->
-      <p class="footnote">Las modalidades «Gratis» y «De pago» corresponden a la propuesta del servicio. Aún no hay compras habilitadas ni tarifas publicadas.</p>
     </div>
   </section>
 
-  <!-- 4. Educación -->
-  <section class="section" id="educacion" data-section>
+  <!-- 3. Cursos en línea -->
+  <section class="section" id="cursos" data-section>
     <div class="wrap">
       <header class="section__head">
-        <p class="eyebrow" data-reveal>Un poco cada día también es avanzar</p>
-        <h2 data-reveal>Aprende a tu ritmo.</h2>
-        <p class="lead" data-reveal>Rutas pensadas para negocios chilenos. Conoce el temario de las próximas clases.</p>
+        <p class="eyebrow" data-reveal>Cursos en línea</p>
+        <h2 data-reveal>Aprende a hacer crecer tu negocio.</h2>
+        <p class="lead" data-reveal>Ocho cursos pensados para pymes, para tomar a tu ritmo. Están en preparación: abre cada uno para ver su contenido propuesto.</p>
       </header>
-      <div class="grid grid--3" id="route-grid">
-  <button type="button" class="card card--interactive route" data-route="primeros-pasos">
-    <span class="route__n">Ruta 01</span>
-    <h3>Primeros pasos digitales</h3>
-    <p>Para empezar a usar el computador o el celular como herramienta de trabajo.</p>
-    <span class="tool__foot"><span class="tag tag--soon">4 clases propuestas</span><span class="tool__more">Ver temario</span></span>
-  </button>
-  <button type="button" class="card card--interactive route" data-route="vende-por-internet">
-    <span class="route__n">Ruta 02</span>
-    <h3>Vende por internet</h3>
-    <p>Para negocios que ya funcionan y quieren llegar a más clientes.</p>
-    <span class="tool__foot"><span class="tag tag--soon">4 clases propuestas</span><span class="tool__more">Ver temario</span></span>
-  </button>
-  <button type="button" class="card card--interactive route" data-route="ia-practica">
-    <span class="route__n">Ruta 03</span>
-    <h3>IA práctica para tu negocio</h3>
-    <p>Asistentes de inteligencia artificial para tareas reales, sin tecnicismos.</p>
-    <span class="tool__foot"><span class="tag tag--soon">4 clases propuestas</span><span class="tool__more">Ver temario</span></span>
-  </button>
-      </div><!--/route-grid-->
-      <div class="notice" data-reveal><p>La propuesta incluye una primera clase gratuita y rutas completas con certificado. Las clases, los talleres y los certificados todavía no están disponibles.</p></div>
+      <div class="grid grid--4" id="course-grid">
+    <button type="button" class="card card--interactive tool course" data-course="administracion">
+      <span class="tool__meta"><span>Curso 01</span><span>En línea</span></span>
+      <h3>Introducción a la administración de empresas para PyMES</h3>
+      <p>Las bases para ordenar tu negocio: qué hacer, quién lo hace y con qué recursos.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="marketing">
+      <span class="tool__meta"><span>Curso 02</span><span>En línea</span></span>
+      <h3>Marketing para PyMES</h3>
+      <p>Cómo dar a conocer lo que haces y llegar a las personas correctas.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="contabilidad">
+      <span class="tool__meta"><span>Curso 03</span><span>En línea</span></span>
+      <h3>Contabilidad para PyMES</h3>
+      <p>Entiende tus números para decidir mejor, sin ser contador.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="ventas">
+      <span class="tool__meta"><span>Curso 04</span><span>En línea</span></span>
+      <h3>Ventas para PyMES</h3>
+      <p>Un proceso de venta ordenado, desde el primer contacto hasta el cierre.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="atencion">
+      <span class="tool__meta"><span>Curso 05</span><span>En línea</span></span>
+      <h3>Atención al cliente para PyMES</h3>
+      <p>Responder bien, resolver problemas y cuidar la relación con quien te compra.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="wow">
+      <span class="tool__meta"><span>Curso 06</span><span>En línea</span></span>
+      <h3>Efecto WOW para PyMES</h3>
+      <p>Detalles que hacen que un cliente te recuerde y te recomiende.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="rrhh">
+      <span class="tool__meta"><span>Curso 07</span><span>En línea</span></span>
+      <h3>Recursos humanos para PyMES</h3>
+      <p>Contratar, organizar y motivar a tu equipo cuando el negocio empieza a crecer.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+    <button type="button" class="card card--interactive tool course" data-course="ia">
+      <span class="tool__meta"><span>Curso 08</span><span>En línea</span></span>
+      <h3>IA para PyMES</h3>
+      <p>Usos prácticos de la inteligencia artificial en el trabajo diario de un negocio.</p>
+      <span class="tool__foot"><span class="tag tag--soon">Próximamente</span><span class="tool__more">Ver más</span></span>
+    </button>
+      </div><!--/course-grid-->
     </div>
   </section>
 
-  <!-- 5. Información -->
-  <section class="section section--surface" id="informacion" data-section>
+  <!-- 4. Información -->
+  <section class="section section--night" id="informacion" data-section>
     <div class="wrap">
       <header class="section__head">
         <p class="eyebrow" data-reveal>Información que sirve</p>
         <h2 data-reveal>Menos búsqueda. Más claridad.</h2>
-        <p class="lead" data-reveal>Accesos directos a fuentes oficiales para consultar datos, trámites y oportunidades. Consultas siempre en la fuente: aquí no mostramos indicadores en vivo ni enviamos alertas.</p>
+        <p class="lead" data-reveal>Accesos directos a fuentes oficiales para consultar datos, trámites, fondos y comercio exterior. Consultas siempre en la fuente: aquí no mostramos indicadores en vivo ni hacemos trámites por ti.</p>
       </header>
-      <div class="grid grid--4" id="source-grid">
+      <div class="grid grid--3 sources" id="source-grid">
   <article class="card source">
+    <span class="source__n" aria-hidden="true">01</span>
     <h3>Indicadores económicos</h3>
     <p>Series e indicadores en el Banco Central de Chile.</p>
-    <p class="source__links"><a href="https://www.bcentral.cl/" target="_blank" rel="noopener">Ir al Banco Central<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+    <p class="source__links"><a class="btn btn--secondary" href="https://www.bcentral.cl/" target="_blank" rel="noopener">Ir al Banco Central<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
   </article>
   <article class="card source">
+    <span class="source__n" aria-hidden="true">02</span>
     <h3>Información tributaria</h3>
     <p>Fechas, valores y trámites vigentes directamente en el SII.</p>
-    <p class="source__links"><a href="https://www.sii.cl/" target="_blank" rel="noopener">Ir al SII<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+    <p class="source__links"><a class="btn btn--secondary" href="https://www.sii.cl/" target="_blank" rel="noopener">Ir al SII<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
   </article>
   <article class="card source">
+    <span class="source__n" aria-hidden="true">03</span>
     <h3>Fondos y concursos</h3>
     <p>Convocatorias y requisitos en los portales oficiales.</p>
-    <p class="source__links"><a href="https://www.sercotec.cl/" target="_blank" rel="noopener">Sercotec<span class="sr-only"> (se abre en otra pestaña)</span></a><a href="https://www.corfo.cl/" target="_blank" rel="noopener">Corfo<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+    <p class="source__links"><a class="btn btn--secondary" href="https://www.sercotec.cl/" target="_blank" rel="noopener">Sercotec<span class="sr-only"> (se abre en otra pestaña)</span></a><a class="btn btn--secondary" href="https://www.corfo.cl/" target="_blank" rel="noopener">Corfo<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
   </article>
   <article class="card source">
+    <span class="source__n" aria-hidden="true">04</span>
+    <h3>Comercio exterior y aduanas</h3>
+    <p>Requisitos, aranceles y trámites para importar y exportar.</p>
+    <p class="source__links"><a class="btn btn--secondary" href="https://www.aduana.cl/" target="_blank" rel="noopener">Servicio Nacional de Aduanas<span class="sr-only"> (se abre en otra pestaña)</span></a><a class="btn btn--secondary" href="https://www.prochile.gob.cl/" target="_blank" rel="noopener">ProChile<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+  </article>
+  <article class="card source">
+    <span class="source__n" aria-hidden="true">05</span>
     <h3>Guías de trámites</h3>
     <p>Orientación sobre servicios y trámites del Estado.</p>
-    <p class="source__links"><a href="https://www.chileatiende.gob.cl/" target="_blank" rel="noopener">Ir a ChileAtiende<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
+    <p class="source__links"><a class="btn btn--secondary" href="https://www.chileatiende.gob.cl/" target="_blank" rel="noopener">Ir a ChileAtiende<span class="sr-only"> (se abre en otra pestaña)</span></a></p>
   </article>
       </div><!--/source-grid-->
     </div>
   </section>
 
-  <!-- 6. Acceso -->
-  <section class="section" id="acceso" data-section>
+  <!-- 5. Área de miembros -->
+  <section class="section" id="miembros" data-section>
     <div class="wrap">
       <header class="section__head">
-        <p class="eyebrow" data-reveal>Empieza por lo que necesitas</p>
-        <h2 data-reveal>Un espacio que crece contigo.</h2>
-        <p class="lead" data-reveal>Crea tu cuenta gratis y entra hoy al estudio de campañas. Las demás herramientas y los pagos se irán sumando.</p>
+        <p class="eyebrow" data-reveal>Área de miembros</p>
+        <h2 data-reveal>Empieza gratis. Suma los cursos cuando quieras.</h2>
+        <p class="lead" data-reveal>Tu cuenta de 56GO es tu espacio de miembro: desde ahí entras a tus herramientas y, pronto, a tus cursos.</p>
       </header>
-      <ol class="steps">
-        <li data-reveal><span>01</span><h3>Crea tu cuenta gratis</h3><p>Con tu correo o con Google. <a href="cuenta/registro.html">Crear cuenta</a> toma menos de un minuto.</p></li>
-        <li data-reveal><span>02</span><h3>Prueba el estudio de campañas</h3><p>Recorre las campañas, el calendario y los contactos con datos de prueba.</p></li>
-        <li data-reveal><span>03</span><h3>Activa lo que necesites</h3><p>Cuando se habiliten los pagos, podrás elegir desde tu cuenta los servicios que te sirvan.</p></li>
-      </ol>
       <div class="tiers">
-        <article class="card tier" data-reveal>
-          <span class="tag tag--soon">Propuesta de acceso</span>
-          <h3>Para empezar</h3>
-          <p>Herramientas gratuitas e información útil.</p>
-          <ul><li>Selección de herramientas sin costo</li><li>Primera clase de cada ruta</li><li>Accesos a fuentes oficiales</li></ul>
-          <button class="btn btn--secondary" type="button" data-modal="#info-acceso">Cómo funcionará</button>
-          <small>Registro aún no habilitado</small>
+        <article class="card tier plan" data-reveal>
+          <span class="tag tag--available">Disponible</span>
+          <h3>Gratis</h3>
+          <p class="plan__price"><b>$0</b> <span>para empezar</span></p>
+          <ul>
+            <li>Tu cuenta y tu espacio «Mi cuenta»</li>
+            <li>7 días gratis del estudio de campañas</li>
+            <li>Accesos a fuentes oficiales</li>
+          </ul>
+          <a class="btn btn--primary" href="cuenta/registro.html" data-free-plan-cta>Crear cuenta gratis</a>
         </article>
-        <article class="card tier tier--accent" data-reveal>
+        <article class="card tier tier--accent plan" data-reveal>
           <span class="tag tag--soon">Próximamente</span>
-          <h3>Para ir más lejos</h3>
-          <p>Activa solo los servicios que necesites.</p>
-          <ul><li>Herramientas individuales o en pack</li><li>Rutas completas con certificado</li><li>Talleres y soporte por WhatsApp</li></ul>
-          <button class="btn btn--secondary" type="button" data-modal="#info-acceso">Cómo funcionará</button>
-          <small>Precios y contratación por definir</small>
+          <h3>Plan Cursos</h3>
+          <p class="plan__price"><b>$9.870</b> <span>al mes</span></p>
+          <ul>
+            <li>Acceso a los cursos en línea de 56GO</li>
+            <li>Todo lo del plan gratis</li>
+            <li>Cancelas cuando quieras</li>
+          </ul>
+          <small>Se podrá contratar cuando los cursos estén publicados y el pago en línea esté activo. Hoy no se cobra nada.</small>
         </article>
       </div>
     </div>
   </section>
 
-  <!-- 7. Cierre -->
-  <section class="closing" id="cierre" data-section>
+  <!-- 6. Quiénes somos -->
+  <section class="closing about" id="nosotros" data-section>
     <div class="wrap closing__in">
-      <p class="eyebrow" data-reveal>Da el primer paso con 56GO</p>
-      <h2 data-reveal>Tu próxima idea merece empezar.</h2>
-      <p data-reveal>Explora el estudio y dale forma a tu primera campaña.</p>
-      <p data-reveal><a class="btn btn--light" href="studio.html">Entrar a la demostración</a></p>
+      <p class="eyebrow" data-reveal>Quiénes somos</p>
+      <h2 data-reveal>Crecemos cuando crece quien emprende.</h2>
+      <div class="about__text">
+        <p data-reveal>56GO nace en Chile para acompañar a personas y pymes que quieren ordenar su negocio, vender más y aprender, con tecnología simple y a su alcance.</p>
+        <p data-reveal><b>Nuestra visión</b> es crecer junto a quienes emprenden: sumar herramientas y cursos a medida que tu negocio los necesita, para que cada paso que das sea también un paso nuestro.</p>
+      </div>
+      <p data-reveal><a class="btn btn--light" href="cuenta/registro.html">Crear cuenta gratis</a></p>
     </div>
   </section>
 </main>
@@ -295,7 +273,7 @@
 <footer data-site-footer class="site-footer"><div class="wrap site-footer__in">
       <div><a class="brand" href="index.html" aria-label="56GO, inicio">
     <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a><p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
-      <nav aria-label="Pie"><a href="index.html#herramientas">Herramientas</a><a href="index.html#educacion">Educación</a><a href="index.html#informacion">Información</a><a href="index.html#acceso">Acceso</a></nav>
+      <nav aria-label="Pie"><a href="index.html#estudio">Estudio</a><a href="index.html#cursos">Cursos</a><a href="index.html#informacion">Información</a><a href="index.html#miembros">Miembros</a><a href="index.html#nosotros">Nosotros</a></nav>
       <div class="site-footer__meta">
         <p>El estudio de campañas está en demostración.</p>
         <a href="privacidad.html">Política de privacidad</a>

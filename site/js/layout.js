@@ -4,10 +4,11 @@ import { SUPABASE_PROJECT_REF } from './config.js';
 import { initPrivacy } from './privacy.js';
 
 const NAV = [
-  ['Herramientas', 'index.html#herramientas'],
-  ['Educación', 'index.html#educacion'],
+  ['Estudio', 'index.html#estudio'],
+  ['Cursos', 'index.html#cursos'],
   ['Información', 'index.html#informacion'],
-  ['Acceso', 'index.html#acceso'],
+  ['Miembros', 'index.html#miembros'],
+  ['Nosotros', 'index.html#nosotros'],
 ];
 
 function brand(base) {

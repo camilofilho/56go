@@ -12,7 +12,7 @@ async function open(viewport = { width: 1280, height: 800 }) {
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto(`${server.url}/index.html`);
-  await page.locator('[data-tool]').first().waitFor();
+  await page.locator('[data-course]').first().waitFor();
   page.errors = errors;
   return page;
 }
@@ -23,73 +23,12 @@ test('normalize lowercases and strips accents', async () => {
   assert.equal(normalize('  VENTAS '), 'ventas');
 });
 
-test('lists nine tools and filters by category', async () => {
-  const page = await open();
-  assert.equal(await page.locator('[data-tool]').count(), 9);
-  await page.click('[data-filter="Ventas"]');
-  const cats = await page.locator('[data-tool]').evaluateAll((els) => els.map((e) => e.dataset.category));
-  assert.ok(cats.length >= 1);
-  assert.ok(cats.every((c) => c === 'Ventas'));
-  assert.equal(await page.locator('[data-filter="Ventas"]').getAttribute('aria-pressed'), 'true');
-  await page.close();
-});
-
-test('search ignores accents and case, and shows an empty state', async () => {
-  const page = await open();
-  await page.fill('#tool-search', 'gestion');
-  assert.ok(await page.locator('[data-tool]').count() >= 1);
-  await page.fill('#tool-search', 'VENTAS');
-  assert.ok(await page.locator('[data-tool]').count() >= 1);
-  await page.fill('#tool-search', 'zzzz');
-  assert.equal(await page.locator('[data-tool]').count(), 0);
-  assert.match(await page.locator('#tool-grid').innerText(), /No encontramos herramientas con esa búsqueda/);
-  await page.close();
-});
-
-test('tool card opens its detail in a floating window', async () => {
-  const page = await open();
-  await page.click('[data-tool="cotizador"]');
-  const text = await page.locator('dialog[open]').innerText();
-  assert.match(text, /Cotizador en PDF/);
-  assert.match(text, /Exportación de una cotización en PDF/);
-  assert.match(text, /Todavía no se puede activar ni comprar/);
-  await page.close();
-});
-
-test('route opens its syllabus in a floating window', async () => {
-  const page = await open();
-  await page.locator('[data-route]').first().click();
-  const text = await page.locator('dialog[open]').innerText();
-  assert.match(text, /Correo, nube y contraseñas seguras/);
-  assert.match(text, /Aún no hay videos, matrícula ni certificados/);
-  await page.close();
-});
-
-test('access tiers explain themselves in a floating window', async () => {
-  const page = await open();
-  await page.locator('[data-modal="#info-acceso"]').first().click();
-  assert.match(await page.locator('dialog[open]').innerText(), /registro/i);
-  await page.close();
-});
-
 test('blog is hidden and the footer links to the admin panel', async () => {
   const page = await open();
   const hrefs = await page.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href') || ''));
   assert.ok(!hrefs.some((h) => /blog/i.test(h)), 'no blog links');
   assert.doesNotMatch(await page.locator('body').innerText(), /Administrar blog/);
   assert.equal(await page.locator('footer a[href="admin/"]').count(), 1);
-  await page.close();
-});
-
-test('has its six sections and the real logo', async () => {
-  const page = await open();
-  for (const id of ['inicio', 'herramientas', 'educacion', 'informacion', 'acceso', 'cierre']) {
-    assert.equal(await page.locator(`#${id}`).count(), 1, id);
-  }
-  assert.equal(await page.locator('header img[src$="assets/icon.svg"]').count(), 1);
-  for (const host of ['bcentral.cl', 'sii.cl', 'sercotec.cl', 'corfo.cl', 'chileatiende.gob.cl']) {
-    assert.ok(await page.locator(`#informacion a[href*="${host}"]`).count() >= 1, host);
-  }
   await page.close();
 });
 
@@ -125,23 +64,10 @@ test('an invitation or recovery link that lands on the home page is sent to the 
 
 test('an ordinary section link on the home page is not redirected', async () => {
   const page = await open();
-  await page.goto(`${server.url}/index.html#herramientas`);
+  await page.goto(`${server.url}/index.html#cursos`);
   await page.waitForTimeout(300);
-  assert.match(page.url(), /index\.html#herramientas$/);
+  assert.match(page.url(), /index\.html#cursos$/);
   await page.close();
-});
-
-test('with JavaScript off, navigation, tools, routes and sources are still on the page', async () => {
-  const ctx = await browser.newContext({ javaScriptEnabled: false });
-  const page = await ctx.newPage();
-  await page.goto(`${server.url}/index.html`);
-  assert.equal(await page.locator('#tool-grid [data-tool]').count(), 9);
-  assert.equal(await page.locator('#route-grid [data-route]').count(), 3);
-  assert.ok(await page.locator('#source-grid a[href^="https://"]').count() >= 5);
-  assert.equal(await page.locator('header[data-site-header] nav a[href*="#"]').count(), 4);
-  assert.equal(await page.locator('footer[data-site-footer] a[href="admin/"]').count(), 1);
-  assert.ok(await page.getByText('Cotizador en PDF').isVisible());
-  await ctx.close();
 });
 
 test('the static copy inside index.html matches the catalog data', async () => {
@@ -183,30 +109,8 @@ test('the home page does not load the Supabase client', async () => {
   const loaded = [];
   page.on('request', (r) => loaded.push(r.url()));
   await page.goto(`${server.url}/index.html`);
-  await page.locator('[data-tool]').first().waitFor();
+  await page.locator('[data-course]').first().waitFor();
   assert.equal(loaded.some((u) => /vendor\/supabase\.js|supabase\.co/.test(u)), false);
-  await page.close();
-});
-
-test('a visitor who opens the available tool is invited to create a free account', async () => {
-  const page = await open();
-  await page.click('[data-tool="planificador"]');
-  await page.locator('dialog[open]').getByRole('button', { name: 'Crea tu cuenta gratis para usarla' }).click();
-  const dialog = page.locator('dialog[open]');
-  const google = dialog.getByRole('link', { name: 'Continuar con Google' });
-  assert.equal(await google.getAttribute('href'), 'cuenta/registro.html?google=1&destino=%2Fstudio.html');
-  assert.equal(await dialog.getByRole('link', { name: 'Registrarme con mi correo' }).getAttribute('href'), 'cuenta/registro.html?destino=%2Fstudio.html');
-  assert.equal(await dialog.getByRole('link', { name: 'Ya tengo cuenta' }).getAttribute('href'), 'cuenta/entrar.html?destino=%2Fstudio.html');
-  assert.equal(await dialog.locator('a[href="studio.html"]').count(), 0);
-  await page.close();
-});
-
-test('a signed-in person who opens the available tool goes straight to it', async () => {
-  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
-  await seedSession(page, makeSession());
-  await page.goto(`${server.url}/index.html`);
-  await page.click('[data-tool="planificador"]');
-  assert.equal(await page.locator('dialog[open] a[href="studio.html"]').innerText(), 'Abrir el estudio');
   await page.close();
 });
 
@@ -222,22 +126,141 @@ test('the privacy policy is a labelled draft, kept out of search engines, and is
   await page.close();
 });
 
-test('the access section invites people to create their free account, now that accounts exist', async () => {
+const SECTIONS = ['inicio', 'estudio', 'cursos', 'informacion', 'miembros', 'nosotros'];
+const COURSES = [
+  'Introducción a la administración de empresas para PyMES', 'Marketing para PyMES', 'Contabilidad para PyMES',
+  'Ventas para PyMES', 'Atención al cliente para PyMES', 'Efecto WOW para PyMES', 'Recursos humanos para PyMES', 'IA para PyMES',
+];
+
+test('has its six sections, a trail stop for each, and the real logo', async () => {
   const page = await open();
-  const section = page.locator('#acceso');
-  const text = await section.innerText();
-  assert.equal(/cuentas y los pagos se habilitarán|Cuando se habiliten las cuentas/.test(text), false);
-  assert.ok(text.includes('Crea tu cuenta gratis'));
-  assert.equal(await section.locator('a[href="cuenta/registro.html"]').count() >= 1, true);
-  assert.ok(text.includes('pagos'), 'still says payments are not available yet');
+  for (const id of SECTIONS) assert.equal(await page.locator(`main #${id}[data-section]`).count(), 1, id);
+  assert.equal(await page.locator('main [data-section]').count(), SECTIONS.length);
+  assert.deepEqual(await page.locator('[data-trail]').evaluateAll((els) => els.map((e) => e.dataset.trail)), SECTIONS);
+  assert.equal(await page.locator('header img[src$="assets/icon.svg"]').count(), 1);
+  assert.deepEqual(await page.locator('header nav a[href^="index.html#"]').evaluateAll((els) => els.map((e) => e.getAttribute('href'))),
+    ['index.html#estudio', 'index.html#cursos', 'index.html#informacion', 'index.html#miembros', 'index.html#nosotros']);
   await page.close();
 });
 
-test('the «¿Qué quieres hacer hoy?» section is gone, and nothing points to it', async () => {
+test('sections Camilo asked to remove are gone, and nothing points to them', async () => {
   const page = await open();
-  assert.equal(await page.locator('#caminos').count(), 0);
-  assert.equal(await page.getByText('¿Qué quieres hacer hoy?').count(), 0);
-  assert.equal(await page.locator('a[href="#caminos"]').count(), 0);
-  assert.equal(await page.locator('[data-trail]').count(), await page.locator('main [data-section]').count());
+  for (const id of ['caminos', 'educacion', 'herramientas', 'acceso', 'cierre', 'tool-grid', 'route-grid']) assert.equal(await page.locator(`#${id}`).count(), 0, id);
+  const text = await page.locator('main').innerText();
+  for (const gone of ['¿Qué quieres hacer hoy?', 'Aprende a tu ritmo', 'Cotizador en PDF', 'Tu próxima idea merece empezar']) assert.equal(text.includes(gone), false, gone);
+  const dead = await page.locator('a[href^="#"], a[href^="index.html#"]').evaluateAll((els) => els
+    .map((e) => e.getAttribute('href').split('#')[1]).filter((id) => id && !document.getElementById(id)));
+  assert.deepEqual(dead, []);
   await page.close();
 });
+
+test('the courses section lists the eight online courses, each marked as coming soon', async () => {
+  const page = await open();
+  const cards = page.locator('#course-grid [data-course]');
+  assert.deepEqual(await cards.locator('h3').allInnerTexts(), COURSES);
+  assert.equal(await cards.locator('.tag--soon').count(), 8);
+  await page.close();
+});
+
+test('a course opens its detail in a floating window, without offering to buy or enrol', async () => {
+  const page = await open();
+  await page.locator('#course-grid [data-course]').nth(1).click();
+  const dialog = page.locator('dialog[open]');
+  await dialog.getByRole('heading', { name: 'Marketing para PyMES' }).waitFor();
+  assert.ok(await dialog.locator('ul li').count() >= 3);
+  assert.ok((await dialog.innerText()).includes('en preparación'));
+  assert.equal(await dialog.locator('a[href*="registro"], a[href*="pago"], button:has-text("Comprar")').count(), 0);
+  assert.equal(await dialog.locator('a[href="#miembros"]').count(), 1);
+  await page.close();
+});
+
+test('the studio shows its offer: free for 7 days, then $2.480, and says charging is not active yet', async () => {
+  const page = await open();
+  const text = await page.locator('#estudio').innerText();
+  assert.ok(text.includes('7 días'), '7 días');
+  assert.ok(text.includes('$2.480'), '$2.480');
+  assert.ok(text.includes('El cobro aún no está activo'));
+  await page.close();
+});
+
+test('a visitor who starts the studio trial is invited to create a free account', async () => {
+  const page = await open();
+  await page.locator('#estudio [data-studio-cta]').click();
+  const dialog = page.locator('dialog[open]');
+  assert.equal(await dialog.getByRole('link', { name: 'Continuar con Google' }).getAttribute('href'), 'cuenta/registro.html?google=1&destino=%2Fstudio.html');
+  assert.equal(await dialog.getByRole('link', { name: 'Registrarme con mi correo' }).getAttribute('href'), 'cuenta/registro.html?destino=%2Fstudio.html');
+  assert.equal(await dialog.getByRole('link', { name: 'Ya tengo cuenta' }).getAttribute('href'), 'cuenta/entrar.html?destino=%2Fstudio.html');
+  assert.match(page.url(), /index\.html$/);
+  await page.close();
+});
+
+test('a signed-in person goes straight to the studio', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await seedSession(page, makeSession());
+  await page.goto(`${server.url}/index.html`);
+  const cta = page.locator('#estudio [data-studio-cta]');
+  await page.waitForFunction(() => document.querySelector('#estudio [data-studio-cta]')?.textContent.trim() === 'Abrir el estudio');
+  assert.equal(await cta.getAttribute('href'), 'studio.html');
+  await cta.click();
+  await page.waitForURL(/studio\.html/);
+  await page.close();
+});
+
+test('official information stands out and includes customs for importing and exporting', async () => {
+  const page = await open();
+  const cards = page.locator('#source-grid .source');
+  assert.ok(await cards.count() >= 5);
+  const customs = cards.filter({ hasText: 'aduanas' });
+  assert.equal(await customs.count(), 1);
+  for (const host of ['aduana.cl', 'prochile.gob.cl']) assert.ok(await customs.locator(`a[href*="${host}"]`).count() >= 1, host);
+  for (const host of ['bcentral.cl', 'sii.cl', 'sercotec.cl', 'corfo.cl', 'chileatiende.gob.cl']) assert.ok(await page.locator(`#informacion a[href*="${host}"]`).count() >= 1, host);
+  assert.equal(await page.locator('#source-grid a:not(.btn)').count(), 0, 'every source link is a button');
+  const size = await cards.first().locator('h3').evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+  assert.ok(size >= 22, `source titles are ${size}px`);
+  await page.close();
+});
+
+test('the members area offers a free start and the courses plan at $9.870 a month, which cannot be bought yet', async () => {
+  const page = await open();
+  const plans = page.locator('#miembros .plan');
+  assert.equal(await plans.count(), 2);
+  const free = plans.nth(0); const paid = plans.nth(1);
+  assert.ok((await free.innerText()).includes('Gratis'));
+  assert.equal(await free.locator('a[href="cuenta/registro.html"]').count(), 1);
+  const paidText = await paid.innerText();
+  for (const expected of ['$9.870', 'al mes', 'Cancelas cuando quieras', 'Próximamente']) assert.ok(paidText.includes(expected), expected);
+  assert.equal(await paid.locator('a, button').count(), 0, 'no way to pay is offered before payments exist');
+  await page.close();
+});
+
+test('a signed-in person sees «Ir a mi cuenta» on the free plan', async () => {
+  const page = await browser.newPage({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+  await seedSession(page, makeSession());
+  await page.goto(`${server.url}/index.html`);
+  await page.waitForFunction(() => document.querySelector('#miembros .plan a')?.textContent.trim() === 'Ir a mi cuenta');
+  assert.equal(await page.locator('#miembros .plan a').first().getAttribute('href'), 'cuenta/');
+  await page.close();
+});
+
+test('the last section says who 56GO is and its vision of growing with entrepreneurs', async () => {
+  const page = await open();
+  const text = await page.locator('#nosotros').innerText();
+  for (const expected of ['QUIÉNES SOMOS', 'visión', 'crece']) assert.ok(text.toLowerCase().includes(expected.toLowerCase()), expected);
+  assert.equal(await page.locator('#nosotros a[href="cuenta/registro.html"]').count(), 1);
+  await page.close();
+});
+
+test('with JavaScript off, navigation, courses, sources and plans are still on the page', async () => {
+  const ctx = await browser.newContext({ javaScriptEnabled: false });
+  const page = await ctx.newPage();
+  await page.goto(`${server.url}/index.html`);
+  assert.equal(await page.locator('#course-grid [data-course]').count(), 8);
+  assert.ok(await page.locator('#source-grid a[href^="https://"]').count() >= 7);
+  assert.equal(await page.locator('header[data-site-header] nav a[href*="#"]').count(), 5);
+  assert.equal(await page.locator('footer[data-site-footer] a[href="admin/"]').count(), 1);
+  assert.ok(await page.getByText('Contabilidad para PyMES').isVisible());
+  assert.equal(await page.locator('#estudio [data-studio-cta]').getAttribute('href'), 'cuenta/registro.html?destino=%2Fstudio.html');
+  assert.equal(await page.locator('#miembros .plan').count(), 2);
+  await ctx.close();
+});
+

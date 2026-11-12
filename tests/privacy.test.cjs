@@ -25,7 +25,7 @@ test('«Entendido» closes the notice and it does not come back', async () => {
   await page.locator('[data-privacy-notice]').getByRole('button', { name: 'Entendido' }).click();
   assert.equal(await page.locator('[data-privacy-notice]').count(), 0);
   await page.reload();
-  await page.locator('[data-tool]').first().waitFor();
+  await page.locator('[data-course]').first().waitFor();
   assert.equal(await page.locator('[data-privacy-notice]').count(), 0);
   await page.close();
 });
