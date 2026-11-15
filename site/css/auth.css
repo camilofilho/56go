@@ -1,9 +1,6 @@
 /* Sign-in, sign-up and password pages, for customers and team */
 .auth { min-height: 100vh; display: grid; grid-template-columns: 1fr 1.1fr; }
 .auth__side { background: var(--c-night); color: #fff; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px, 5vw, 56px); }
-.auth__side::before, .auth__side::after { content: ""; position: absolute; top: -10%; bottom: -10%; width: 20%; clip-path: polygon(55% 0, 100% 0, 45% 100%, 0 100%); }
-.auth__side::before { right: 15%; background: var(--c-red); }
-.auth__side::after { right: -3%; background: var(--c-blue); }
 .auth__side > * { position: relative; z-index: 1; }
 .auth__side .brand { color: #fff; }
 .auth__side h1 { color: #fff; font-size: clamp(2rem, 4vw, 3.2rem); max-width: 11ch; }
@@ -24,3 +21,7 @@
 .auth__or::before, .auth__or::after { content: ""; flex: 1; height: 1px; background: var(--c-line); }
 .auth__legal { margin-top: var(--space-4); font-size: 0.85rem; color: var(--c-ink-soft); }
 .auth__alt { margin-top: var(--space-5); font-size: 0.95rem; }
+
+/* Brand icon as a quiet mark in the corner of the side panel */
+.auth__side::after { content: ""; position: absolute; right: -40px; bottom: -30px; width: 300px; height: 266px; background: url(../assets/icon.svg) no-repeat center / contain; opacity: .14; }
+.auth__side > * { position: relative; z-index: 1; }

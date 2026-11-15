@@ -9,3 +9,12 @@ Tomadas el 2026-11-12 en los comentarios de la vista previa. La portada ya las m
 - **Quiénes somos.** Texto propuesto sin datos de la empresa; Camilo debe ajustarlo con su historia real.
 - **Slider del inicio (2026-11-15).** Camilo pidió quitar las franjas diagonales del inicio (le preocupa el parecido con una marca registrada de ropa deportiva) y poner un slider con eventos para emprendedores y artículos del blog publicados desde el panel. Hecho: franjas del inicio eliminadas y slider funcionando con tres novedades fijas. Falta (propuesto en el hilo, espera su confirmación): tablas `events` y `posts`, secciones Eventos y Blog en el panel con imagen de portada, página de artículo, y que el slider lea lo publicado. Falta decidir si se quitan también las franjas del bloque del estudio, de «Quiénes somos», de la franja de información y de las páginas de entrada.
 - **Estudio real, pagos, pruebas y CRM (2026-11-15).** Camilo pidió: sacar el estudio del modo demo, cobrar con Mercado Pago, probar cuentas (incluido Google) y probar el panel con clientes, CRM de análisis, envío de correo de marketing y gestión de contactos. Hecho: el estudio guarda campañas y contactos en la cuenta (tabla `studio_data`), sin datos de ejemplo. Falta: Mercado Pago (necesita credenciales de Camilo como secreto en Supabase y confirmar período del precio); Google (necesita la credencial de Google Cloud); CRM de análisis y correo de marketing (sin construir; requiere diseño y un servicio de envío).
+
+## Respuestas de Camilo, 2026-11-15
+
+- Slider: los campos del evento sirven; habrá eventos propios y de terceros; el blog debe quedar listo para subir contenido.
+- Franjas diagonales: quitarlas de todo el sitio. Hecho (no queda ninguna forma inclinada; en su lugar va el ícono de la marca como marca de agua).
+- Aduanas: por ahora solo accesos oficiales. Plan gratis: queda como está. Quiénes somos y datos legales de la política: sin cambios por ahora.
+- CRM: primero clientes nuevos, luego recurrencia. Correo de marketing solo a quienes aceptaron novedades.
+- Orden aprobado: 1 Mercado Pago (dice haber guardado el token en Supabase) · 2 Eventos y blog · 3 CRM · 4 Correo de marketing · 5 Cursos y Plan Cursos.
+- Sigue sin confirmar: si los $2.480 del estudio son mensuales.
