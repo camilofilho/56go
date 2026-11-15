@@ -92,7 +92,12 @@ Para suspender cualquier cuenta, desmarca «Cuenta activa». El sistema no permi
 
 ## Publicar en Hostinger
 
-Sube el **contenido** de la carpeta `site/` a `public_html`. No hay nada que compilar. Para actualizar, vuelve a subir los archivos que cambiaron.
+1. Ejecuta `npm run package`. Crea la carpeta `dist/`, que es una copia del sitio donde cada página pide sus estilos y programas con un número de versión.
+2. Sube el **contenido** de `dist/` a `public_html`, incluido el archivo `.htaccess`.
+
+Ese número de versión evita que un navegador mezcle páginas nuevas con estilos antiguos guardados. El zip que entrega Claude ya viene así: no hace falta ejecutar nada.
+
+Para trabajar en tu computador puedes abrir `site/` o `dist/`; si usas `site/` y ves la página desordenada después de un cambio, recarga con Ctrl+Shift+R.
 
 ## Cambiar el contenido de la portada
 
