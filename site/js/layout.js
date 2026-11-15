@@ -41,7 +41,7 @@ export function footerHtml(base = '') {
       <div>${brand(base)}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
       <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}</nav>
       <div class="site-footer__meta">
-        <p>El estudio de campañas está en demostración.</p>
+        <p>Herramientas y cursos para emprender en Chile.</p>
         <a href="${base}privacidad.html">Política de privacidad</a>
         <a href="${base}admin/">Acceso del equipo</a>
       </div>

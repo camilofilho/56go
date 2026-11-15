@@ -16,7 +16,9 @@ const json = (body, status = 200) => ({ status, contentType: 'application/json',
 
 // opts: { login: 'ok'|'bad'|'abort', loginDelay, profiles: [...], profilesStatus }
 async function mockSupabase(page, opts = {}) {
-  const calls = { token: 0, logout: 0, recover: 0, userUpdate: 0, rpc: [], signup: [], resend: 0, authorize: [], patches: [] };
+  const calls = { token: 0, logout: 0, recover: 0, userUpdate: 0, rpc: [], signup: [], resend: 0, authorize: [], patches: [], studioSaves: [], studioLoads: 0 };
+  // What the account's studio row holds; saves replace it, so a reload reads back what was saved.
+  const state = { studio: opts.studio || null };
   const session = makeSession();
   await page.route(`https://${REF}.supabase.co/**`, async (route) => {
     const req = route.request();
@@ -47,6 +49,20 @@ async function mockSupabase(page, opts = {}) {
     if (url.pathname === '/auth/v1/logout') { calls.logout += 1; return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } }); }
     if (url.pathname === '/auth/v1/recover') { calls.recover += 1; return route.fulfill(json({})); }
     if (url.pathname === '/auth/v1/user') { calls.userUpdate += 1; return route.fulfill(json(session.user)); }
+    if (url.pathname === '/rest/v1/studio_data') {
+      if (req.method() === 'GET') {
+        calls.studioLoads += 1;
+        if (opts.studioFail === 'load') return route.abort();
+        return route.fulfill(json(state.studio ? [{ data: state.studio }] : []));
+      }
+      const body = req.postDataJSON();
+      const row = Array.isArray(body) ? body[0] : body;
+      calls.studioSaves.push(row);
+      if (opts.studioFail === 'save' && calls.studioSaves.length <= (opts.studioFailTimes || 99)) return route.fulfill(json({ message: 'error' }, 500));
+      if (opts.studioFail === 'size') return route.fulfill(json({ code: '23514', message: 'violates check constraint "studio_data_size"' }, 400));
+      state.studio = row.data;
+      return route.fulfill({ status: 201, headers: { 'access-control-allow-origin': '*' }, body: '' });
+    }
     if (url.pathname === '/rest/v1/profiles' && req.method() === 'PATCH') {
       calls.patches.push(req.postDataJSON());
       if (opts.patch === 'abort') return route.abort();
@@ -74,7 +90,7 @@ async function mockSupabase(page, opts = {}) {
     }
     return route.fulfill(json({ message: 'unmocked' }, 404));
   });
-  return { calls, session };
+  return { calls, session, state };
 }
 
 async function seedSession(page, session) {

@@ -73,7 +73,7 @@ test('the policy page covers what Chilean law asks a site to tell people, and re
     'Qué datos tratamos', 'Para qué', 'consentimiento', 'Supabase', 'Google', 'Brasil',
     'Cuánto tiempo', 'acceso', 'rectificación', 'supresión', 'oposición', 'portabilidad', 'bloqueo',
     '30 días', 'Agencia de Protección de Datos Personales', 'Seguridad', 'Versión',
-    'dirección IP', 'Hostinger',
+    'dirección IP', 'Hostinger', 'estudio de campañas', 'contactos que tú cargas', 'por encargo tuyo',
   ]) assert.ok(text.includes(expected), `missing: ${expected}`);
   assert.equal(/contraseñas se guardan cifradas/.test(text), false, 'passwords are hashed, not encrypted');
   assert.ok(text.includes('Borrador'));

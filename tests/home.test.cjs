@@ -180,6 +180,9 @@ test('the studio shows its offer: free for 7 days, then $2.480, and says chargin
   assert.ok(text.includes('7 días'), '7 días');
   assert.ok(text.includes('$2.480'), '$2.480');
   assert.ok(text.includes('El cobro aún no está activo'));
+  assert.ok(text.includes('se guardan en tu cuenta'));
+  const whole = await page.locator('body').innerText();
+  assert.equal(/demostraci[oó]n|solo en tu navegador|ficticios/i.test(whole), false, 'the site no longer calls the studio a demo');
   await page.close();
 });
 

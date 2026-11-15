@@ -92,7 +92,8 @@ test('a returning customer sees no welcome window, their tools and their details
   assert.ok(await page.getByText('Hola, Ana Pérez').isVisible());
   const tool = page.locator('[data-tools] a[href="../studio.html"]');
   assert.equal(await tool.count(), 1);
-  assert.ok(await page.locator('[data-tools]').getByText('Demostración').isVisible());
+  assert.ok(await page.locator('[data-tools]').getByText('Activo', { exact: true }).isVisible());
+  assert.equal(await page.locator('[data-tools]').getByText('Demostración').count(), 0);
   assert.equal(await page.inputValue('#d-name'), 'Ana Pérez');
   assert.equal(await page.inputValue('#d-comuna'), 'Los Ángeles');
   assert.equal(await page.locator('#d-consent').isChecked(), false);

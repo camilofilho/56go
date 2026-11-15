@@ -4,7 +4,7 @@
 
 - **Sitio público:** portada (`index.html`) con el estudio de campañas, los cursos en línea, información oficial, el área de miembros y quiénes somos; política de privacidad en borrador (`privacidad.html`).
 - **Cuentas de cliente:** `cuenta/registro.html`, `cuenta/entrar.html`, `cuenta/` (Mi cuenta).
-- **Estudio de campañas:** `studio.html`, en demostración; pide iniciar sesión.
+- **Estudio de campañas:** `studio.html`. Pide iniciar sesión y guarda las campañas y contactos de cada persona en su cuenta (tabla `studio_data`); el equipo no ve esos datos desde el panel.
 - **Panel del equipo:** `admin/`, con Inicio, Clientes y Usuarios.
 - **Supabase:** proyecto `56go` (región São Paulo).
 
@@ -123,4 +123,4 @@ En el sitio solo está la clave pública de Supabase (`site/js/config.js`). La c
 
 ## Qué no hace todavía
 
-Páginas de producto, pago con Mercado Pago, CRM, blog y estudio de campañas real: etapas 3 a 7. Los datos del estudio se guardan solo en el navegador. El blog está oculto; sus artículos originales están en `legacy/blog-seeds.ts`.
+Pago con Mercado Pago (cobro del estudio y del Plan Cursos), plataforma de cursos, CRM con análisis y envío de correos, eventos y blog. Dentro del estudio aún no hay publicación directa en redes ni generación con IA. El blog está oculto; sus artículos originales están en `legacy/blog-seeds.ts`.

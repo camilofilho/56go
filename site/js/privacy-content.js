@@ -2,7 +2,7 @@
 // scripts/prerender.mjs so it reads without JavaScript) and in the floating window.
 // Change POLICY_VERSION when the text changes in a way people should be told about:
 // the first-visit notice is shown again to everyone.
-export const POLICY_VERSION = '2026-11';
+export const POLICY_VERSION = '2026-11b';
 
 export function policyHtml() {
   return `
@@ -21,7 +21,11 @@ export function policyHtml() {
     <li><b>Tu preferencia sobre novedades:</b> si aceptaste recibirlas y la fecha en que lo hiciste, que registra nuestro sistema.</li>
     <li><b>Datos técnicos de acceso:</b> fecha de registro y de tus ingresos, y la dirección IP desde la que entras, que nuestro proveedor de cuentas registra para mantener tu sesión segura y prevenir abusos.</li>
   </ul>
-  <p>No pedimos datos sensibles ni datos de niños, niñas o adolescentes; el sitio está dirigido a personas adultas que tienen o quieren iniciar un negocio. Lo que escribes en el estudio de campañas en demostración se guarda solo en tu navegador y no llega a nuestros servidores.</p>
+  <p>No pedimos datos sensibles ni datos de niños, niñas o adolescentes; el sitio está dirigido a personas adultas que tienen o quieren iniciar un negocio.</p>
+
+  <h2>Lo que guardas en el estudio de campañas</h2>
+  <p>Las campañas que creas y los contactos que tú cargas en el estudio de campañas se guardan en tu cuenta. Solo tu cuenta puede verlos: no aparecen en el panel del equipo de 56GO y no los usamos para nuestros propios fines.</p>
+  <p>Los contactos que tú cargas son datos de otras personas (tus clientes o interesados). Respecto de ellos, tú eres el responsable y 56GO los almacena por encargo tuyo. Carga solo datos de personas que te los entregaron y úsalos con su permiso. Puedes descargar una copia o eliminarlos cuando quieras desde el estudio.</p>
 
   <h2>Para qué los usamos y con qué fundamento</h2>
   <ul>
@@ -63,7 +67,7 @@ export function policyHtml() {
   <p>El acceso a la base de datos está limitado por reglas que hacen que cada persona vea solo sus propios datos, y que solo el equipo autorizado de 56GO vea los datos de clientes. Las contraseñas no se guardan tal como las escribes, sino transformadas con un método de un solo sentido, de modo que nadie del equipo puede verlas ni recuperarlas. Si ocurriera una vulneración que afecte tus datos, te avisaremos y la informaremos a la autoridad según lo exija la ley.</p>
 
   <h2>Almacenamiento en tu navegador</h2>
-  <p>No usamos cookies de publicidad ni de seguimiento. El sitio guarda en tu navegador solo lo necesario para funcionar: tu sesión cuando entras a tu cuenta, el registro de que ya viste este aviso, y los datos de la demostración del estudio.</p>
+  <p>No usamos cookies de publicidad ni de seguimiento. El sitio guarda en tu navegador solo lo necesario para funcionar: tu sesión cuando entras a tu cuenta y el registro de que ya viste este aviso.</p>
 
   <h2>Cambios a esta política</h2>
   <p>Si cambiamos esta política publicaremos aquí la nueva versión con su fecha, y volveremos a mostrar el aviso de privacidad en el sitio.</p>
