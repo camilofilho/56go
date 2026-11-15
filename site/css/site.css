@@ -52,21 +52,36 @@
 .hero__facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-5); padding: 0; margin: 0; font: 500 0.92rem/1.4 var(--font-display); color: var(--c-ink); }
 .hero__facts li { display: inline-flex; align-items: center; gap: 8px; }
 .hero__facts li::before { content: ""; width: 12px; height: 8px; background: var(--c-red); clip-path: polygon(40% 0, 100% 0, 60% 100%, 0 100%); }
-.hero__art { position: relative; aspect-ratio: 1 / 1; max-width: 480px; width: 100%; justify-self: end; }
-.hero__stripe { position: absolute; top: -8%; bottom: -8%; width: 30%; clip-path: polygon(52% 0, 100% 0, 48% 100%, 0 100%); }
-.hero__stripe--blue { left: 46%; background: var(--c-blue); }
-.hero__stripe--red { left: 20%; background: var(--c-red); }
-.hero__stripe--line { left: 70%; width: 26%; background: var(--c-ink); opacity: .12; }
-.hero__tile { position: absolute; inset: 14% 12%; background: var(--c-surface); border-radius: 28px; box-shadow: var(--shadow); display: grid; place-items: center; padding: 12%; }
-.hero__tile img { width: 100%; height: auto; }
-.hero__chip { position: absolute; background: var(--c-ink-strong); color: #fff; font: 600 0.9rem/1 var(--font-display); padding: 10px 16px; border-radius: 999px; box-shadow: var(--shadow); }
-.hero__chip--a { top: 8%; left: 0; }
-.hero__chip--b { top: 46%; right: -4%; background: var(--c-blue-text); }
-.hero__chip--c { bottom: 6%; left: 10%; background: var(--c-red-dark); }
+.hero__art { width: 100%; max-width: 480px; justify-self: end; min-width: 0; }
+
+/* Hero slider */
+.slider { position: relative; }
+.slider__track { list-style: none; margin: 0; padding: 0; display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; border-radius: 28px; box-shadow: var(--shadow); }
+.slider__track::-webkit-scrollbar { display: none; }
+.slide { flex: 0 0 100%; scroll-snap-align: start; position: relative; min-height: 400px; overflow: hidden; color: #fff; }
+.slide--night { background: var(--c-night); }
+.slide--red { background: var(--c-red-dark); }
+.slide--blue { background: var(--c-blue-text); }
+.slide a { position: relative; display: flex; flex-direction: column; justify-content: flex-end; gap: var(--space-2); height: 100%; min-height: inherit; padding: var(--space-6); color: #fff; text-decoration: none; }
+.slide a:focus-visible { outline: 3px solid #fff; outline-offset: -6px; border-radius: 28px; }
+.slide__n { position: absolute; top: 10px; right: 20px; font: 800 9rem/1 var(--font-display); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / 28%); }
+.slide__kind { font: 600 0.78rem/1 var(--font-display); letter-spacing: 0.14em; text-transform: uppercase; color: rgb(255 255 255 / 82%); }
+.slide__title { font: 700 clamp(1.7rem, 3vw, 2.2rem)/1.1 var(--font-display); letter-spacing: -0.01em; }
+.slide__text { font-size: 1rem; line-height: 1.5; color: rgb(255 255 255 / 88%); max-width: 32ch; }
+.slide__go { margin-top: var(--space-3); align-self: flex-start; background: #fff; color: var(--c-ink-strong); font: 600 0.95rem/1 var(--font-display); padding: 12px 20px; border-radius: 999px; }
+.slider__nav { display: flex; align-items: center; justify-content: center; gap: var(--space-4); margin-top: var(--space-4); }
+.slider:not([data-ready]) .slider__nav { display: none; }
+.slider__arrow { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; border: 1.5px solid var(--c-line); background: var(--c-surface); color: var(--c-ink-strong); cursor: pointer; }
+.slider__arrow:hover { border-color: var(--c-ink); }
+.slider__dots { display: flex; gap: 4px; }
+.slider__dot { width: 28px; height: 28px; padding: 0; border: 0; background: none; cursor: pointer; display: grid; place-items: center; }
+.slider__dot::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--c-line); transition: width .2s, background .2s; }
+.slider__dot[aria-current="true"]::before { width: 24px; border-radius: 999px; background: var(--c-red); }
 @media (max-width: 900px) {
   .hero__in { grid-template-columns: 1fr; }
-  .hero__art { justify-self: center; max-width: 300px; }
-  .hero__chip--b { right: 0; }
+  .hero__art { justify-self: center; max-width: 520px; }
+  .slide { min-height: 320px; }
+  .slide__n { font-size: 5.5rem; top: 14px; right: 16px; }
 }
 
 /* Band */

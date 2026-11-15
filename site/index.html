@@ -68,14 +68,43 @@
           <li>Pensado para crecer contigo</li>
         </ul>
       </div>
-      <div class="hero__art" aria-hidden="true" data-reveal>
-        <span class="hero__stripe hero__stripe--blue"></span>
-        <span class="hero__stripe hero__stripe--red"></span>
-        <span class="hero__stripe hero__stripe--line"></span>
-        <div class="hero__tile"><img src="assets/icon.svg" alt="" width="320" height="284"></div>
-        <span class="hero__chip hero__chip--a">Planifica</span>
-        <span class="hero__chip hero__chip--b">Vende</span>
-        <span class="hero__chip hero__chip--c">Aprende</span>
+      <div class="hero__art" data-reveal>
+        <section class="slider" data-slider role="region" aria-roledescription="carrusel" aria-label="Novedades de 56GO">
+          <ul class="slider__track" data-track>
+            <li class="slide slide--night" data-slide="0" aria-current="true">
+              <a href="#estudio">
+                <span class="slide__n" aria-hidden="true">01</span>
+                <span class="slide__kind">Herramienta</span>
+                <b class="slide__title">Estudio de campañas</b>
+                <span class="slide__text">Planifica, crea y organiza tu marketing. Gratis por 7 días.</span>
+                <span class="slide__go">Conocer el estudio</span>
+              </a>
+            </li>
+            <li class="slide slide--red" data-slide="1">
+              <a href="#cursos">
+                <span class="slide__n" aria-hidden="true">02</span>
+                <span class="slide__kind">Cursos en línea</span>
+                <b class="slide__title">Ocho cursos para PyMES</b>
+                <span class="slide__text">Administración, marketing, ventas, contabilidad y más. Próximamente.</span>
+                <span class="slide__go">Ver los cursos</span>
+              </a>
+            </li>
+            <li class="slide slide--blue" data-slide="2">
+              <a href="#miembros">
+                <span class="slide__n" aria-hidden="true">03</span>
+                <span class="slide__kind">Área de miembros</span>
+                <b class="slide__title">Empieza gratis</b>
+                <span class="slide__text">Crea tu cuenta y entra a tu espacio en 56GO.</span>
+                <span class="slide__go">Ver los planes</span>
+              </a>
+            </li>
+          </ul>
+          <div class="slider__nav">
+            <button type="button" class="slider__arrow" data-prev aria-label="Anterior"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <div class="slider__dots" data-dots></div>
+            <button type="button" class="slider__arrow" data-next aria-label="Siguiente"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </section>
       </div>
     </div>
   </section>

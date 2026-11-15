@@ -86,18 +86,6 @@ function initMicro({ animate, hover, press }) {
     const panel = event.target.querySelector('.modal__panel');
     if (panel) animate(panel, { opacity: [0, 1], y: [28, 0], scale: [0.97, 1] }, { duration: 0.32, ease: [0.22, 1, 0.36, 1] });
   });
-  // The hero artwork leans a little toward the pointer.
-  const art = document.querySelector('.hero__art');
-  const hero = document.querySelector('.hero');
-  if (art && hero && window.matchMedia('(pointer: fine)').matches) {
-    hero.addEventListener('pointermove', (e) => {
-      const r = hero.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - 0.5;
-      const dy = (e.clientY - r.top) / r.height - 0.5;
-      animate(art, { x: dx * 18, y: dy * 14, rotate: dx * 1.5 }, { type: 'spring', stiffness: 60, damping: 16 });
-    });
-    hero.addEventListener('pointerleave', () => animate(art, { x: 0, y: 0, rotate: 0 }, { type: 'spring', stiffness: 60, damping: 16 }));
-  }
 }
 
 /* Hero particles: small slashes and dots in the brand colors, drawn on a light canvas. */

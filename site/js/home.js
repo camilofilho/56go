@@ -3,10 +3,12 @@ import { initModalTriggers, openModal, closeModal } from './modal.js';
 import { escapeHtml as h } from './text.js';
 import { COURSES, SOURCES } from './catalog-data.js';
 import { courseCard, sourceCard } from './cards.js';
+import { initSlider } from './slider.js';
 
 
 renderLayout();
 initModalTriggers();
+document.querySelectorAll('[data-slider]').forEach(initSlider);
 
 /* Courses */
 const courseGrid = document.querySelector('#course-grid');
