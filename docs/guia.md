@@ -103,7 +103,7 @@ Para trabajar en tu computador puedes abrir `site/` o `dist/`; si usas `site/` y
 
 **Ya está funcionando (29-11-2026):** recurso `sitio-56go` en el grupo `rg-56go`, plan Free, dirección https://black-wave-073b46610.8.azurestaticapps.net. Está conectado al repositorio privado `camilofilho/56go`: cada cambio que se sube a la rama `main` se publica solo en 1 a 2 minutos (GitHub → Actions). Desde el 29-11-2026 también responde en **https://www.mi56go.cl** (CNAME `www` en el DNS de Hostinger → la dirección de Azure; certificado https automático). En Supabase la *Site URL* es `https://www.mi56go.cl` y las direcciones permitidas incluyen Azure, `mi56go.cl` y `www.mi56go.cl`.
 
-**Pendiente:** `mi56go.cl` sin www. El panel de Hostinger no permite crear registros ALIAS y su redirección depende del hosting vencido. Se resuelve moviendo el DNS a Cloudflare (gratis) o renovando el hosting solo para redirigir. En Hostinger quedó un registro TXT `@` con el código de validación de Azure; no lo borres.
+**DNS en Cloudflare (desde el 29-11-2026):** cuenta Cloudflare de mi56go@gmail.com, plan Free. Nameservers en Hostinger: `dahlia.ns.cloudflare.com` y `merlin.ns.cloudflare.com` (el dominio sigue comprado y se renueva en Hostinger). Registros: `mi56go.cl` y `www` son CNAME a la dirección de Azure; los de correo de Hostinger (MX, SPF, DKIM, DMARC, autoconfig, autodiscover) y el TXT de validación de Azure se copiaron. **Todos van en «DNS only» (nube gris):** con la nube naranja fallan el correo y el certificado de Azure. Para cambiar DNS ahora se entra a Cloudflare, no a Hostinger.
 
 Lo de abajo queda como referencia.
 
