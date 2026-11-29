@@ -101,7 +101,11 @@ Para trabajar en tu computador puedes abrir `site/` o `dist/`; si usas `site/` y
 
 ## Publicar en Azure (Static Web Apps)
 
-**Ya está funcionando (29-11-2026):** recurso `sitio-56go` en el grupo `rg-56go`, plan Free, dirección https://black-wave-073b46610.8.azurestaticapps.net. Está conectado al repositorio privado `camilofilho/56go`: cada cambio que se sube a la rama `main` se publica solo en 1 a 2 minutos (GitHub → Actions). Lo de abajo queda como referencia.
+**Ya está funcionando (29-11-2026):** recurso `sitio-56go` en el grupo `rg-56go`, plan Free, dirección https://black-wave-073b46610.8.azurestaticapps.net. Está conectado al repositorio privado `camilofilho/56go`: cada cambio que se sube a la rama `main` se publica solo en 1 a 2 minutos (GitHub → Actions). Desde el 29-11-2026 también responde en **https://www.mi56go.cl** (CNAME `www` en el DNS de Hostinger → la dirección de Azure; certificado https automático). En Supabase la *Site URL* es `https://www.mi56go.cl` y las direcciones permitidas incluyen Azure, `mi56go.cl` y `www.mi56go.cl`.
+
+**Pendiente:** `mi56go.cl` sin www. El panel de Hostinger no permite crear registros ALIAS y su redirección depende del hosting vencido. Se resuelve moviendo el DNS a Cloudflare (gratis) o renovando el hosting solo para redirigir. En Hostinger quedó un registro TXT `@` con el código de validación de Azure; no lo borres.
+
+Lo de abajo queda como referencia.
 
 El zip trae un archivo `staticwebapp.config.json` que le dice a Azure que revise siempre las páginas nuevas. Hay dos formas de publicar:
 
