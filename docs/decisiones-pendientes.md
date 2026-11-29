@@ -40,4 +40,4 @@ Pendiente de Camilo:
 
 - WhatsApp de contacto: +56 9 3333 9154 (todos los botones del sitio).
 - Renovación anual desde el 2.º año: Sitio web $49.000; Sitio con CRM $89.000. Incluye dominio, hosting, https y 2 cambios pequeños al año.
-- Pendiente: definir si los precios del sitio son con IVA incluido o + IVA.
+- Planes web: + IVA, mostrando también el total con IVA (Ley 19.496 art. 30). Suscripciones (128 Pixeles, Estudio, Cursos): IVA incluido.

@@ -172,8 +172,11 @@ test('the web plans are shown side by side with their prices and the renewal pro
   assert.ok((await offers.nth(0).innerText()).includes('$97.000'));
   assert.ok((await offers.nth(1).innerText()).includes('$197.000'));
   for (const item of ['Dominio propio por 1 año', 'Hosting por 1 año']) assert.ok((await offers.nth(0).innerText()).includes(item), item);
-  assert.ok((await offers.nth(0).innerText()).includes('$49.000 al año'), 'web renewal');
-  assert.ok((await offers.nth(1).innerText()).includes('$89.000 al año'), 'CRM renewal');
+  for (const [i, expected] of [[0, '+ IVA'], [0, 'Total con IVA: $115.430'], [0, '$49.000 + IVA al año'], [0, '$58.310'],
+    [1, 'Total con IVA: $234.430'], [1, '$89.000 + IVA al año'], [1, '$105.910']]) assert.ok((await offers.nth(i).innerText()).includes(expected), expected);
+  assert.ok((await page.locator('#pantallas').innerText()).includes('IVA incluido'), '128 Pixeles shows tax included');
+  assert.ok((await page.locator('#estudio').innerText()).includes('IVA incluido'), 'studio shows tax included');
+  assert.ok((await page.locator('#plan-cursos').innerText()).includes('IVA incluido'), 'courses plan shows tax included');
   assert.ok((await page.locator('#servicios').innerText()).includes('2 cambios pequeños al año'));
   const tops = await offers.evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
   assert.equal(tops[0], tops[1], 'side by side on a wide screen');
