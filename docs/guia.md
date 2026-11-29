@@ -167,7 +167,7 @@ La página `www.mi56go.cl/propuesta.html` muestra una propuesta comercial solo a
 - Se puede compartir el enlace directo: `https://www.mi56go.cl/propuesta.html?codigo=XXXXXXXXXX`.
 - La página no deja seleccionar, copiar ni imprimir el texto, y muestra una marca de agua con el cliente y el código. Esto desalienta la copia pero no la impide: una foto de la pantalla siempre es posible.
 
-**Crear un código nuevo** (Supabase → SQL Editor):
+**Crear un código nuevo:** en el panel (`/admin/` → Propuestas) pulsa «Generar código (10 días)». Te muestra el código, el enlace y un botón para enviarlo por WhatsApp. La lista muestra cada código, si está vigente, vencido o anulado, y cuántas veces se abrió. También se puede crear desde Supabase → SQL Editor:
 
 ```sql
 with b as (select extensions.gen_random_bytes(10) as bytes),
@@ -179,6 +179,14 @@ from c, public.proposals p where p.slug = 'ecosistema-la'
 returning code, expires_at;
 ```
 
-**Anular un código:** `update public.proposal_codes set revoked = true where code = 'XXXXXXXXXX';`
+**Anular un código:** botón «Anular» en el panel, o `update public.proposal_codes set revoked = true where code = 'XXXXXXXXXX';`
 
 **Cambiar el texto de la propuesta:** editar `content/propuesta-ecosistema-la.html` y copiarlo a `proposals.body_html` del registro `ecosistema-la`.
+
+## Maqueta Ecosistema LA
+
+`www.mi56go.cl/maqueta/ecosistema-la/` muestra las 5 pantallas del diseño (inicio, menú móvil, cuenta del socio, correo con credencial y verificación en comercios). No se indexa en buscadores, pero cualquiera con el enlace la puede ver: no tiene código. El QR es de ejemplo y la foto del podcast es de stock.
+
+## WhatsApp flotante
+
+Todas las páginas públicas muestran un botón de WhatsApp abajo a la derecha (`addWhatsAppButton` en `site/js/layout.js`). El número sale de `CONTACT.whatsapp` en `site/js/catalog-data.js`.

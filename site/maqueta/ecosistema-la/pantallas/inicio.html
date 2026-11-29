@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maqueta Ecosistema LA · Inicio · 56GO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F5F7F2}
+a{color:#1A4735;text-decoration:none}a:hover{color:#1A7A6E}
+h1,h2,h3{font-family:Outfit,system-ui,sans-serif;margin:0}
+p{margin:0}
+html{scroll-behavior:smooth}
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(125,222,10,.55)}100%{box-shadow:0 0 0 24px rgba(125,222,10,0)}}
+@keyframes tick{to{transform:translateX(-50%)}}
+.hero-in>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
+.hero-in>:nth-child(2){animation-delay:.12s}.hero-in>:nth-child(3){animation-delay:.24s}.hero-in>:nth-child(4){animation-delay:.36s}
+.hero-card{animation:pop 1s .3s cubic-bezier(.2,.7,.2,1) both}
+@supports (animation-timeline:view()){.reveal{animation:up linear both;animation-timeline:view();animation-range:entry 5% cover 28%}}
+.lift{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}.lift:hover{transform:translateY(-6px);box-shadow:0 22px 40px -22px rgba(18,41,31,.45)}
+.lift img{transition:transform .7s cubic-bezier(.2,.7,.2,1)}.lift:hover img{transform:scale(1.06)}
+.btn{transition:transform .2s,box-shadow .2s,filter .2s}.btn:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 10px 22px -12px rgba(18,41,31,.6)}
+.nav a{position:relative}.nav a::after{content:"";position:absolute;left:14px;right:14px;bottom:6px;height:2px;border-radius:2px;background:#7DDE0A;transform:scaleX(0);transform-origin:left;transition:transform .3s}.nav a:hover::after{transform:scaleX(1)}
+.pulse{animation:pulse 2.2s infinite}.vid img{transition:transform .8s,opacity .4s}.vid:hover img{transform:scale(1.04);opacity:1}
+.ticker-track{animation:tick 45s linear infinite}.ticker:hover .ticker-track{animation-play-state:paused}
+.chip{transition:background-color .2s,border-color .2s}.chip:hover{border-color:#1A4735}
+@media (prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #12291F; background: #F5F7F2; min-height: 100vh">
+
+<header style="background: rgba(255,255,255,0.86); backdrop-filter: blur(12px); border-bottom: 1px solid #E1E8DD; position: sticky; top: 0; z-index: 5">
+<div style="max-width: 1240px; margin: 0 auto; padding: 14px 24px; display: flex; align-items: center; gap: 32px; flex-wrap: wrap">
+<a href="#" aria-label="Ecosistema LA, inicio"><img src="../img/logo.svg" alt="Ecosistema LA" style="height: 44px; display: block"></a>
+<nav class="nav" aria-label="Principal" style="display: flex; gap: 4px; flex-wrap: wrap; flex: 1">
+<a href="#nosotros" style="padding: 12px 14px; font-weight: 500; font-size: 15px">Comunidad</a>
+<a href="#eventos" style="padding: 12px 14px; font-weight: 500; font-size: 15px">Eventos</a>
+<a href="#mapa" style="padding: 12px 14px; font-weight: 500; font-size: 15px">Mapa</a>
+<a href="#contenido" style="padding: 12px 14px; font-weight: 500; font-size: 15px">Historias</a>
+<a href="#socios" style="padding: 12px 14px; font-weight: 500; font-size: 15px">Socios</a>
+</nav>
+<div style="display: flex; gap: 10px; align-items: center">
+<a href="cuenta.html" style="padding: 12px 16px; font-weight: 600; font-size: 15px">Ingresar</a>
+<a class="btn" href="#socios" style="padding: 12px 20px; background: #1A4735; color: #FFFFFF; border-radius: 999px; font-weight: 600; font-size: 15px">Hazte socio</a>
+</div>
+</div>
+</header>
+
+<section style="background: #1A4735; color: #FFFFFF">
+<div style="max-width: 1240px; margin: 0 auto; padding: 96px 24px 88px; display: flex; gap: 56px; flex-wrap: wrap; align-items: center">
+<div class="hero-in" style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<p style="color: #9BE84A; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; font-size: 13px">Red de emprendimiento · Provincia de Biobío</p>
+<h1 style="font-size: 60px; line-height: 1.05; font-weight: 600; letter-spacing: -0.02em">Personas que conectan para que el Biobío emprenda mejor.</h1>
+<p style="font-size: 19px; line-height: 1.55; color: #D3E3DA; max-width: 560px">Emprendedores, academia, instituciones, inversionistas y ONG en un mismo lugar: eventos todas las semanas, un mapa vivo del ecosistema y una comunidad de socios.</p>
+<div style="display: flex; gap: 12px; flex-wrap: wrap; padding-top: 8px">
+<a class="btn" href="#eventos" style="padding: 15px 26px; background: #7DDE0A; color: #12291F; border-radius: 999px; font-weight: 600">Ver próximos eventos</a>
+<a class="btn" href="#mapa" style="padding: 15px 26px; border: 1.5px solid #5E8A76; color: #FFFFFF; border-radius: 999px; font-weight: 600">Explorar el mapa</a>
+</div>
+</div>
+<div class="hero-card" style="flex: 1 1 420px; display: flex; flex-direction: column; gap: 0">
+<img src="../img/foto-1.jpg" alt="Emprendedores conversando en torno a una mesa de café" style="width: 100%; height: 300px; object-fit: cover; border-radius: 20px 20px 0 0; display: block">
+<div style="background: #FFFFFF; color: #12291F; border-radius: 0 0 20px 20px; padding: 24px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="font-size: 13px; font-weight: 600; color: #1A7A6E; text-transform: uppercase; letter-spacing: 0.06em">Próximo evento</p>
+<h3 style="font-size: 26px; font-weight: 600">12° Noche de Networking</h3>
+<p style="color: #4A5F55">Viernes [FECHA] · [HORA] · [LUGAR], Los Ángeles</p>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<span style="background: #EAF6DA; color: #2D5A0B; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500">Socios: acceso preferente</span>
+<span style="background: #E3F1EF; color: #155F56; padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 500">Cupos limitados</span>
+</div>
+<a class="btn" href="#" style="margin-top: 4px; text-align: center; padding: 14px; background: #1A4735; color: #FFFFFF; border-radius: 12px; font-weight: 600">Inscribirme</a>
+</div>
+</div>
+</div>
+</section>
+
+<div class="ticker" style="background: #7DDE0A; color: #12291F; overflow: hidden; white-space: nowrap; padding: 15px 0; font-family: Outfit, sans-serif; font-weight: 600; font-size: 18px">
+<p style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0)">Empresas de la Red de Beneficios</p>
+<div class="ticker-track" style="display: inline-flex"><span style="display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Consultora CIAPE<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Gregory Thompson<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Disruptivamente<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Health Sport<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Agencia Segmenta<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Kindlus Sushi<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Clínica Dental Mav<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Cowork LA<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Ópticas R&amp;R<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Radio Mía<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Home Asados<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Moksha<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Solsus<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Biosur<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">M Solar<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Revista Vía Ángeles<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span></span><span aria-hidden="true" style="display: inline-flex"><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Consultora CIAPE<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Gregory Thompson<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Disruptivamente<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Health Sport<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Agencia Segmenta<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Kindlus Sushi<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Clínica Dental Mav<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Cowork LA<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Ópticas R&amp;R<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Radio Mía<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Home Asados<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Moksha<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Solsus<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Biosur<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">M Solar<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span><span style="display: inline-flex; align-items: center; gap: 28px; padding-right: 28px">Revista Vía Ángeles<span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #1A4735"></span></span></span></div>
+</div>
+
+<section id="eventos" style="max-width: 1240px; margin: 0 auto; padding: 88px 24px 40px; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: 40px; font-weight: 600; letter-spacing: -0.01em">Un encuentro cada semana</h2><p style="color: #4A5F55; font-size: 17px">Tres formatos fijos, una sola agenda con inscripción en línea.</p></div>
+<a href="#" style="font-weight: 600">Agenda completa del Biobío →</a>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><img src="../img/foto-3.jpg" alt="Personas conversando en un bar después del trabajo" style="width: 100%; height: 210px; object-fit: cover; display: block"><div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-weight: 600; color: #1A7A6E">Miércoles</p><h3 style="font-size: 24px; font-weight: 600">InnoBar</h3><p style="color: #4A5F55; line-height: 1.5">Conversaciones informales sobre innovación, después del trabajo.</p></div></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><img src="../img/foto-2.jpg" alt="Grupo conversando en torno a una mesa durante un encuentro" style="width: 100%; height: 210px; object-fit: cover; display: block"><div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-weight: 600; color: #1A7A6E">Viernes</p><h3 style="font-size: 24px; font-weight: 600">Noches de Networking</h3><p style="color: #4A5F55; line-height: 1.5">Pitches, mentorías y contactos. Once ediciones realizadas.</p></div></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><img src="../img/foto-4.jpg" alt="Jóvenes conversando con café en una mesa" style="width: 100%; height: 210px; object-fit: cover; display: block"><div style="padding: 24px 28px 28px; display: flex; flex-direction: column; gap: 10px"><p style="font-weight: 600; color: #1A7A6E">Sábados</p><h3 style="font-size: 24px; font-weight: 600">ConectCafé</h3><p style="color: #4A5F55; line-height: 1.5">Café de mañana para conocer a otros actores del ecosistema.</p></div></article>
+</div>
+</section>
+
+<section id="mapa" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px">
+<div class="reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 24px; padding: 48px; display: flex; gap: 48px; flex-wrap: wrap">
+<div style="flex: 1 1 360px; display: flex; flex-direction: column; gap: 16px">
+<p style="font-weight: 600; color: #1A7A6E; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px">Mapa del ecosistema</p>
+<h2 style="font-size: 38px; font-weight: 600; line-height: 1.1">Encuentra con quién colaborar en la provincia.</h2>
+<p style="color: #4A5F55; line-height: 1.6">Cada actor tiene su ficha con rubro, comuna, contacto y lo que busca u ofrece. Tu cuenta te permite crearla y mantenerla al día.</p>
+<a class="btn" href="cuenta.html" style="align-self: flex-start; padding: 14px 22px; background: #1A4735; color: #FFFFFF; border-radius: 999px; font-weight: 600">Agregar mi organización</a>
+</div>
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<label for="buscar" style="font-weight: 600; font-size: 14px">Buscar en el mapa</label>
+<div style="display: flex; gap: 10px"><input id="buscar" type="search" placeholder="Ej: diseño, agroindustria, mentoría…" style="flex: 1; padding: 14px 16px; border: 1.5px solid #C9D6C3; border-radius: 12px; font: inherit; font-size: 16px"><button type="button" style="padding: 0 22px; background: #1A4735; color: #FFFFFF; border: 0; border-radius: 12px; font: inherit; font-weight: 600">Buscar</button></div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #1A4735; background: #1A4735; color: #FFFFFF; font: inherit; font-size: 14px">Todos</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Emprendimientos</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Academia</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Instituciones</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Inversionistas</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">ONG</button>
+</div>
+<div style="height: 240px; border-radius: 16px; background: #E3EDE0; display: flex; align-items: center; justify-content: center; color: #4A5F55; font-size: 15px">[Mapa interactivo de la Provincia de Biobío con los actores]</div>
+</div>
+</div>
+</section>
+
+<section id="contenido" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px; display: flex; flex-direction: column; gap: 32px">
+<div class="reveal" style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px"><h2 style="font-size: 40px; font-weight: 600">Historias del ecosistema</h2><p style="color: #4A5F55; font-size: 17px">Noticias, columnas y el podcast, en un solo lugar.</p></div>
+<div style="display: flex; gap: 8px"><a class="btn" href="#" style="padding: 10px 16px; border-radius: 999px; background: #1A4735; color: #FFFFFF; font-size: 14px; font-weight: 600">Todo</a><a class="btn" href="#" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #C9D6C3; font-size: 14px">Noticias</a><a class="btn" href="#" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #C9D6C3; font-size: 14px">Columnas</a><a class="btn" href="#" style="padding: 10px 16px; border-radius: 999px; border: 1.5px solid #C9D6C3; font-size: 14px">Podcast</a></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px">
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><div style="height: 180px; background: #D5E4D0; display: flex; align-items: center; justify-content: center; color: #4A5F55; font-size: 14px">[Foto del evento]</div><div style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; color: #1A7A6E; font-weight: 600">Noticia · 13 jun 2026</p><h3 style="font-size: 20px; font-weight: 600; line-height: 1.3">11° Noche de Networking: una instancia para conectar, aprender y fortalecer el ecosistema</h3></div></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 18px; overflow: hidden; display: flex; flex-direction: column"><div style="height: 180px; background: #D5E4D0; display: flex; align-items: center; justify-content: center; color: #4A5F55; font-size: 14px">[Foto del evento]</div><div style="padding: 22px; display: flex; flex-direction: column; gap: 8px"><p style="font-size: 13px; color: #1A7A6E; font-weight: 600">Noticia · 8 abr 2026</p><h3 style="font-size: 20px; font-weight: 600; line-height: 1.3">Ecosistema LA lleva la voz de la Provincia de Biobío a Made Inn Conce 2026</h3></div></article>
+<article class="lift reveal" style="background: #1A4735; color: #FFFFFF; border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 14px">
+<img src="../img/podcast.jpg" alt="Dos personas grabando un podcast con micrófonos" style="width: calc(100% + 52px); height: 160px; object-fit: cover; margin: -26px -26px 4px; border-radius: 18px 18px 0 0; display: block">
+<p style="font-size: 13px; color: #9BE84A; font-weight: 600">Podcast · 17 capítulos</p>
+<h3 style="font-size: 26px; font-weight: 600">Conectando Historias</h3>
+<p style="color: #D3E3DA; line-height: 1.5">Conversaciones con quienes mueven el emprendimiento en la región.</p>
+<div style="display: flex; flex-direction: column; gap: 10px; margin-top: auto">
+<a class="btn" href="#" style="display: flex; gap: 12px; align-items: center; color: #FFFFFF; padding: 10px; border-radius: 12px; background: #24573F"><span style="width: 36px; height: 36px; border-radius: 50%; background: #7DDE0A; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#12291F"/></svg></span><span style="font-size: 14px">Cap. 17 · Bárbara Silva, Singularity University Chile</span></a>
+<a class="btn" href="#" style="display: flex; gap: 12px; align-items: center; color: #FFFFFF; padding: 10px; border-radius: 12px; background: #24573F"><span style="width: 36px; height: 36px; border-radius: 50%; background: #7DDE0A; display: flex; align-items: center; justify-content: center; flex: none"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#12291F"/></svg></span><span style="font-size: 14px">Cap. 13 · Roberta Lama, CORFO Biobío</span></a>
+</div>
+</article>
+</div>
+</section>
+
+<section id="videos" style="max-width: 1240px; margin: 0 auto; padding: 40px 24px 56px">
+<div class="reveal" style="background: #12291F; border-radius: 24px; padding: 40px; display: flex; gap: 40px; flex-wrap: wrap; color: #FFFFFF">
+<a class="vid" href="https://www.youtube.com/watch?v=XichiU4LGFo" aria-label="Ver en YouTube: Conectando Historias con Bárbara Silva, Sunset 2026" style="flex: 999 1 560px; min-width: 0; position: relative; display: block; border-radius: 16px; overflow: hidden; aspect-ratio: 16 / 9.7; background: #000000">
+<img src="../img/podcast.jpg" alt="Grabación del podcast Conectando Historias" style="width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.85">
+<span class="pulse" style="position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 84px; height: 84px; border-radius: 50%; background: #7DDE0A; display: flex; align-items: center; justify-content: center"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4l13 8-13 8z" fill="#12291F"/></svg></span>
+<span style="position: absolute; left: 20px; bottom: 18px; background: #12291F; color: #FFFFFF; padding: 6px 12px; border-radius: 8px; font-size: 14px; font-weight: 600">8:56 · YouTube</span>
+</a>
+<div style="flex: 1 1 340px; display: flex; flex-direction: column; gap: 14px">
+<p style="font-size: 13px; color: #9BE84A; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em">Videos del ecosistema</p>
+<h2 style="font-size: 30px; font-weight: 600; line-height: 1.15">Conectando Historias con Bárbara Silva · Sunset 2026</h2>
+<p style="color: #C5D6CC; line-height: 1.5">Más capítulos y registros de los eventos en el canal de Ecosistema LA.</p>
+<div style="display: flex; flex-direction: column">
+<a href="https://www.youtube.com/watch?v=r7VWHTP_lCE" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2C4A3C; color: #FFFFFF; font-size: 15px"><span>Conectando Historias con Matías Díaz</span><span style="color: #9FB8AB">14:14</span></a>
+<a href="https://www.youtube.com/watch?v=jLx4oXC2R_U" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2C4A3C; color: #FFFFFF; font-size: 15px"><span>Emilio Hernández, fundador de Made Inn Conce</span><span style="color: #9FB8AB">7:59</span></a>
+<a href="https://www.youtube.com/watch?v=GgDpQsiFmvU" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #2C4A3C; color: #FFFFFF; font-size: 15px"><span>Pitch R&amp;R · Noches de Networking</span><span style="color: #9FB8AB">4:42</span></a>
+<a href="https://www.youtube.com/watch?v=Zn_HqQFNJ98" style="display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; color: #FFFFFF; font-size: 15px"><span>Primer Networking Ecosistema L.A.</span><span style="color: #9FB8AB">1:11</span></a>
+</div>
+<a class="btn" href="https://www.youtube.com/@EcosistemaLA/videos" style="align-self: flex-start; margin-top: 4px; padding: 12px 20px; border: 1.5px solid #5E8A76; color: #FFFFFF; border-radius: 999px; font-weight: 600">Ver los 21 videos en YouTube</a>
+</div>
+</div>
+</section>
+
+<section id="beneficios" style="max-width: 1240px; margin: 0 auto; padding: 56px 24px 72px; display: flex; flex-direction: column; gap: 28px">
+<div class="reveal" style="display: flex; justify-content: space-between; align-items: end; gap: 16px; flex-wrap: wrap">
+<div style="display: flex; flex-direction: column; gap: 10px; max-width: 640px"><p style="font-weight: 600; color: #1A7A6E; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px">Red de Beneficios</p><h2 style="font-size: 40px; font-weight: 600; line-height: 1.1">32 empresas locales con descuentos para socios</h2><p style="color: #4A5F55; font-size: 17px; line-height: 1.55">Muestra tu credencial digital en el local: el comercio escanea tu código QR y confirma al instante que eres socio vigente.</p></div>
+<a href="#" style="font-weight: 600">Ver todos los beneficios →</a>
+</div>
+<div style="display: flex; gap: 8px; flex-wrap: wrap">
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #1A4735; background: #1A4735; color: #FFFFFF; font: inherit; font-size: 14px">Todos</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Gastronomía</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Salud y bienestar</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Marketing y medios</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Servicios profesionales</button>
+<button class="chip" type="button" style="padding: 9px 14px; border-radius: 999px; border: 1.5px solid #C9D6C3; background: #FFFFFF; font: inherit; font-size: 14px">Hogar y sustentabilidad</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">35%</span><h3 style="font-size: 18px; font-weight: 600">Consultora CIAPE</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En 4 sesiones mensuales por 3 meses. 10% en otros servicios.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">30%</span><h3 style="font-size: 18px; font-weight: 600">Gregory Thompson</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En coffee break y eventos. 15% en tortas.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">20%</span><h3 style="font-size: 18px; font-weight: 600">Disruptivamente</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En todos los servicios de asesoría legal.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">20%</span><h3 style="font-size: 18px; font-weight: 600">Health Sport</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En servicios de kinesiología.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">20%</span><h3 style="font-size: 18px; font-weight: 600">Agencia Segmenta</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En planes de marketing estandarizados.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">10%</span><h3 style="font-size: 18px; font-weight: 600">Kindlus Sushi</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">En todos los cortes a la carta.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #1A4735; color: #FFFFFF; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">10%</span><h3 style="font-size: 18px; font-weight: 600">Clínica Dental Mav</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">Ortodoncia, implantes, estética dental y facial.</p></article>
+<article class="lift reveal" style="background: #FFFFFF; border: 1px solid #E1E8DD; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 8px"><span style="align-self: flex-start; background: #EAF6DA; color: #2D5A0B; font-family: Outfit, sans-serif; font-weight: 600; font-size: 22px; padding: 4px 12px; border-radius: 10px">1 h gratis</span><h3 style="font-size: 18px; font-weight: 600">Cowork LA</h3><p style="color: #4A5F55; font-size: 14px; line-height: 1.45">Sala de reuniones al mes al contratar domicilio virtual.</p></article>
+</div>
+</section>
+
+<section id="socios" style="background: #EAF0E6; margin-top: 40px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 24px; display: flex; flex-direction: column; gap: 40px">
+<div class="reveal" style="display: flex; flex-direction: column; gap: 12px; max-width: 680px"><p style="font-weight: 600; color: #1A7A6E; text-transform: uppercase; letter-spacing: 0.06em; font-size: 13px">Socios</p><h2 style="font-size: 44px; font-weight: 600; line-height: 1.1">Súmate y paga en línea en dos minutos.</h2><p style="color: #4A5F55; font-size: 17px; line-height: 1.6">Tu membresía queda en tu cuenta: credencial digital, beneficios activos y renovación automática.</p></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px">
+<div class="lift reveal" style="background: #FFFFFF; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 18px; border: 1px solid #DCE5D7">
+<h3 style="font-size: 24px; font-weight: 600">Socio Estudiante</h3>
+<p style="color: #4A5F55">Para estudiantes de pregrado.</p>
+<p style="font-family: Outfit, sans-serif; font-size: 40px; font-weight: 600">$[PRECIO]<span style="font-size: 16px; color: #4A5F55; font-weight: 400"> / año</span></p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #2E4339; line-height: 1.45"><li>Acceso preferente a Noches de Networking</li><li>Descuentos en la Red de Beneficios</li><li>Prioridad en talleres y mentorías</li><li>Credencial digital</li></ul>
+<a class="btn" href="cuenta.html" style="margin-top: auto; text-align: center; padding: 15px; border: 1.5px solid #1A4735; border-radius: 12px; font-weight: 600">Elegir Estudiante</a>
+</div>
+<div class="lift reveal" style="background: #1A4735; color: #FFFFFF; border-radius: 22px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+<div style="display: flex; justify-content: space-between; align-items: center"><h3 style="font-size: 24px; font-weight: 600">Socio Regular</h3><span style="background: #7DDE0A; color: #12291F; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600">Más elegido</span></div>
+<p style="color: #D3E3DA">Para emprendedores, profesionales y organizaciones.</p>
+<p style="font-family: Outfit, sans-serif; font-size: 40px; font-weight: 600">$[PRECIO]<span style="font-size: 16px; color: #D3E3DA; font-weight: 400"> / año</span></p>
+<ul style="margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: #E6EFEA; line-height: 1.45"><li>Todo lo del plan Estudiante</li><li>Derecho a voto en la Asamblea General</li><li>Difusión de tus proyectos y ficha destacada en el mapa</li><li>Acceso anticipado a convocatorias y kit de bienvenida</li></ul>
+<a class="btn" href="cuenta.html" style="margin-top: auto; text-align: center; padding: 15px; background: #7DDE0A; color: #12291F; border-radius: 12px; font-weight: 600">Elegir Regular</a>
+</div>
+</div>
+<p style="color: #4A5F55; font-size: 14px">Pago con Webpay, tarjeta de crédito o débito. ¿Ya eres socio? <a href="cuenta.html" style="font-weight: 600">Revisa tu membresía</a>.</p>
+</div>
+</section>
+
+<footer id="nosotros" style="background: #12291F; color: #D3E3DA">
+<div style="max-width: 1240px; margin: 0 auto; padding: 72px 24px 40px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px"><img src="../img/logo-blanco.svg" alt="Ecosistema LA" style="width: 170px"><p style="font-size: 14px; line-height: 1.6">Corporación Ecosistema LA. Los Ángeles, Provincia de Biobío.</p></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><p style="color: #FFFFFF; font-weight: 600">Comunidad</p><a href="#" style="color: #D3E3DA">Quiénes somos</a><a href="#" style="color: #D3E3DA">Directorio y Grupo Motor</a><a href="#" style="color: #D3E3DA">Estrategia y manifiesto</a><a href="#" style="color: #D3E3DA">Grupos de WhatsApp</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><p style="color: #FFFFFF; font-weight: 600">Eventos</p><a href="#" style="color: #D3E3DA">Agenda Biobío</a><a href="#" style="color: #D3E3DA">Pitches</a><a href="#" style="color: #D3E3DA">Publica tu evento</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><p style="color: #FFFFFF; font-weight: 600">Historias</p><a href="#" style="color: #D3E3DA">Noticias y columnas</a><a href="#" style="color: #D3E3DA">Podcast</a><a href="#" style="color: #D3E3DA">Playlist Sonidos Biobío</a><a href="#" style="color: #D3E3DA">Tienda</a></div>
+<div style="display: flex; flex-direction: column; gap: 10px; font-size: 15px"><p style="color: #FFFFFF; font-weight: 600">Contacto</p><a href="#" style="color: #D3E3DA">[CORREO]</a><a href="#" style="color: #D3E3DA">Instagram</a><a href="#" style="color: #D3E3DA">YouTube · TikTok · Facebook</a></div>
+</div>
+<div style="border-top: 1px solid #2C4A3C; padding-top: 24px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 14px"><p>© 2026 Corporación Ecosistema LA</p><div style="display: flex; gap: 20px"><a href="#" style="color: #D3E3DA">Política de privacidad</a><a href="#" style="color: #D3E3DA">Términos y condiciones</a></div></div>
+</div>
+</footer>
+</div>
+</body>
+</html>

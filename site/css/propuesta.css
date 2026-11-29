@@ -37,3 +37,8 @@
   body.proposal-page .proposal-print, body.proposal-page .proposal-print * { visibility: visible !important; display: block !important; }
   body.proposal-page .proposal-print { position: fixed; top: 40%; left: 0; right: 0; text-align: center; font-size: 18pt; }
 }
+.proposal-doc__body .mockup-link { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-block: var(--space-4);
+  padding: var(--space-4); background: var(--c-bg); border-radius: var(--radius-sm); }
+.proposal-doc__body .mockup-link span { flex: 1 1 220px; font-size: .92rem; color: var(--c-ink-soft); }
+.proposal-doc__body a.btn { position: relative; z-index: 3; }
+.proposal-doc__body .contact a, .proposal-doc__body li a { position: relative; z-index: 3; }

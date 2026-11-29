@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Maqueta del sitio Ecosistema LA · 56GO</title>
+<link rel="icon" href="../../assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/tokens.css"><link rel="stylesheet" href="../../css/base.css">
+<link rel="stylesheet" href="../../css/components.css">
+<style>
+  body { background: var(--c-bg); }
+  .mq-top { background: var(--c-night); color: #fff; }
+  .mq-top__in { display: flex; flex-wrap: wrap; gap: var(--space-3) var(--space-5); align-items: center; justify-content: space-between; padding-block: var(--space-4); }
+  .mq-top a.brand { color: #fff; display: inline-flex; gap: 10px; align-items: center; font: 700 1.2rem/1 var(--font-display); text-decoration: none; }
+  .mq-top p { margin: 0; font-size: .92rem; color: #D6D7DA; }
+  .mq-head { padding-block: var(--space-6) var(--space-4); }
+  .mq-head h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin: var(--space-2) 0 var(--space-3); }
+  .mq-head p { max-width: 62ch; }
+  .mq-tabs { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-block: var(--space-4); }
+  .mq-tabs button { min-height: 44px; padding: 8px 16px; border-radius: 999px; border: 1.5px solid var(--c-line); background: var(--c-surface); font: 600 .95rem/1 var(--font-display); color: var(--c-ink-strong); cursor: pointer; }
+  .mq-tabs button[aria-selected="true"] { background: var(--c-ink-strong); border-color: var(--c-ink-strong); color: #fff; }
+  .mq-note { font-size: .9rem; color: var(--c-ink-soft); margin-bottom: var(--space-4); }
+  .mq-stage { display: flex; justify-content: center; padding-bottom: var(--space-7); }
+  .mq-frame { background: #fff; border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; position: relative; }
+  .mq-frame--phone { border: 10px solid var(--c-night); border-radius: 36px; }
+  .mq-frame iframe { border: 0; display: block; transform-origin: 0 0; }
+  .mq-back { margin-top: var(--space-3); }
+</style>
+</head>
+<body>
+<header class="mq-top"><div class="wrap mq-top__in">
+  <a class="brand" href="../../index.html"><img src="../../assets/icon.svg" alt="" width="30" height="27"><span>56GO</span></a>
+  <p>Maqueta preparada por 56GO para Ecosistema LA</p>
+</div></header>
+<main class="wrap">
+  <div class="mq-head">
+    <p class="eyebrow">Maqueta · propuesta de sitio nuevo</p>
+    <h1>Así podría verse el nuevo sitio de Ecosistema LA</h1>
+    <p>Son pantallas de diseño para conversar: textos, fechas y montos entre corchetes son de ejemplo. Elige una pantalla para verla.</p>
+  </div>
+  <div class="mq-tabs" role="tablist" aria-label="Pantallas de la maqueta" data-tabs>
+    <button role="tab" data-screen="inicio" data-w="1440" aria-selected="true">Inicio</button>
+    <button role="tab" data-screen="movil" data-w="390" data-h="844" data-phone>Menú en el celular</button>
+    <button role="tab" data-screen="cuenta" data-w="1440">Mi cuenta de socio</button>
+    <button role="tab" data-screen="credencial" data-w="680">Correo con credencial</button>
+    <button role="tab" data-screen="verificar" data-w="390" data-h="844" data-phone>Verificar socio (comercio)</button>
+  </div>
+  <p class="mq-note" data-note></p>
+  <div class="mq-stage"><div class="mq-frame" data-frame><iframe title="Pantalla de la maqueta" data-iframe></iframe></div></div>
+</main>
+<script>
+  // Shows each design screen at its real width, scaled down to fit the window.
+  const tabs = [...document.querySelectorAll('[data-screen]')];
+  const frame = document.querySelector('[data-frame]');
+  const iframe = document.querySelector('[data-iframe]');
+  const note = document.querySelector('[data-note]');
+  let current = tabs[0];
+
+  function fit() {
+    const w = Number(current.dataset.w);
+    const phone = current.hasAttribute('data-phone');
+    const room = Math.min(document.querySelector('main').clientWidth, window.innerWidth - 24) - (phone ? 20 : 0);
+    const scale = Math.min(1, room / w);
+    let h = Number(current.dataset.h) || 0;
+    try { if (!h) h = iframe.contentDocument.documentElement.scrollHeight; } catch { h = h || 1200; }
+    iframe.style.width = `${w}px`;
+    iframe.style.height = `${h}px`;
+    iframe.style.transform = `scale(${scale})`;
+    frame.style.width = `${w * scale + (phone ? 20 : 0)}px`;
+    frame.style.height = `${h * scale + (phone ? 20 : 0)}px`;
+    frame.classList.toggle('mq-frame--phone', phone);
+    note.textContent = scale < 1 ? `Vista reducida al ${Math.round(scale * 100)} % para que quepa en tu pantalla. Diseño de ${w} px de ancho.` : `Diseño de ${w} px de ancho.`;
+  }
+  function show(tab) {
+    current = tab;
+    tabs.forEach((t) => t.setAttribute('aria-selected', String(t === tab)));
+    iframe.style.height = '0px';
+    iframe.src = `pantallas/${tab.dataset.screen}.html`;
+    history.replaceState(null, '', `#${tab.dataset.screen}`);
+  }
+  iframe.addEventListener('load', () => {
+    fit();
+    // Links between screens inside the mockup switch the tab here too.
+    const doc = iframe.contentDocument;
+    doc.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      const m = (a.getAttribute('href') || '').match(/^(\w+)\.html$/);
+      const tab = m && tabs.find((t) => t.dataset.screen === m[1]);
+      if (tab) { e.preventDefault(); show(tab); }
+      else if ((a.getAttribute('href') || '').startsWith('#')) {
+        e.preventDefault();
+        const target = a.getAttribute('href').length > 1 && doc.querySelector(a.getAttribute('href'));
+        if (target) {
+          const scale = frame.getBoundingClientRect().width / Number(current.dataset.w);
+          window.scrollTo({ top: frame.getBoundingClientRect().top + window.scrollY + target.getBoundingClientRect().top * scale - 16, behavior: 'smooth' });
+        }
+      }
+      else if (/^https?:/.test(a.href)) { e.preventDefault(); window.open(a.href, '_blank', 'noopener'); }
+    });
+    // Images load after the page: measure again once they are in.
+    setTimeout(fit, 400);
+  });
+  tabs.forEach((t) => t.addEventListener('click', () => show(t)));
+  window.addEventListener('resize', fit);
+  show(tabs.find((t) => `#${t.dataset.screen}` === location.hash) || tabs[0]);
+</script>
+</body>
+</html>

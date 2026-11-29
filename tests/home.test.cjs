@@ -346,3 +346,16 @@ test('with JavaScript off, navigation, paths, plans, courses and contact are sti
   assert.ok(await res.locator('#source-grid a[href^="https://"]').count() >= 7);
   await ctx2.close();
 });
+
+test('every public page has a floating WhatsApp button', async () => {
+  for (const path of ['/index.html', '/privacidad.html', '/recursos.html', '/propuesta.html']) {
+    const page = await browser.newPage();
+    await page.route('https://*.supabase.co/**', (r) => r.abort());
+    await page.goto(`${server.url}${path}`);
+    const wa = page.locator('[data-wa-float]');
+    await wa.waitFor();
+    assert.match(await wa.getAttribute('href'), /^https:\/\/wa\.me\/56933339154\?text=/, path);
+    assert.equal(await wa.getAttribute('aria-label'), 'Escríbenos por WhatsApp');
+    await page.close();
+  }
+});

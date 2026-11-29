@@ -83,9 +83,18 @@ async function mockSupabase(page, opts = {}) {
       }
       return route.fulfill(json(rows));
     }
+    if (url.pathname === '/rest/v1/proposals') return route.fulfill(json(opts.proposals || []));
+    if (url.pathname === '/rest/v1/proposal_codes') {
+      if (req.method() === 'PATCH') {
+        calls.patches.push({ table: 'proposal_codes', filter: url.searchParams.get('code'), body: req.postDataJSON() });
+        return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
+      }
+      return route.fulfill(json(opts.proposalCodes || []));
+    }
     if (url.pathname.startsWith('/rest/v1/rpc/')) {
       calls.rpc.push({ name: url.pathname.split('/').pop(), body: req.postDataJSON() });
       if (opts.rpcStatus) return route.fulfill(json({ message: opts.rpcMessage || 'error' }, opts.rpcStatus));
+      if (opts.rpcResult !== undefined) return route.fulfill(json(opts.rpcResult));
       return route.fulfill({ status: 204, headers: { 'access-control-allow-origin': '*' } });
     }
     return route.fulfill(json({ message: 'unmocked' }, 404));

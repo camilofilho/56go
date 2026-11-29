@@ -79,3 +79,12 @@
 .legal--modal li { margin-bottom: var(--space-2); }
 .legal--modal .legal__date { margin-top: var(--space-5); font-size: 0.85rem; color: var(--c-ink-soft); }
 @media print { .privacy-notice { display: none; } }
+
+/* Floating WhatsApp button (all public pages). Sits under the privacy notice while that is open. */
+.wa-float { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 35; display: inline-flex; align-items: center; gap: 8px;
+  min-height: 56px; padding: 0 18px 0 14px; border-radius: 999px; background: #128043; color: #fff; text-decoration: none;
+  font: 700 1rem/1 var(--font-display); box-shadow: 0 12px 28px -10px rgb(15 90 45 / 60%); transition: transform .2s, background-color .2s; }
+.wa-float:hover { background: #0E6A37; transform: translateY(-2px); color: #fff; }
+.wa-float:focus-visible { outline: 3px solid var(--c-blue); outline-offset: 3px; }
+@media (max-width: 640px) { .wa-float { width: 56px; padding: 0; justify-content: center; } .wa-float__label { display: none; } }
+@media print { .wa-float { display: none; } }

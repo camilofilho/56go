@@ -88,3 +88,18 @@ test('printing hides the proposal', async () => {
   assert.equal(await page.$eval('.proposal-print', (el) => getComputedStyle(el).visibility), 'visible');
   await page.close();
 });
+
+test('the gate offers WhatsApp, not email, and the mockup pages exist', async () => {
+  const fs = require('node:fs'); const path = require('node:path');
+  const html = fs.readFileSync(path.join(__dirname, '..', 'site', 'propuesta.html'), 'utf8');
+  assert.doesNotMatch(html, /mailto:|@gmail/);
+  const body = fs.readFileSync(path.join(__dirname, '..', 'content', 'propuesta-ecosistema-la.html'), 'utf8');
+  assert.doesNotMatch(body, /@gmail/);
+  assert.match(body, /href="maqueta\/ecosistema-la\/"/);
+  for (const f of ['index', 'pantallas/inicio', 'pantallas/movil', 'pantallas/cuenta', 'pantallas/credencial', 'pantallas/verificar']) {
+    const p = path.join(__dirname, '..', 'site', 'maqueta', 'ecosistema-la', `${f}.html`);
+    const t = fs.readFileSync(p, 'utf8');
+    assert.match(t, /noindex/, f);
+    assert.doesNotMatch(t, /_blob|support\.js/, f);
+  }
+});

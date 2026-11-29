@@ -5,6 +5,7 @@ import { decideAccess, ROLE_LABELS } from '../access.js';
 import { initModalTriggers } from '../modal.js';
 import { renderUsers } from './users.js';
 import { renderCustomers } from './customers.js';
+import { renderProposals } from './proposals.js';
 
 const panel = document.querySelector('[data-panel]');
 const loading = document.querySelector('[data-loading]');
@@ -63,6 +64,7 @@ export async function initShell() {
     if (loaded.has(id)) return;
     loaded.add(id);
     if (id === 'usuarios') renderUsers(document.querySelector('[data-users]'), { currentUserId: profile.id, onSessionLost: loginWithReturn });
+    if (id === 'propuestas') renderProposals(document.querySelector('[data-proposals]'), { onSessionLost: loginWithReturn });
     if (id === 'clientes') renderCustomers(document.querySelector('[data-customers]'), { canEdit: isAdmin, onSessionLost: loginWithReturn });
   }
   window.addEventListener('hashchange', show);

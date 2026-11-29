@@ -206,3 +206,43 @@ test('Usuarios lists only the team', async () => {
   assert.equal(text.includes('Ana Pérez'), false);
   await page.close();
 });
+
+const PROPOSAL = { id: 'p1', slug: 'ecosistema-la', title: 'Propuesta de alianza', client: 'Ecosistema LA', updated_at: new Date().toISOString() };
+const future = new Date(Date.now() + 5 * 864e5).toISOString();
+const past = new Date(Date.now() - 864e5).toISOString();
+
+test('admin creates a 10-day proposal code and sees each code with its status', async () => {
+  const { page, mock } = await openPanel({
+    profiles: [me('admin')], hash: '#propuestas', proposals: [PROPOSAL],
+    proposalCodes: [
+      { code: 'AAAAABBBBB', proposal_id: 'p1', label: 'Directiva', expires_at: future, revoked: false, opens: 3, last_opened_at: past, created_at: past },
+      { code: 'CCCCCDDDDD', proposal_id: 'p1', label: null, expires_at: past, revoked: false, opens: 0, last_opened_at: null, created_at: past },
+      { code: 'EEEEEFFFFF', proposal_id: 'p1', label: null, expires_at: future, revoked: true, opens: 1, last_opened_at: past, created_at: past },
+    ],
+    rpcResult: [{ code: 'XYZ23XYZ23', expires_at: future }],
+  });
+  await page.locator('#view-propuestas [data-proposal]').waitFor();
+  const text = await page.locator('#view-propuestas').innerText();
+  for (const t of ['AAAAA-BBBBB', 'Vigente', 'Vencido', 'Anulado', 'Directiva']) assert.match(text, new RegExp(t));
+  assert.equal(await page.locator('[data-revoke]').count(), 1);
+  await page.fill('#view-propuestas input[name="label"]', 'Presidenta');
+  await page.click('#view-propuestas [data-new-code] button');
+  await page.locator('[data-new-code-value]').waitFor();
+  assert.equal(await page.textContent('[data-new-code-value]'), 'XYZ23-XYZ23');
+  assert.deepEqual(mock.calls.rpc, [{ name: 'admin_create_proposal_code', body: { p_slug: 'ecosistema-la', p_label: 'Presidenta', p_days: 10 } }]);
+  assert.match(await page.locator('.new-code').innerText(), /propuesta\.html\?codigo=XYZ23XYZ23/);
+  assert.match(await page.getAttribute('.new-code a[href^="https://wa.me/"]', 'href'), /XYZ23-XYZ23/);
+  page.once('dialog', (d) => d.accept());
+  await page.click('[data-revoke]');
+  await page.waitForTimeout(300);
+  assert.deepEqual(mock.calls.patches.at(-1), { table: 'proposal_codes', filter: 'eq.AAAAABBBBB', body: { revoked: true } });
+  await page.close();
+});
+
+test('only administrators see Propuestas', async () => {
+  const { page } = await openPanel({ profiles: [me('ventas')], hash: '#propuestas' });
+  await page.locator('[data-panel]').waitFor();
+  assert.equal(await page.locator('.side nav').getByText('Propuestas', { exact: true }).count(), 0);
+  assert.equal(await page.locator('#view-propuestas').count(), 0);
+  await page.close();
+});
