@@ -41,3 +41,4 @@ Pendiente de Camilo:
 - WhatsApp de contacto: +56 9 3333 9154 (todos los botones del sitio).
 - Renovación anual desde el 2.º año: Sitio web $49.000; Sitio con CRM $89.000. Incluye dominio, hosting, https y 2 cambios pequeños al año.
 - Planes web: + IVA, mostrando también el total con IVA (Ley 19.496 art. 30). Suscripciones (128 Pixeles, Estudio, Cursos): IVA incluido.
+- Precios mensuales con IVA incluido (ajustados el 29-11-2026 para mantener el neto): Estudio $4.590 (antes $3.840), 128 Pixeles desde $3.590 (antes $2.990), Plan Cursos $11.790 (antes $9.870). El cobro del estudio en Supabase (`app_settings.studio_price_clp`) quedó en 4590.

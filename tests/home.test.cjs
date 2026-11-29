@@ -186,7 +186,7 @@ test('the web plans are shown side by side with their prices and the renewal pro
 test('128 Pixeles is presented as a 56GO product, with its price and the before and after', async () => {
   const page = await open();
   const text = await page.locator('#pantallas').innerText();
-  for (const expected of ['128 Pixeles', 'un producto de 56GO', 'Transforma tu tele en un punto de publicidad', '$2.990', 'pendrive', 'proveedores']) {
+  for (const expected of ['128 Pixeles', 'un producto de 56GO', 'Transforma tu tele en un punto de publicidad', '$3.590', 'pendrive', 'proveedores']) {
     assert.ok(text.toLowerCase().includes(expected.toLowerCase()), expected);
   }
   assert.equal(await page.locator('#pantallas [data-hotspot]').count(), 3);
@@ -211,7 +211,7 @@ test('the courses section lists the eight online courses, each marked as coming 
   assert.deepEqual(await cards.locator('h3').allInnerTexts(), COURSES);
   assert.equal(await cards.locator('.tag--soon').count(), 8);
   const plan = await page.locator('#plan-cursos').innerText();
-  for (const expected of ['$9.870', 'al mes', 'Cancelas cuando quieras']) assert.ok(plan.includes(expected), expected);
+  for (const expected of ['$11.790', 'al mes', 'Cancelas cuando quieras']) assert.ok(plan.includes(expected), expected);
   assert.equal(await page.locator('#plan-cursos a, #plan-cursos button').count(), 0, 'no way to pay before payments exist');
   await page.close();
 });
@@ -228,10 +228,10 @@ test('a course opens its detail in a floating window, without offering to buy or
   await page.close();
 });
 
-test('the studio shows its offer: free for 7 days without a card, then $3.840 a month, and says charging is not active yet', async () => {
+test('the studio shows its offer: free for 7 days without a card, then $4.590 a month, and says charging is not active yet', async () => {
   const page = await open();
   const text = await page.locator('#estudio').innerText();
-  for (const expected of ['7 días', '$3.840', 'al mes', 'No pedimos tarjeta', 'El cobro aún no está activo']) assert.ok(text.includes(expected), expected);
+  for (const expected of ['7 días', '$4.590', 'al mes', 'No pedimos tarjeta', 'El cobro aún no está activo']) assert.ok(text.includes(expected), expected);
   const whole = await page.locator('body').innerText();
   assert.equal(whole.includes('$2.480'), false, 'the old price is gone');
   assert.equal(/demostraci[oó]n|solo en tu navegador/i.test(whole), false, 'the site no longer calls the studio a demo');
