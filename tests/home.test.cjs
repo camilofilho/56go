@@ -120,7 +120,7 @@ test('the privacy policy is a labelled draft, kept out of search engines, and is
   assert.equal(await page.locator('meta[name="robots"]').getAttribute('content'), 'noindex');
   assert.ok(await page.getByText('Borrador').first().isVisible());
   const text = await page.locator('main').innerText();
-  for (const expected of ['contacto@mi56go.cl', 'Supabase', 'Google', 'eliminar']) assert.ok(text.includes(expected), expected);
+  for (const expected of ['mi56go@gmail.com', 'Supabase', 'Google', 'eliminar']) assert.ok(text.includes(expected), expected);
   await page.goto(`${server.url}/index.html`);
   assert.equal(await page.locator('footer a[href="privacidad.html"]').count(), 1);
   await page.close();
@@ -194,7 +194,7 @@ test('contact buttons write to 56GO with the topic already filled in', async () 
   const links = page.locator('[data-contact]');
   assert.ok(await links.count() >= 5);
   const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
-  for (const href of hrefs) assert.match(href, /^(mailto:contacto@mi56go\.cl\?|https:\/\/wa\.me\/)/, href);
+  for (const href of hrefs) assert.match(href, /^(mailto:mi56go@gmail\.com\?|https:\/\/wa\.me\/)/, href);
   const plan = await page.locator('#servicios .offer--accent [data-contact]').getAttribute('href');
   assert.ok(decodeURIComponent(plan).includes('$197.000'), plan);
   await page.close();
@@ -333,7 +333,7 @@ test('with JavaScript off, navigation, paths, plans, courses and contact are sti
   assert.ok(await page.getByText('Contabilidad para PyMES').isVisible());
   assert.ok(await page.getByText('$97.000').first().isVisible());
   assert.equal(await page.locator('#estudio [data-studio-cta]').getAttribute('href'), 'cuenta/registro.html?destino=%2Fstudio.html');
-  assert.equal(await page.locator('#contacto a[href^="mailto:contacto@mi56go.cl"]').count() >= 1, true);
+  assert.equal(await page.locator('#contacto a[href^="mailto:mi56go@gmail.com"]').count() >= 1, true);
   await ctx.close();
   const ctx2 = await browser.newContext({ javaScriptEnabled: false });
   const res = await ctx2.newPage();

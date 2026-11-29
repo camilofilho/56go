@@ -48,7 +48,7 @@ export const SOURCES = [
 // Fill it with the number in international format, digits only (for example '56912345678').
 export const CONTACT = {
   whatsapp: '',
-  email: 'contacto@mi56go.cl',
+  email: 'mi56go@gmail.com',
 };
 
 // Link for a contact button. `topic` becomes the first line of the message the visitor sends.

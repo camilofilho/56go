@@ -9,7 +9,7 @@ const destination = safeDestination(new URLSearchParams(location.search).get('de
 
 const MESSAGES = {
   credentials: 'Correo o contraseña incorrectos',
-  inactive: 'Tu cuenta está suspendida. Escríbenos a contacto@mi56go.cl si crees que es un error.',
+  inactive: 'Tu cuenta está suspendida. Escríbenos a mi56go@gmail.com si crees que es un error.',
   unconfirmed: 'Confirma tu correo para entrar. Revisa el mensaje que te enviamos al crear la cuenta.',
   rate: 'Demasiados intentos en poco tiempo. Espera unos minutos e inténtalo de nuevo.',
   network: 'No pudimos conectar. Inténtalo de nuevo',

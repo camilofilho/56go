@@ -122,7 +122,7 @@ Las fotos van en `site/assets/img/` con los nombres que indica `LEEME.txt` en es
 
 ## Botones de contacto y WhatsApp
 
-Todos los botones de diagnóstico y de planes usan `CONTACT` en `site/js/catalog-data.js`. Si `whatsapp` está vacío abren un correo a contacto@mi56go.cl con el tema ya escrito. Escribe ahí el número (solo dígitos, con 56 adelante) y ejecuta `npm run prerender`.
+Todos los botones de diagnóstico y de planes usan `CONTACT` en `site/js/catalog-data.js`. Si `whatsapp` está vacío abren un correo a mi56go@gmail.com (contacto@mi56go.cl vuelve cuando se renueve el correo de Hostinger) con el tema ya escrito. Escribe ahí el número (solo dígitos, con 56 adelante) y ejecuta `npm run prerender`.
 
 ## Cambiar el contenido de la portada
 

@@ -47,7 +47,7 @@ test('«Ver la política» opens the whole policy in a floating window without l
   const dialog = page.locator('dialog[open]');
   await dialog.waitFor();
   const text = await dialog.innerText();
-  for (const expected of ['Política de privacidad', 'portabilidad', 'contacto@mi56go.cl']) assert.ok(text.includes(expected), expected);
+  for (const expected of ['Política de privacidad', 'portabilidad', 'mi56go@gmail.com']) assert.ok(text.includes(expected), expected);
   assert.match(page.url(), /index\.html$/);
   await page.close();
 });
@@ -69,7 +69,7 @@ test('the policy page covers what Chilean law asks a site to tell people, and re
   await page.goto(`${server.url}/privacidad.html`);
   const text = await page.locator('main').innerText();
   for (const expected of [
-    'Ley N° 19.628', 'Ley N° 21.719', 'Responsable', 'contacto@mi56go.cl',
+    'Ley N° 19.628', 'Ley N° 21.719', 'Responsable', 'mi56go@gmail.com',
     'Qué datos tratamos', 'Para qué', 'consentimiento', 'Supabase', 'Google', 'Brasil',
     'Cuánto tiempo', 'acceso', 'rectificación', 'supresión', 'oposición', 'portabilidad', 'bloqueo',
     '30 días', 'Agencia de Protección de Datos Personales', 'Seguridad', 'Versión',
