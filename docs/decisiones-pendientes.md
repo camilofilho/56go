@@ -42,3 +42,9 @@ Pendiente de Camilo:
 - Renovación anual desde el 2.º año: Sitio web $49.000; Sitio con CRM $89.000. Incluye dominio, hosting, https y 2 cambios pequeños al año.
 - Planes web: + IVA, mostrando también el total con IVA (Ley 19.496 art. 30). Suscripciones (128 Pixeles, Estudio, Cursos): IVA incluido.
 - Precios mensuales con IVA incluido (ajustados el 29-11-2026 para mantener el neto): Estudio $4.590 (antes $3.840), 128 Pixeles desde $3.590 (antes $2.990), Plan Cursos $11.790 (antes $9.870). El cobro del estudio en Supabase (`app_settings.studio_price_clp`) quedó en 4590.
+
+## Propuesta Ecosistema LA en el sitio (29-11-2026)
+
+- Ecosistema LA ya tiene hosting: la propuesta ya no incluye hosting. Mantención baja a $180.000 + IVA al año y el valor de referencia queda en $3.110.000 + IVA en 3 años (estimación por confirmar).
+- Se quitó la charla de 10 minutos de la contraparte en eventos; queda el stand o mesa en cada evento.
+- La propuesta se publica en `propuesta.html` con código de acceso de 10 días (ver guía).

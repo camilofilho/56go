@@ -17,7 +17,7 @@ test.after(async () => { await browser.close(); await server.close(); fs.rmSync(
 
 test('the packaged site asks for every own stylesheet and script with the version stamp', async () => {
   assert.equal(version, 'test123');
-  for (const pagePath of ['/index.html', '/cuenta/registro.html', '/privacidad.html']) {
+  for (const pagePath of ['/index.html', '/cuenta/registro.html', '/privacidad.html', '/propuesta.html']) {
     const page = await browser.newPage({ reducedMotion: 'no-preference' });
     await page.route('https://*.supabase.co/**', (r) => r.abort());
     const errors = []; const unstamped = [];

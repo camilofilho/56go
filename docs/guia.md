@@ -158,3 +158,27 @@ En el sitio solo está la clave pública de Supabase (`site/js/config.js`). La c
 ## Qué no hace todavía
 
 Pago con Mercado Pago (cobro del estudio y del Plan Cursos), plataforma de cursos, CRM con análisis y envío de correos, eventos y blog. Dentro del estudio aún no hay publicación directa en redes ni generación con IA. El blog está oculto; sus artículos originales están en `legacy/blog-seeds.ts`.
+
+## Propuestas privadas (propuesta.html)
+
+La página `www.mi56go.cl/propuesta.html` muestra una propuesta comercial solo a quien tiene un código de acceso. El texto no está en el sitio: vive en la tabla `proposals` de Supabase y la base de datos lo entrega solo con un código vigente (función `open_proposal`).
+
+- Cada código vale 10 días y queda registrado cuántas veces se abrió (`proposal_codes.opens`).
+- Se puede compartir el enlace directo: `https://www.mi56go.cl/propuesta.html?codigo=XXXXXXXXXX`.
+- La página no deja seleccionar, copiar ni imprimir el texto, y muestra una marca de agua con el cliente y el código. Esto desalienta la copia pero no la impide: una foto de la pantalla siempre es posible.
+
+**Crear un código nuevo** (Supabase → SQL Editor):
+
+```sql
+with b as (select extensions.gen_random_bytes(10) as bytes),
+c as (select string_agg(substr('ABCDEFGHJKLMNPQRSTUVWXYZ23456789', (get_byte(b.bytes, i) % 32) + 1, 1), '' order by i) as code
+      from b, generate_series(0, 9) i)
+insert into public.proposal_codes (code, proposal_id, label, expires_at)
+select c.code, p.id, 'Nota para ti', now() + interval '10 days'
+from c, public.proposals p where p.slug = 'ecosistema-la'
+returning code, expires_at;
+```
+
+**Anular un código:** `update public.proposal_codes set revoked = true where code = 'XXXXXXXXXX';`
+
+**Cambiar el texto de la propuesta:** editar `content/propuesta-ecosistema-la.html` y copiarlo a `proposals.body_html` del registro `ecosistema-la`.

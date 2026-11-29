@@ -1,0 +1,39 @@
+/* Private proposal page */
+.proposal { padding-block: var(--space-7); }
+.proposal-gate { max-width: 460px; margin-inline: auto; }
+.proposal-gate h1 { margin-block: var(--space-2) var(--space-3); }
+.proposal-gate form { margin-top: var(--space-5); }
+.proposal-gate input { text-transform: uppercase; letter-spacing: .12em; font: 600 1.15rem/1 var(--font-display); }
+.proposal-gate__help { margin-top: var(--space-5); font-size: .92rem; color: var(--c-ink-soft); }
+
+.proposal-doc { position: relative; max-width: 820px; margin-inline: auto; background: var(--c-surface);
+  border: 1px solid var(--c-line); border-radius: var(--radius); box-shadow: var(--shadow);
+  padding: var(--space-6) clamp(var(--space-4), 5vw, var(--space-7)); overflow: hidden;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.proposal-doc[hidden], .proposal-gate[hidden] { display: none; }
+.proposal-doc__bar { display: flex; flex-wrap: wrap; gap: var(--space-3); align-items: center; justify-content: space-between;
+  padding-bottom: var(--space-4); margin-bottom: var(--space-5); border-bottom: 1px solid var(--c-line); }
+.proposal-doc__meta { flex: 1 1 260px; margin: 0; font-size: .88rem; color: var(--c-ink-soft); }
+.proposal-doc h1 { font-size: clamp(1.7rem, 4vw, 2.4rem); margin-bottom: var(--space-5); }
+.proposal-doc__body { position: relative; z-index: 1; }
+/* section headings */
+.proposal-doc__body h2 { font-size: clamp(1.3rem, 3vw, 1.6rem); margin-top: var(--space-6); padding-top: var(--space-4); border-top: 3px solid var(--c-red); width: fit-content; }
+.proposal-doc__body .lead { font-size: 1.15rem; color: var(--c-ink-strong); }
+.proposal-doc__body li { margin-bottom: var(--space-2); }
+.proposal-doc__body .table-wrap { overflow-x: auto; margin-block: var(--space-4); }
+.proposal-doc__body table { width: 100%; border-collapse: collapse; font-size: .95rem; }
+.proposal-doc__body th, .proposal-doc__body td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--c-line); vertical-align: top; }
+.proposal-doc__body th { background: var(--c-bg); font-family: var(--font-display); color: var(--c-ink-strong); }
+.proposal-doc__body td:not(:first-child), .proposal-doc__body th:not(:first-child) { white-space: nowrap; }
+.proposal-doc__body tr.total td { font-weight: 700; color: var(--c-ink-strong); border-top: 2px solid var(--c-ink-strong); }
+.proposal-doc__body .contact { margin-top: var(--space-6); font-weight: 600; }
+
+/* Watermark with the client and code, so a screenshot shows whose copy it was. */
+.proposal-doc__mark { position: absolute; inset: 0; z-index: 2; pointer-events: none; background-repeat: repeat; background-size: 520px 260px; }
+
+.proposal-print { display: none; }
+@media print {
+  body.proposal-page * { visibility: hidden !important; }
+  body.proposal-page .proposal-print, body.proposal-page .proposal-print * { visibility: visible !important; display: block !important; }
+  body.proposal-page .proposal-print { position: fixed; top: 40%; left: 0; right: 0; text-align: center; font-size: 18pt; }
+}

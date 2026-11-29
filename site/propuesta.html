@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Propuesta privada · 56GO</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/propuesta.css">
+</head>
+<body class="proposal-page">
+<header data-site-header class="site-header"><div class="wrap site-header__in">
+      <a class="brand" href="index.html" aria-label="56GO, inicio">
+    <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a>
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menú</span>
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+      <nav id="site-nav" aria-label="Principal">
+        <a href="index.html#servicios">Servicios</a><a href="index.html#pantallas">Pantallas</a><a href="index.html#herramientas">Herramientas</a><a href="index.html#cursos">Cursos</a><a href="index.html#nosotros">Nosotros</a>
+        <a href="cuenta/entrar.html" data-account-link>Entrar</a>
+        <a class="btn btn--primary site-header__cta" href="index.html#contacto">Diagnóstico gratis</a>
+      </nav>
+    </div></header>
+<main id="contenido" class="wrap proposal">
+  <section class="proposal-gate" data-gate>
+    <p class="eyebrow">Propuesta privada</p>
+    <h1>Ingresa tu código de acceso</h1>
+    <p>Esta propuesta es confidencial. El código te lo envió 56GO y vale por 10 días.</p>
+    <form data-gate-form novalidate>
+      <div class="field" data-code-field>
+        <label for="code">Código de acceso</label>
+        <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" inputmode="text" placeholder="XXXXX-XXXXX" required>
+        <p class="field__error" data-code-error role="alert"></p>
+      </div>
+      <button class="btn btn--primary" type="submit" data-gate-submit>Ver propuesta</button>
+    </form>
+    <p class="proposal-gate__help">¿No tienes código o venció? Escríbenos a <a href="mailto:mi56go@gmail.com">mi56go@gmail.com</a> o por <a href="https://wa.me/56933339154" target="_blank" rel="noopener">WhatsApp</a>.</p>
+  </section>
+
+  <article class="proposal-doc" data-doc hidden>
+    <div class="proposal-doc__bar">
+      <p class="proposal-doc__meta">Confidencial · para <b data-client></b> · acceso válido hasta <b data-expires></b></p>
+      <button class="btn btn--secondary" type="button" data-exit>Salir</button>
+    </div>
+    <h1 data-title></h1>
+    <div class="proposal-doc__body" data-body></div>
+    <div class="proposal-doc__mark" data-mark aria-hidden="true"></div>
+  </article>
+  <p class="proposal-print" aria-hidden="true">Esta propuesta no se puede imprimir. Pide a 56GO una copia firmada.</p>
+</main>
+<footer data-site-footer class="site-footer"><div class="wrap site-footer__in">
+      <div><a class="brand" href="index.html" aria-label="56GO, inicio">
+    <img src="assets/icon.svg" alt="" width="40" height="36"><span>56GO</span></a><p>Páginas web, pantallas, herramientas y cursos para pymes. Desde Los Ángeles, Biobío.</p></div>
+      <nav aria-label="Pie"><a href="index.html#servicios">Servicios</a><a href="index.html#pantallas">Pantallas</a><a href="index.html#herramientas">Herramientas</a><a href="index.html#cursos">Cursos</a><a href="index.html#nosotros">Nosotros</a><a href="recursos.html">Recursos oficiales</a></nav>
+      <div class="site-footer__meta">
+        <p>128 Pixeles es un producto de 56GO. Fotos de Freepik.</p>
+        <a href="privacidad.html">Política de privacidad</a>
+        <a href="admin/">Acceso del equipo</a>
+      </div>
+    </div></footer>
+<script src="js/vendor/supabase.js"></script>
+<script type="module">
+  import { renderLayout } from './js/layout.js';
+  import { initProposal } from './js/propuesta.js';
+  renderLayout({ privacyNotice: false, privacyWindow: false });
+  initProposal();
+</script>
+</body>
+</html>
