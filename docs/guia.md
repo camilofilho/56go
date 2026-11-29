@@ -101,6 +101,8 @@ Para trabajar en tu computador puedes abrir `site/` o `dist/`; si usas `site/` y
 
 ## Publicar en Azure (Static Web Apps)
 
+**Ya está funcionando (29-11-2026):** recurso `sitio-56go` en el grupo `rg-56go`, plan Free, dirección https://black-wave-073b46610.8.azurestaticapps.net. Está conectado al repositorio privado `camilofilho/56go`: cada cambio que se sube a la rama `main` se publica solo en 1 a 2 minutos (GitHub → Actions). Lo de abajo queda como referencia.
+
 El zip trae un archivo `staticwebapp.config.json` que le dice a Azure que revise siempre las páginas nuevas. Hay dos formas de publicar:
 
 **A. Desde tu computador (la más directa)**
