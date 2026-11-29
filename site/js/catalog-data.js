@@ -43,3 +43,17 @@ export const SOURCES = [
   { name: 'Guías de trámites', summary: 'Orientación sobre servicios y trámites del Estado.',
     links: [['Ir a ChileAtiende', 'https://www.chileatiende.gob.cl/']] },
 ];
+
+// How visitors reach 56GO. While `whatsapp` is empty every contact button opens an email instead.
+// Fill it with the number in international format, digits only (for example '56912345678').
+export const CONTACT = {
+  whatsapp: '',
+  email: 'contacto@mi56go.cl',
+};
+
+// Link for a contact button. `topic` becomes the first line of the message the visitor sends.
+export function contactHref(topic = 'Quiero un diagnóstico gratis para mi negocio') {
+  const text = `Hola 56GO. ${topic}.`;
+  if (CONTACT.whatsapp) return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
+  return `mailto:${CONTACT.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(text)}`;
+}

@@ -32,7 +32,7 @@ test('the hero shows a labelled slider with three slides, each one a link', asyn
   assert.ok(await slider.getAttribute('aria-label'));
   const slides = slider.locator('[data-slide]');
   assert.equal(await slides.count(), 3);
-  assert.deepEqual(await slides.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['#estudio', '#cursos', '#miembros']);
+  assert.deepEqual(await slides.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href'))), ['#servicios', '#pantallas', '#herramientas']);
   assert.equal(await current(page), '0');
   await page.close();
 });

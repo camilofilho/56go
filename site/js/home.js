@@ -1,8 +1,8 @@
 import { renderLayout, signedIn } from './layout.js';
 import { initModalTriggers, openModal, closeModal } from './modal.js';
 import { escapeHtml as h } from './text.js';
-import { COURSES, SOURCES } from './catalog-data.js';
-import { courseCard, sourceCard } from './cards.js';
+import { COURSES, contactHref } from './catalog-data.js';
+import { courseCard } from './cards.js';
 import { initSlider } from './slider.js';
 
 
@@ -25,12 +25,22 @@ courseGrid.addEventListener('click', (e) => {
       <h3>Contenido propuesto</h3>
       <ul>${c.topics.map((t) => `<li>${h(t)}</li>`).join('')}</ul>
       <div class="notice"><p>Este curso está en preparación. Todavía no hay clases, matrícula ni certificados disponibles.</p></div>
-      <p class="modal__actions"><a class="btn btn--secondary" href="#miembros" data-modal-close>Ver el plan de cursos</a></p>`,
+      <p class="modal__actions"><a class="btn btn--secondary" href="#plan-cursos" data-modal-close>Ver el plan de cursos</a></p>`,
   });
 });
 
-/* Official sources */
-document.querySelector('#source-grid').innerHTML = SOURCES.map(sourceCard).join('');
+/* Contact buttons open WhatsApp (or an email while there is no number yet), with the topic already written. */
+document.querySelectorAll('[data-contact]').forEach((a) => {
+  const href = contactHref(a.dataset.contact || undefined);
+  a.setAttribute('href', href);
+  if (href.startsWith('https://')) { a.target = '_blank'; a.rel = 'noopener'; }
+});
+
+/* A stock photo that is missing leaves its coloured frame instead of a broken image. */
+document.querySelectorAll('img[data-photo]').forEach((img) => {
+  const hide = () => img.closest('.photo')?.classList.add('photo--empty');
+  if (img.complete && img.naturalWidth === 0) hide(); else img.addEventListener('error', hide);
+});
 
 /* Signed-in people skip the invitations */
 const studioCta = document.querySelector('[data-studio-cta]');
@@ -65,3 +75,4 @@ document.addEventListener('click', (e) => {
 });
 
 import('./motion.js').then((m) => m.initMotion()).catch(() => {});
+import('./points.js').then((m) => m.initPoints()).catch(() => {});

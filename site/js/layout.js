@@ -4,10 +4,10 @@ import { SUPABASE_PROJECT_REF } from './config.js';
 import { initPrivacy } from './privacy.js';
 
 const NAV = [
-  ['Estudio', 'index.html#estudio'],
+  ['Servicios', 'index.html#servicios'],
+  ['Pantallas', 'index.html#pantallas'],
+  ['Herramientas', 'index.html#herramientas'],
   ['Cursos', 'index.html#cursos'],
-  ['Información', 'index.html#informacion'],
-  ['Miembros', 'index.html#miembros'],
   ['Nosotros', 'index.html#nosotros'],
 ];
 
@@ -31,17 +31,17 @@ export function headerHtml(base = '') {
       <nav id="site-nav" aria-label="Principal">
         ${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}
         <a href="${base}cuenta/entrar.html" data-account-link>Entrar</a>
-        <a class="btn btn--primary site-header__cta" href="${base}studio.html">Probar la demo</a>
+        <a class="btn btn--primary site-header__cta" href="${base}index.html#contacto">Diagnóstico gratis</a>
       </nav>
     </div>`;
 }
 
 export function footerHtml(base = '') {
   return `<div class="wrap site-footer__in">
-      <div>${brand(base)}<p>Tecnología para trabajar, vender y aprender. Hecho en Chile.</p></div>
-      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}</nav>
+      <div>${brand(base)}<p>Páginas web, pantallas, herramientas y cursos para pymes. Desde Los Ángeles, Biobío.</p></div>
+      <nav aria-label="Pie">${NAV.map(([label, href]) => `<a href="${base}${href}">${label}</a>`).join('')}<a href="${base}recursos.html">Recursos oficiales</a></nav>
       <div class="site-footer__meta">
-        <p>Herramientas y cursos para emprender en Chile.</p>
+        <p>128 Pixeles es un producto de 56GO. Fotos de Freepik.</p>
         <a href="${base}privacidad.html">Política de privacidad</a>
         <a href="${base}admin/">Acceso del equipo</a>
       </div>

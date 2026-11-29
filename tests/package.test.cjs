@@ -48,4 +48,6 @@ test('the package leaves the working copy untouched and skips the style guide', 
   assert.equal(fs.existsSync(path.join(out, '_styleguide.html')), false);
   assert.equal(/\?v=/.test(fs.readFileSync(path.join(__dirname, '../site/index.html'), 'utf8')), false);
   assert.ok(fs.readFileSync(path.join(out, '.htaccess'), 'utf8').includes('no-cache'));
+  const azure = JSON.parse(fs.readFileSync(path.join(out, 'staticwebapp.config.json'), 'utf8'));
+  assert.equal(azure.routes.find((r) => r.route === '/*.html').headers['Cache-Control'], 'no-cache', 'Azure also re-checks pages');
 });

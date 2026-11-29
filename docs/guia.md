@@ -1,4 +1,4 @@
-# 56GO · Guía de uso (etapas 1 y 2)
+# 56GO · Guía de uso
 
 ## Qué hay
 
@@ -99,9 +99,32 @@ Ese número de versión evita que un navegador mezcle páginas nuevas con estilo
 
 Para trabajar en tu computador puedes abrir `site/` o `dist/`; si usas `site/` y ves la página desordenada después de un cambio, recarga con Ctrl+Shift+R.
 
+## Publicar en Azure (Static Web Apps)
+
+El zip trae un archivo `staticwebapp.config.json` que le dice a Azure que revise siempre las páginas nuevas. Hay dos formas de publicar:
+
+**A. Desde tu computador (la más directa)**
+1. En el portal de Azure: *Crear un recurso* → *Static Web App*. Plan **Free**, región la más cercana (por ejemplo *East US 2*), y en *Origen de implementación* elige **Otro**.
+2. Cuando se cree, entra al recurso → *Administrar token de implementación* y copia el token. No lo pegues en el chat ni en el código.
+3. Descomprime el zip del sitio en una carpeta, abre una terminal en ella y ejecuta:
+   `npx @azure/static-web-apps-cli deploy . --deployment-token TU_TOKEN --env production`
+4. Azure te da una dirección `https://algo.azurestaticapps.net`. Para usar `mi56go.cl`: en el recurso → *Dominios personalizados* → agrega el dominio y crea el registro CNAME que te indica en tu proveedor de DNS.
+
+**B. Con GitHub (se publica solo cada vez que hay cambios)**: crea el recurso con origen *GitHub*, carpeta de la app `dist`, sin carpeta de API ni comando de compilación.
+
+**Después de publicar, en Supabase** → *Authentication → URL Configuration*: agrega la dirección de Azure (y `https://mi56go.cl` si la usas) en *Redirect URLs*, con `/**` al final, y cámbiala como *Site URL* cuando sea la definitiva. Sin esto el registro y el Google no vuelven al sitio.
+
+## Fotos de la portada
+
+Las fotos van en `site/assets/img/` con los nombres que indica `LEEME.txt` en esa carpeta. Mientras falte una, la página muestra un marco de color con el ícono de 56GO.
+
+## Botones de contacto y WhatsApp
+
+Todos los botones de diagnóstico y de planes usan `CONTACT` en `site/js/catalog-data.js`. Si `whatsapp` está vacío abren un correo a contacto@mi56go.cl con el tema ya escrito. Escribe ahí el número (solo dígitos, con 56 adelante) y ejecuta `npm run prerender`.
+
 ## Cambiar el contenido de la portada
 
-Los cursos y las fuentes oficiales están en `site/js/catalog-data.js`; los textos del estudio, del área de miembros y de «Quiénes somos» están directamente en `site/index.html`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
+Los cursos y las fuentes oficiales están en `site/js/catalog-data.js` (las fuentes se muestran en `recursos.html`); los textos de servicios, 128 Pixeles, herramientas y «Quiénes somos» están directamente en `site/index.html`. Después de editarlas ejecuta `npm run prerender`, que actualiza la copia fija dentro de `index.html`. Una prueba avisa si se olvida.
 
 ## Política de privacidad y aviso
 

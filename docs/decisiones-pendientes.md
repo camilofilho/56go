@@ -18,3 +18,20 @@ Tomadas el 2026-11-12 en los comentarios de la vista previa. La portada ya las m
 - CRM: primero clientes nuevos, luego recurrencia. Correo de marketing solo a quienes aceptaron novedades.
 - Orden aprobado: 1 Mercado Pago (dice haber guardado el token en Supabase) · 2 Eventos y blog · 3 CRM · 4 Correo de marketing · 5 Cursos y Plan Cursos.
 - Sigue sin confirmar: si los $2.480 del estudio son mensuales.
+
+## 2026-11-29 · Nueva home: 56GO empresa madre
+
+Decidido por Camilo:
+- 56GO es la empresa madre. 128 Pixeles es un producto de 56GO.
+- El CRM construido para LEDIA se adapta como servicio de 56GO, freemium (parte gratis, funciones pagadas).
+- Home según su boceto: hero con slider de promos o blog, tres caminos fijos (empresa digital, herramientas, cursos), planes web $97.000 (sitio + dominio + hosting, 1 año) y $197.000 (sitio con CRM administrable), 128 Pixeles «Transforma tu tele en un punto de publicidad» desde $2.990 al mes.
+- Información oficial y aduanas pasan a `recursos.html`. El área de miembros sale de la home; Plan Cursos queda en una línea dentro de Cursos.
+- El sitio se publicará en Azure.
+
+Pendiente de Camilo:
+- Número de WhatsApp para los botones de contacto.
+- Valor de renovación desde el segundo año de los planes web (la home promete enviarlo por escrito antes de pagar).
+- ¿El plan de $197.000 incluye dominio y hosting por un año, igual que el de $97.000?
+- Precio del CRM Pro y qué funciones quedan gratis.
+- Descargar las 4 fotos de Freepik (ver `site/assets/img/LEEME.txt`).
+- Testimonios o trabajos reales para mostrar (no se inventan).

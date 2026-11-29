@@ -38,10 +38,10 @@ test('Motion fails to load: every section still readable, no page errors', async
 test('motion on: elements below the fold start hidden and reveal when scrolled to', async () => {
   const page = await open();
   assert.equal(await page.evaluate(() => document.documentElement.dataset.motion), 'on');
-  const target = page.locator('#miembros [data-reveal]').first();
+  const target = page.locator('#cursos [data-reveal]').first();
   assert.equal(await target.evaluate((e) => getComputedStyle(e).opacity), '0');
   await target.scrollIntoViewIfNeeded();
-  await page.waitForFunction(() => getComputedStyle(document.querySelector('#miembros [data-reveal]')).opacity === '1');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('#cursos [data-reveal]')).opacity === '1');
   await page.close();
 });
 

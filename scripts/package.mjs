@@ -17,6 +17,19 @@ const HTACCESS = `# Pages are always checked for a newer copy; their styles and 
 DirectoryIndex index.html
 `;
 
+// Azure Static Web Apps reads this file instead of .htaccess.
+const AZURE_CONFIG = {
+  globalHeaders: { 'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'strict-origin-when-cross-origin' },
+  routes: [
+    { route: '/*.html', headers: { 'Cache-Control': 'no-cache' } },
+    { route: '/', headers: { 'Cache-Control': 'no-cache' } },
+    { route: '/admin', redirect: '/admin/', statusCode: 301 },
+    { route: '/cuenta', redirect: '/cuenta/', statusCode: 301 },
+  ],
+  responseOverrides: { 404: { rewrite: '/index.html' } },
+  mimeTypes: { '.woff2': 'font/woff2', '.svg': 'image/svg+xml' },
+};
+
 async function* walk(dir) {
   for (const entry of await readdir(dir, { withFileTypes: true })) {
     const full = path.join(dir, entry.name);
@@ -43,6 +56,7 @@ export async function buildPackage(outDir, version = new Date().toISOString().re
     }
   }
   await writeFile(path.join(outDir, '.htaccess'), HTACCESS);
+  await writeFile(path.join(outDir, 'staticwebapp.config.json'), `${JSON.stringify(AZURE_CONFIG, null, 2)}\n`);
   return version;
 }
 
