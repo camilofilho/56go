@@ -47,7 +47,7 @@ export const SOURCES = [
 // How visitors reach 56GO. While `whatsapp` is empty every contact button opens an email instead.
 // Fill it with the number in international format, digits only (for example '56912345678').
 export const CONTACT = {
-  whatsapp: '',
+  whatsapp: '56933339154',
   email: 'mi56go@gmail.com',
 };
 
