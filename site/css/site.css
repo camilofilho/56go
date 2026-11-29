@@ -267,6 +267,8 @@
 .offer li::before { content: ""; flex: none; width: 20px; height: 20px; border-radius: 50%; background: var(--c-blue-tint) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M5.5 10.5l3 3 6-7' fill='none' stroke='%230B5FD0' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
 .offer--accent { border: 2px solid var(--c-red); box-shadow: 0 24px 60px -30px rgb(255 0 47 / 45%); }
 .offer__flag { position: absolute; top: -14px; left: var(--space-5); background: var(--c-red); color: #fff; font: 700 0.78rem/1 var(--font-display); letter-spacing: .06em; text-transform: uppercase; padding: 8px 12px; border-radius: 999px; }
+.offer__renew { margin: 0 0 var(--space-3); padding-top: var(--space-3); border-top: 1px dashed var(--c-line); font-size: 0.92rem; color: var(--c-ink-soft); }
+.offer__renew b { color: var(--c-ink-strong); font-family: var(--font-display); }
 .offers__note { margin: var(--space-5) 0 0; max-width: 60ch; font-size: 0.95rem; color: var(--c-ink-soft); }
 @media (max-width: 720px) { .offers { grid-template-columns: 1fr; } }
 

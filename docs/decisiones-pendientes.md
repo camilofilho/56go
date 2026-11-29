@@ -35,3 +35,9 @@ Pendiente de Camilo:
 - Precio del CRM Pro y qué funciones quedan gratis.
 - Descargar las 4 fotos de Freepik (ver `site/assets/img/LEEME.txt`).
 - Testimonios o trabajos reales para mostrar (no se inventan).
+
+## 2026-11-29 · Contacto y renovación
+
+- WhatsApp de contacto: +56 9 3333 9154 (todos los botones del sitio).
+- Renovación anual desde el 2.º año: Sitio web $49.000; Sitio con CRM $89.000. Incluye dominio, hosting, https y 2 cambios pequeños al año.
+- Pendiente: definir si los precios del sitio son con IVA incluido o + IVA.
