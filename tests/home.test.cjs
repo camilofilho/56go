@@ -126,7 +126,7 @@ test('the privacy policy is a labelled draft, kept out of search engines, and is
   await page.close();
 });
 
-const SECTIONS = ['inicio', 'servicios', 'pantallas', 'herramientas', 'cursos', 'nosotros'];
+const SECTIONS = ['inicio', 'servicios', 'pantallas', 'herramientas', 'cursos', 'portafolio', 'nosotros'];
 const COURSES = [
   'Introducción a la administración de empresas para PyMES', 'Marketing para PyMES', 'Contabilidad para PyMES',
   'Ventas para PyMES', 'Atención al cliente para PyMES', 'Efecto WOW para PyMES', 'Recursos humanos para PyMES', 'IA para PyMES',
@@ -358,4 +358,38 @@ test('every public page has a floating WhatsApp button', async () => {
     assert.equal(await wa.getAttribute('aria-label'), 'Escríbenos por WhatsApp');
     await page.close();
   }
+});
+
+test('home shows portfolio highlights linking to the full portfolio page', async () => {
+  const page = await open();
+  assert.equal(await page.locator('#portafolio .work').count(), 4);
+  assert.equal(await page.locator('#portafolio a[href="portafolio.html"]').count(), 1);
+  assert.equal(await page.locator('header nav a[href="portafolio.html"]').count(), 1);
+  assert.doesNotMatch(await page.locator('#contacto').innerText(), /@gmail/);
+  // No social links configured yet → the band stays hidden instead of showing dead links.
+  assert.equal(await page.locator('#redes').isHidden(), true);
+  await page.close();
+});
+
+test('portfolio page lists every web and product, with a link or a demo request', async () => {
+  const page = await browser.newPage();
+  await page.route('https://*.supabase.co/**', (r) => r.abort());
+  await page.goto(`${server.url}/portafolio.html`);
+  const webs = await page.locator('#portfolio-webs .work h3').allInnerTexts();
+  assert.deepEqual(webs, ['128 Pixeles', 'LEDIA', 'Publicidad en Pantallas LED', 'Páginas para servicios puntuales']);
+  const products = await page.locator('#portfolio-products .work h3').allInnerTexts();
+  assert.deepEqual(products, ['128 Pixeles Signage', 'Marcador para canchas', 'CRM administrable', 'Estudio de campañas 56GO', 'Buscador de Mercado Público', 'Juego de amor']);
+  for (const card of await page.locator('.work').all()) {
+    const href = await card.locator('a.btn').getAttribute('href');
+    assert.ok(/^https:\/\/(128pixeles\.com|publicidadenpantallasled\.cl|wa\.me\/56933339154)|^index\.html#/.test(href), href);
+  }
+  await page.close();
+});
+
+test('social band renders only the networks that have a link', async () => {
+  const { socialCards } = await import('../site/js/portfolio-cards.js');
+  assert.equal(socialCards({ instagram: { handle: '', url: '' }, youtube: { url: '' } }), '');
+  const html = socialCards({ instagram: { handle: 'mi56go', url: 'https://instagram.com/mi56go' }, youtube: { name: '56GO', url: 'https://youtube.com/@56go' } });
+  assert.match(html, /@mi56go/);
+  assert.match(html, /youtube\.com\/@56go/);
 });

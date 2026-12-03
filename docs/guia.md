@@ -190,3 +190,9 @@ returning code, expires_at;
 ## WhatsApp flotante
 
 Todas las páginas públicas muestran un botón de WhatsApp abajo a la derecha (`addWhatsAppButton` en `site/js/layout.js`). El número sale de `CONTACT.whatsapp` en `site/js/catalog-data.js`.
+
+## Portafolio y redes
+
+- Los proyectos del portafolio están en `PORTFOLIO` (`site/js/catalog-data.js`). Cada uno tiene `url`: si queda vacía, la tarjeta muestra «Pide una demo» por WhatsApp. `highlight: true` lo muestra también en el inicio. Para «Páginas para servicios puntuales», agrega cada sitio en `sites: [{ name, url }]`.
+- Instagram y YouTube están en `SOCIAL`. Mientras no tengan enlace, la sección «Síguenos» del inicio queda oculta.
+- Después de cambiar estos datos: `npm run prerender`, `npm test`, commit y push.

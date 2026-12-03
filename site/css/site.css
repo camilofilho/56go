@@ -361,3 +361,47 @@
 .closing__mail { font-size: 1rem !important; }
 .closing__mail a { color: #fff; }
 #informacion h1 { color: #fff; }
+
+/* Portfolio */
+.works { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-5); }
+.works--home { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.work { display: flex; flex-direction: column; background: var(--c-surface); border: 1px solid var(--c-line); border-radius: 22px; overflow: hidden; transition: box-shadow .2s, transform .2s; }
+.section--surface .work { background: var(--c-bg); }
+.work:hover { box-shadow: var(--shadow); transform: translateY(-3px); }
+.work__cover { display: grid; place-items: center; height: 150px; color: #fff; background: var(--c-night); position: relative; overflow: hidden; }
+.work__cover::after { content: ""; position: absolute; inset: auto -20% -60% auto; width: 70%; aspect-ratio: 1; border-radius: 50%; background: rgb(255 255 255 / 8%); }
+.work--screen .work__cover, .work--signage .work__cover { background: linear-gradient(135deg, #2563EB, #1B3FA0); }
+.work--store .work__cover, .work--crm .work__cover { background: linear-gradient(135deg, #1E2022, #3A3E44); }
+.work--market .work__cover { background: linear-gradient(135deg, #2E5BFF, #FF6B35); }
+.work--pages .work__cover { background: linear-gradient(135deg, #5A6370, #2B2F35); }
+.work--score .work__cover { background: linear-gradient(135deg, #0F7A3E, #0A4F29); }
+.work--campaign .work__cover { background: linear-gradient(135deg, var(--c-red), #A3002A); }
+.work--search .work__cover { background: linear-gradient(135deg, #1F5F8B, #123A57); }
+.work--heart .work__cover { background: linear-gradient(135deg, #FF4D7E, #C2185B); }
+.work__body { display: flex; flex-direction: column; gap: var(--space-2); padding: var(--space-5); flex: 1; }
+.work__kind { margin: 0; font: 600 .76rem/1.2 var(--font-display); letter-spacing: .08em; text-transform: uppercase; color: var(--c-ink-soft); }
+.work__kind span { color: var(--c-red); }
+.work h3 { margin: 0; font-size: 1.3rem; }
+.work__body > p:not(.work__kind) { margin: 0; flex: 1; }
+.work .btn { align-self: flex-start; margin-top: var(--space-3); }
+.work__sites { margin: 0; padding-left: 1.1em; font-size: .92rem; }
+.works__more { margin-top: var(--space-6); text-align: center; }
+@media (max-width: 1100px) { .works--home { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 960px) { .works { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .works, .works--home { grid-template-columns: 1fr; } .work__cover { height: 120px; } }
+
+/* Social networks band */
+.social-band { background: var(--c-surface); }
+.social-band__in { display: grid; grid-template-columns: 1fr 1.2fr; gap: var(--space-6); align-items: center; }
+.social-band h2 { margin: 0; }
+.socials { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-4); }
+.social { display: grid; grid-template-columns: auto 1fr; gap: 6px var(--space-4); align-items: center; padding: var(--space-5); border-radius: 22px; color: #fff; text-decoration: none; transition: transform .2s, box-shadow .2s; }
+.social:hover { transform: translateY(-3px); box-shadow: var(--shadow); color: #fff; }
+.social span { display: grid; gap: 2px; }
+.social b { font: 800 1.35rem/1.1 var(--font-display); }
+.social small { font-size: .95rem; opacity: .9; }
+.social em { grid-column: 1 / -1; font-style: normal; font-size: .92rem; opacity: .92; }
+.social--instagram { background: linear-gradient(135deg, #7B2FF7 0%, #D6247F 55%, #F58529 100%); }
+.social--youtube { background: #C4161C; }
+@media (max-width: 860px) { .social-band__in { grid-template-columns: 1fr; } }
+.section--night h1 { color: #fff; }

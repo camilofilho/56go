@@ -9,6 +9,7 @@ const NAV = [
   ['Pantallas', 'index.html#pantallas'],
   ['Herramientas', 'index.html#herramientas'],
   ['Cursos', 'index.html#cursos'],
+  ['Portafolio', 'portafolio.html'],
   ['Nosotros', 'index.html#nosotros'],
 ];
 

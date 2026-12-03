@@ -57,3 +57,38 @@ export function contactHref(topic = 'Quiero un diagnóstico gratis para mi negoc
   if (CONTACT.whatsapp) return `https://wa.me/${CONTACT.whatsapp}?text=${encodeURIComponent(text)}`;
   return `mailto:${CONTACT.email}?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(text)}`;
 }
+
+// Social networks shown on the home page. A network with an empty url is left out.
+export const SOCIAL = {
+  instagram: { handle: '', url: '' },
+  youtube: { name: '', url: '' },
+};
+
+// Portfolio (portafolio.html and the home highlights). `url` empty → the card offers a demo by WhatsApp.
+// `kind` picks the cover icon; `highlight` puts the item on the home page.
+export const PORTFOLIO = {
+  webs: [
+    { name: '128 Pixeles', kind: 'screen', url: 'https://128pixeles.com', domain: '128pixeles.com', highlight: true,
+      summary: 'El sitio de nuestro producto para pantallas: qué hace, planes y prueba gratis.' },
+    { name: 'LEDIA', kind: 'store', url: '', domain: '',
+      summary: 'Sitio para vender pantallas LED, con catálogo y un CRM para seguir a cada cliente.' },
+    { name: 'Publicidad en Pantallas LED', kind: 'market', url: 'https://publicidadenpantallasled.cl', domain: 'publicidadenpantallasled.cl', highlight: true,
+      summary: 'Un marketplace para arrendar espacios de publicidad en pantallas LED.' },
+    { name: 'Páginas para servicios puntuales', kind: 'pages', url: '', domain: '', sites: [],
+      summary: 'Sitios rápidos con dominio temporal para probar una idea o un servicio antes de invertir en uno propio.' },
+  ],
+  products: [
+    { name: '128 Pixeles Signage', kind: 'signage', url: 'index.html#pantallas', highlight: true,
+      summary: 'Elige qué se muestra en tus pantallas y teles desde el celular. Los reproductores para PC y Android se encienden y apagan solos.' },
+    { name: 'Marcador para canchas', kind: 'score', url: '',
+      summary: 'Marcador en pantalla LED con consola de control, logos de los equipos, goles animados, VAR y franja de auspiciadores.' },
+    { name: 'CRM administrable', kind: 'crm', url: 'index.html#herramientas', tag: 'Próximamente',
+      summary: 'Clientes, ventas y seguimiento en un solo panel. Partes gratis y pagas por más funciones cuando crezcas.' },
+    { name: 'Estudio de campañas 56GO', kind: 'campaign', url: 'index.html#estudio', highlight: true,
+      summary: 'Planifica campañas en Google, Meta, TikTok y en terreno, y prepara el contenido en un solo lugar.' },
+    { name: 'Buscador de Mercado Público', kind: 'search', url: '',
+      summary: 'Busca y analiza productos en Mercado Público para encontrar qué le puedes vender al Estado.' },
+    { name: 'Juego de amor', kind: 'heart', url: '', tag: 'Nuestro favorito',
+      summary: 'Un juego interactivo donde cada decisión cambia la historia. Un regalo distinto para sorprender a tu pareja.' },
+  ],
+};
