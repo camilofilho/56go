@@ -7,6 +7,7 @@ const ICONS = {
   screen: '<rect x="6" y="10" width="36" height="22" rx="3"/><path d="M18 38h12M24 32v6"/>',
   store: '<path d="M8 18l3-8h26l3 8M8 18h32v20H8zM8 18c0 3 2.5 5 5.3 5s5.4-2 5.4-5c0 3 2.6 5 5.3 5s5.3-2 5.3-5c0 3 2.6 5 5.4 5S40 21 40 18"/>',
   market: '<rect x="6" y="8" width="16" height="12" rx="2"/><rect x="26" y="8" width="16" height="12" rx="2"/><rect x="6" y="26" width="16" height="12" rx="2"/><rect x="26" y="26" width="16" height="12" rx="2"/>',
+  social: '<circle cx="24" cy="24" r="5"/><circle cx="24" cy="24" r="12"/><circle cx="24" cy="24" r="19" stroke-dasharray="3 4"/>',
   pages: '<path d="M14 8h16l8 8v24H14z"/><path d="M30 8v8h8M10 14v30h22"/>',
   signage: '<rect x="6" y="8" width="36" height="22" rx="3"/><path d="M21 15l7 4-7 4zM14 38h20"/>',
   score: '<rect x="6" y="10" width="36" height="24" rx="3"/><path d="M15 18v8M12 18h6M30 18h6v4h-6v4h6M24 17v1M24 25v1"/>',
@@ -17,8 +18,9 @@ const ICONS = {
 };
 
 export function portfolioCard(item, { group }) {
-  const external = /^https?:/.test(item.url);
-  const link = item.url
+  const external = /^https?:/.test(item.url || '');
+  const hasSites = (item.sites || []).length > 0;
+  const link = hasSites ? '' : item.url
     ? `<a class="btn btn--secondary" href="${esc(item.url)}"${external ? ' target="_blank" rel="noopener"' : ''}>${external ? 'Visitar sitio' : 'Ver más'}${external ? '<span class="sr-only"> (se abre en otra pestaña)</span>' : ''}</a>`
     : `<a class="btn btn--secondary" href="${esc(contactHref(`Quiero ver una demo de ${item.name}`))}" target="_blank" rel="noopener" data-wa>Pide una demo</a>`;
   const sites = (item.sites || []).length

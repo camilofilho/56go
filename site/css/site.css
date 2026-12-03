@@ -405,3 +405,7 @@
 .social--youtube { background: #C4161C; }
 @media (max-width: 860px) { .social-band__in { grid-template-columns: 1fr; } }
 .section--night h1 { color: #fff; }
+.work--social .work__cover { background: linear-gradient(135deg, #6D28D9, #3B0F8C); }
+.work__sites { list-style: none; padding: 0; display: grid; gap: 8px; }
+.work__sites a { display: block; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--c-line); background: var(--c-surface); font-weight: 600; text-decoration: none; }
+.work__sites a:hover { border-color: var(--c-ink); }

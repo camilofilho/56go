@@ -60,8 +60,8 @@ export function contactHref(topic = 'Quiero un diagnóstico gratis para mi negoc
 
 // Social networks shown on the home page. A network with an empty url is left out.
 export const SOCIAL = {
-  instagram: { handle: '', url: '' },
-  youtube: { name: '', url: '' },
+  instagram: { handle: '56go_chile', url: 'https://www.instagram.com/56go_chile/' },
+  youtube: { name: '@mi56go', url: 'https://www.youtube.com/@mi56go' },
 };
 
 // Portfolio (portafolio.html and the home highlights). `url` empty → the card offers a demo by WhatsApp.
@@ -70,11 +70,17 @@ export const PORTFOLIO = {
   webs: [
     { name: '128 Pixeles', kind: 'screen', url: 'https://128pixeles.com', domain: '128pixeles.com', highlight: true,
       summary: 'El sitio de nuestro producto para pantallas: qué hace, planes y prueba gratis.' },
-    { name: 'LEDIA', kind: 'store', url: '', domain: '',
-      summary: 'Sitio para vender pantallas LED, con catálogo y un CRM para seguir a cada cliente.' },
+    { name: 'LEDIA', kind: 'store', url: 'https://lediapantallas.cl', domain: 'lediapantallas.cl',
+      summary: 'Venta de pantallas LED para exterior, interior y canchas, con asesoría, instalación y un CRM para seguir a cada cliente.' },
     { name: 'Publicidad en Pantallas LED', kind: 'market', url: 'https://publicidadenpantallasled.cl', domain: 'publicidadenpantallasled.cl', highlight: true,
       summary: 'Un marketplace para arrendar espacios de publicidad en pantallas LED.' },
-    { name: 'Páginas para servicios puntuales', kind: 'pages', url: '', domain: '', sites: [],
+    { name: 'Awura', kind: 'social', url: 'https://miawura.com', domain: 'miawura.com',
+      summary: 'Red social de crecimiento personal que mide la constancia, con un círculo privado, un equipo de apoyo y una audiencia.' },
+    { name: 'Páginas para servicios puntuales', kind: 'pages', url: '', domain: '',
+      sites: [
+        { name: 'Manual de Gestión de Personas · SMFC Publicidad', url: 'https://firebrick-crow-531659.hostingersite.com/' },
+        { name: 'Libreta de Marketing: curso con 30 lecciones', url: 'https://sienna-falcon-621095.hostingersite.com/' },
+      ],
       summary: 'Sitios rápidos con dominio temporal para probar una idea o un servicio antes de invertir en uno propio.' },
   ],
   products: [
@@ -88,7 +94,7 @@ export const PORTFOLIO = {
       summary: 'Planifica campañas en Google, Meta, TikTok y en terreno, y prepara el contenido en un solo lugar.' },
     { name: 'Buscador de Mercado Público', kind: 'search', url: '',
       summary: 'Busca y analiza productos en Mercado Público para encontrar qué le puedes vender al Estado.' },
-    { name: 'Juego de amor', kind: 'heart', url: '', tag: 'Nuestro favorito',
-      summary: 'Un juego interactivo donde cada decisión cambia la historia. Un regalo distinto para sorprender a tu pareja.' },
+    { name: 'Juego de amor: Mi Plan Contigo', kind: 'heart', url: 'https://darksalmon-opossum-558354.hostingersite.com/', domain: 'Mi Plan Contigo', tag: 'Nuestro favorito',
+      summary: 'Un juego interactivo para descubrir en pareja el plan perfecto, con opción de guardarlo, compartirlo o jugar otra vez.' },
   ],
 };

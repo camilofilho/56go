@@ -366,8 +366,9 @@ test('home shows portfolio highlights linking to the full portfolio page', async
   assert.equal(await page.locator('#portafolio a[href="portafolio.html"]').count(), 1);
   assert.equal(await page.locator('header nav a[href="portafolio.html"]').count(), 1);
   assert.doesNotMatch(await page.locator('#contacto').innerText(), /@gmail/);
-  // No social links configured yet → the band stays hidden instead of showing dead links.
-  assert.equal(await page.locator('#redes').isHidden(), true);
+  assert.equal(await page.locator('#redes').isVisible(), true);
+  assert.equal(await page.locator('#redes a[href="https://www.instagram.com/56go_chile/"]').count(), 1);
+  assert.equal(await page.locator('#redes a[href="https://www.youtube.com/@mi56go"]').count(), 1);
   await page.close();
 });
 
@@ -376,13 +377,16 @@ test('portfolio page lists every web and product, with a link or a demo request'
   await page.route('https://*.supabase.co/**', (r) => r.abort());
   await page.goto(`${server.url}/portafolio.html`);
   const webs = await page.locator('#portfolio-webs .work h3').allInnerTexts();
-  assert.deepEqual(webs, ['128 Pixeles', 'LEDIA', 'Publicidad en Pantallas LED', 'Páginas para servicios puntuales']);
+  assert.deepEqual(webs, ['128 Pixeles', 'LEDIA', 'Publicidad en Pantallas LED', 'Awura', 'Páginas para servicios puntuales']);
   const products = await page.locator('#portfolio-products .work h3').allInnerTexts();
-  assert.deepEqual(products, ['128 Pixeles Signage', 'Marcador para canchas', 'CRM administrable', 'Estudio de campañas 56GO', 'Buscador de Mercado Público', 'Juego de amor']);
+  assert.deepEqual(products, ['128 Pixeles Signage', 'Marcador para canchas', 'CRM administrable', 'Estudio de campañas 56GO', 'Buscador de Mercado Público', 'Juego de amor: Mi Plan Contigo']);
   for (const card of await page.locator('.work').all()) {
-    const href = await card.locator('a.btn').getAttribute('href');
-    assert.ok(/^https:\/\/(128pixeles\.com|publicidadenpantallasled\.cl|wa\.me\/56933339154)|^index\.html#/.test(href), href);
+    const links = await card.locator('a').evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    assert.ok(links.length >= 1);
+    for (const href of links) assert.ok(/^https:\/\/|^index\.html#/.test(href), href);
   }
+  assert.equal(await page.locator('.work__sites a').count(), 2);
+  assert.match(await page.locator('.work--score a.btn').getAttribute('href'), /^https:\/\/wa\.me\//);
   await page.close();
 });
 
